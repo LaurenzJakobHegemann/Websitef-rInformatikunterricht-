@@ -82,6 +82,20 @@
               <p class="hint" id="rec-msg" hidden></p>
             </fieldset>
 
+            <section class="nearby" aria-labelledby="near-h">
+              <h2 id="near-h">Defis in der Nähe</h2>
+              <p class="near-112">
+                <strong>Notfall? Zuerst <a href="tel:112">112</a> anrufen</strong> und mit der
+                Herzdruckmassage beginnen. Die Leitstelle hilft am Telefon und kennt oft weitere Geräte.
+                Schicke, wenn möglich, eine zweite Person zum Defi.
+              </p>
+              <div class="near-btns">
+                <button type="button" id="btn-near-geo" class="btn">Meinen Standort verwenden</button>
+                <button type="button" id="btn-near-pick" class="btn btn-secondary" aria-pressed="false">Punkt auf der Karte wählen</button>
+              </div>
+              <div id="near-out" aria-live="polite"></div>
+            </section>
+
             <div class="search">
               <label for="inp-search">Gemeinde suchen</label>
               <input type="search" id="inp-search" autocomplete="off" placeholder="Name der Gemeinde"
@@ -184,13 +198,17 @@
           <li>Luftlinie mal Umwegfaktor ist eine Näherung; Steigungen und Barrieren fehlen.</li>
           <li>Ob ein Gerät funktionsbereit ist, lässt sich aus den Daten nicht ablesen.</li>
           <li>Das Werkzeug ersetzt keine fachliche Planung durch Rettungsdienst oder Kommune.</li>
+          <li>„Defis in der Nähe“ rechnet mit Luftlinie mal Umwegfaktor, nicht mit dem echten Fußweg, und kennt nur eingetragene Geräte. Es ist eine Information, keine Notfall-Navigation.</li>
         </ul>
 
         <h3>Datenschutz</h3>
         <p>
           Die Seite setzt keine Cookies, nutzt keine Tracker und keine externen Schriftarten. Die Kartenkacheln
           lädt dein Browser von <code>tile.openstreetmap.org</code> (dabei wird deine IP-Adresse an die
-          OpenStreetMap Foundation übertragen). Es werden keine Eingaben gespeichert.
+          OpenStreetMap Foundation übertragen). Es werden keine Eingaben gespeichert. Den eigenen
+          Standort fragt die Seite nur ab, wenn du „Meinen Standort verwenden“ antippst; er wird nur in
+          deinem Browser verwendet und nicht übertragen. Erst wenn du „Fußweg in OpenStreetMap“
+          öffnest, gehen Start- und Zielpunkt an openstreetmap.org.
         </p>
         <p><a href="#/" class="btn">Zurück zur Karte</a></p>
       </section>

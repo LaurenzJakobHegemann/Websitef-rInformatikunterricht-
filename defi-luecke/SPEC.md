@@ -36,7 +36,7 @@ In v1 enthalten:
 Ausdrücklich nicht in v1:
 
 - Keine native App, kein Login, kein Backend, keine eigene AED-Datenbank.
-- Kein Notfall-Routing zum nächsten Defi (gibt es bereits, z. B. OpenAEDMap).
+- Kein Notfall-Routing zum nächsten Defi (gibt es bereits, z. B. OpenAEDMap). *Änderung durch das Team am 20.12.2026: Eine reine Info-Liste „Defis in der Nähe“ mit Link zur Fußweg-Route in OpenStreetMap ist erlaubt; eine eigene Navigation bleibt ausgeschlossen (siehe `docs/entscheidungen.md`).*
 - Keine deutschlandweite Berechnung (erst Ausbaustufe, Abschnitt 11, M6).
 
 ## 3. Datenquellen

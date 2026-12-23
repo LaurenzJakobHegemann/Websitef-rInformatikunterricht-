@@ -1,13 +1,40 @@
 # KI-Protokoll – Defi-Lücke
 
-Dieses Protokoll dokumentiert, welche Aufgaben KI-Werkzeuge im Projekt übernommen haben und was dabei generiert wurde. Das Projekt wird bei Jugend forscht eingereicht; die KI-Unterstützung muss dort offengelegt werden. Jeder Eintrag nennt, wer das Ergebnis geprüft hat.
+Jugend forscht verlangt, dass die Unterstützung durch KI offengelegt wird. Dieses Protokoll
+trennt deshalb, was das Team selbst gemacht und entschieden hat und wofür es KI-Werkzeuge
+eingesetzt hat. Die Spalte „Geprüft durch“ wird erst ausgefüllt, wenn ein Teammitglied das
+Ergebnis tatsächlich nachvollzogen hat.
 
-| Datum | Aufgabe | Werkzeug/Modell | Was wurde generiert | Geprüft durch |
+> Hinweis an das Team: Bitte die Platzhalter `[…]` ergänzen und nur eintragen, was stimmt.
+> Eine ehrliche, genaue Aufteilung wirkt in der Jury besser als eine geschönte: Die Arbeit
+> des Teams liegt in Fragestellung, Entscheidungen, Datenbeschaffung, Prüfung und Bewertung.
+
+## 1. Arbeitsteilung im Überblick
+
+| Bereich | Team (Mensch) | KI-Werkzeug |
+|---|---|---|
+| Idee, Fragestellung, Region | Idee „Wo fehlen Defis?“, Wahl des Landkreises Bernkastel-Wittlich, Ziel Jugend forscht | – |
+| Spezifikation (`SPEC.md`) | Anforderungen, Regeln („keine erfundenen Daten“, Meilensteine), offene Team-Entscheidungen festgelegt [ob dabei KI half, bitte ergänzen] | – |
+| Datenquellen | Recherche weiterer Quellen (OpenAEDMap, Definetz, DEFI-Map, kommunale Register, parkrun), Kontakt zu parkrun; manueller Download der OSM-Daten über overpass-turbo, als der Server ausgelastet war | ChatGPT bei der Quellenrecherche (Jonathan, 19.12.2026); Claude Code für den Abfragetext |
+| Programmcode (Pipeline, Web-App, Tests) | Vorgaben, Prüfung der Ergebnisse, Fehlerberichte | Claude Code (Hauptagent Opus, Unteragenten Sonnet und Haiku) hat den Code geschrieben |
+| Prüfung und Feedback | Karte getestet, Fehler gefunden (Gebiet mit AEDs ohne Farbe), Farbskala geändert, neue Funktionen festgelegt (Defis in der Nähe, weitere Datenpunkte) | Umsetzung des Feedbacks |
+| Veröffentlichung | Hosting der Web-App auf Netlify (Minh, 20.12.2026) | – |
+| Erhebung vor Ort | [geplant: Teilgebiete begehen, Defis zählen] | – |
+| Langfassung | Inhalt, Bewertung, Motivation, persönliche Erfahrungen [vom Team zu schreiben bzw. zu überarbeiten] | Claude Code: erster Entwurf aus Methodik und Ergebnissen |
+
+## 2. Chronologie
+
+| Datum | Aufgabe | Team (Mensch) | KI-Werkzeug und was es erzeugt hat | Geprüft durch |
 |---|---|---|---|---|
-| 2026-11-15 | M0 Setup | Claude Code (Opus als Hauptagent, Sonnet und Haiku als Unteragenten) | Repo-Gerüst, Konfiguration, CLI-Grundgerüst, Tests, Dokumentationsvorlagen | ausstehend (Team) |
-| 2026-11-15 | M1 Daten | Claude Code (Opus als Hauptagent: Planung, Schnittstellen, Datenprüfung, Integration; Sonnet-Unteragenten: Datenabruf, Abdeckung/Optimierer, Validierung/Grafiken, Web-App; Haiku-Unteragenten: Dokumentation) | Abruf- und Aufbereitungscode für AEDs (Overpass), Zensus-Gitter und VG250-EW; Plausibilitätsprüfungen; GeoPackage `data/interim/bernkastel-wittlich.gpkg`; Fetch-Report. Der AED-Snapshot wurde nicht vom Werkzeug abgerufen, sondern vom Menschen manuell über overpass-turbo (GeoJSON-Export, 15.11.2026), weil Overpass aus der Cloud-Umgebung nicht erreichbar war. | ausstehend (Team) |
-| 2026-11-15 | M2 Abdeckung | Claude Code (Opus als Hauptagent: Planung, Schnittstellen, Datenprüfung, Integration; Sonnet-Unteragenten: Datenabruf, Abdeckung/Optimierer, Validierung/Grafiken, Web-App; Haiku-Unteragenten: Dokumentation) | Abdeckungsmodell nach SPEC Abschnitt 4; Kennzahlen je Gemeinde, Verbandsgemeinde und Kreis (`metrics_<level>.csv`); Tests zur Abdeckungslogik | ausstehend (Team) |
-| 2026-11-15 | M3 Optimierer | Claude Code (Opus als Hauptagent: Planung, Schnittstellen, Datenprüfung, Integration; Sonnet-Unteragenten: Datenabruf, Abdeckung/Optimierer, Validierung/Grafiken, Web-App; Haiku-Unteragenten: Dokumentation) | Greedy-Optimierer für Kandidatenvariante A und B (`optimize_<variant>_<scope>.csv`); Test gegen ein bekanntes Optimum und gegen Brute-Force | ausstehend (Team) |
-| 2026-11-15 | M4 Web-App | Claude Code (Opus als Hauptagent: Planung, Schnittstellen, Datenprüfung, Integration; Sonnet-Unteragenten: Datenabruf, Abdeckung/Optimierer, Validierung/Grafiken, Web-App; Haiku-Unteragenten: Dokumentation) | Statische Web-App (Vite, TypeScript, Leaflet) in `web/`; Export der Daten nach `web/public/data/` durch `export-web`; Build nach `web/dist/` | ausstehend (Team) |
-| 2026-11-15 | M5 Validierung und Grafiken | Claude Code (Opus als Hauptagent: Planung, Schnittstellen, Datenprüfung, Integration; Sonnet-Unteragenten: Datenabruf, Abdeckung/Optimierer, Validierung/Grafiken, Web-App; Haiku-Unteragenten: Dokumentation) | Validierungscode (Zuordnung, Recall und Precision mit Wilson-Intervallen, optional Chapman-Schätzer); Auswertungsgrafiken (PNG und SVG) und Kennzahlen-CSV je Gemeinde | ausstehend (Team) |
-| 2026-11-15 | Integration und Dokumentation | Claude Code (Opus als Hauptagent: Planung, Schnittstellen, Datenprüfung, Integration; Sonnet-Unteragenten: Datenabruf, Abdeckung/Optimierer, Validierung/Grafiken, Web-App; Haiku-Unteragenten: Dokumentation) | Zusammenführung der Module und der CLI; Dokumentation in `docs/methodik.md`, `docs/entscheidungen.md`, `README.md` und diesem Protokoll; Abschnitt „Erste Ergebnisse“ in der Methodik | ausstehend (Team) |
+| 2026-11-15 | M0 Setup | Projektordner und Vorgehen festgelegt, SPEC hochgeladen | Claude Code: Repo-Gerüst, Konfiguration, CLI-Grundgerüst, Tests, Dokumentationsvorlagen | ausstehend |
+| 2026-11-15 | M1 Daten | AED-Daten selbst über overpass-turbo abgerufen und als GeoJSON exportiert (Stand 15.11.2026), weil der Overpass-Server aus der Cloud nicht erreichbar war | Claude Code: Abruf- und Aufbereitungscode für AEDs, Zensus-Gitter und VG250-EW; Plausibilitätsprüfungen; Fetch-Report | ausstehend |
+| 2026-11-15 | M2 Abdeckung | Modellannahmen aus der SPEC vorgegeben (Radien, Umwegfaktor, Szenarien; noch als Platzhalter) | Claude Code: Abdeckungsmodell, Kennzahlen je Gemeinde, Verbandsgemeinde und Kreis, Tests | ausstehend |
+| 2026-11-15 | M3 Optimierer | Vorgabe Greedy-Verfahren und zwei Kandidatenvarianten | Claude Code: Greedy-Optimierer (Variante A und B), Test gegen Brute-Force | ausstehend |
+| 2026-11-15 | M4 Web-App | Anforderungen an die Karte (mobil, barrierearm, Hinweis „kein Notfall-Tool“) | Claude Code: statische Web-App (Vite, TypeScript, Leaflet) | ausstehend |
+| 2026-11-15 | M5 Validierung und Grafiken | Plan für die Erhebung vor Ort | Claude Code: Validierungscode (Recall, Precision, Wilson-Intervalle, Chapman-Schätzer), Grafiken | ausstehend |
+| 2026-11-15 | Integration und Dokumentation | – | Claude Code: Zusammenführung, `docs/methodik.md`, `docs/entscheidungen.md`, `README.md` | ausstehend |
+| 2026-12-19 | Weitere Datenquellen | Recherche: OpenAEDMap (OSM-Daten, frei nutzbar), Definetz (kostenpflichtige Schnittstelle), DEFI-Map (Kooperation anfragen), kommunale Register; parkrun-Standorte mit AED | ChatGPT bei der Recherche | ausstehend |
+| 2026-12-20 | Hosting | Web-App auf Netlify veröffentlicht | – | – |
+| 2026-12-20 | Test und Feedback | ToDo-Liste: mehr Datenpunkte, Langfassung, nächster Defi, Navigation; Farben (Grün statt Gelb für „gut“); Frage nach Gebiet mit AEDs ohne Farbe | – | – |
+| 2026-12-23 | Feedback umgesetzt | Anforderungen aus dem Feedback | Claude Code: neue Farbskala, Anzeige auf Landkreis + 2 km begrenzt, Import eigener Defi-Standorte (CSV), Funktion „Defis in der Nähe“, dieses Protokoll neu gegliedert | ausstehend |
+| 2026-12-23 | Langfassung, erster Entwurf | [Team überarbeitet und ergänzt] | Claude Code: Entwurf `docs/langfassung.md` aus Methodik, Ergebnissen und Chatverlauf | ausstehend |

@@ -1,5 +1,8 @@
-// Colour-blind-safe sequential scale: viridis, 5 classes (dark = low coverage, light = high).
-export const SCALE = ['#440154', '#3b528b', '#21918c', '#5ec962', '#fde725'] as const;
+// 5 classes from red (low coverage) over yellow to green (high coverage), ColorBrewer RdYlGn.
+// Team feedback 2026-12-20: green should mean "good". Red and green also differ in lightness
+// and every class has a numeric label in the legend, so the map stays readable with
+// red-green colour vision deficiency (docs/entscheidungen.md).
+export const SCALE = ['#a50026', '#f46d43', '#fee08b', '#a6d96a', '#1a9850'] as const;
 export const NO_DATA = '#bdbdbd';
 
 export interface Classes {

@@ -18,6 +18,7 @@ import {
   scenarioShort,
   VARIANT_LABEL,
 } from './format';
+import { setupNearby } from './nearby';
 import type { AedProps, Metric, MuniProps, RegionIndexEntry, Recommendation } from './types';
 
 const $ = <T extends HTMLElement>(id: string): T => {
@@ -59,12 +60,13 @@ map.attributionControl.setPrefix(
 let muniLayer: L.GeoJSON | null = null;
 const muniById = new Map<string, L.Path>();
 const aedLayer = L.layerGroup();
-const aedMarkers: { marker: L.Marker; props: AedProps }[] = [];
+const aedMarkers: { marker: L.Marker; props: AedProps; lat: number; lon: number }[] = [];
 const gapsLayer = L.layerGroup();
 const recLayer = L.layerGroup();
 const gapsRenderer = L.canvas({ padding: 0.3 });
 let classes: Classes = makeClasses([]);
 let gapsToken = 0;
+let nearby: { isPicking: () => boolean } | null = null;
 
 const legendControl = new L.Control({ position: 'bottomleft' });
 legendControl.onAdd = () => {
@@ -102,6 +104,13 @@ function renderLegend(): void {
     h('span', { class: 'legend-lbl' }, 'keine Daten'),
   );
   el.append(nodata);
+  el.append(
+    h(
+      'div',
+      { class: 'legend-note' },
+      `Ausgewertet wird nur ${state.data?.meta.district_name ?? 'die Region'}. Defis außerhalb werden bis 2 km jenseits der Grenze gezeigt und mitgerechnet.`,
+    ),
+  );
 }
 
 // ------------------------------------------------------------- helpers
@@ -223,7 +232,9 @@ function buildMunicipalities(): void {
       const p = feature.properties as MuniProps;
       muniById.set(p.ags, layer as L.Path);
       layer.bindTooltip(tooltipText(p), { sticky: true, direction: 'top' });
-      layer.on('click', () => selectMunicipality(p.ags, false));
+      layer.on('click', () => {
+        if (!nearby?.isPicking()) selectMunicipality(p.ags, false);
+      });
     },
   }).addTo(map);
   muniLayer.bringToBack();
@@ -249,6 +260,7 @@ function aedPopup(p: AedProps): HTMLElement {
   if (p.level) rows.push(['Ebene', p.level]);
   if (p.operator) rows.push(['Betreiber', p.operator]);
   if (p.description) rows.push(['Beschreibung', p.description]);
+  rows.push(['Quelle', p.source ?? 'OpenStreetMap']);
   const checked = p.check_date ?? p.survey_date;
   if (checked) rows.push(['Zuletzt geprüft (OSM)', fmtDate(checked)]);
   const dl = h('dl', { class: 'kv' });
@@ -261,11 +273,13 @@ function aedPopup(p: AedProps): HTMLElement {
     !p.is_public && h('p', { class: 'hint' }, 'Nicht öffentlich zugänglich – wird in keinem Szenario gezählt.'),
     !p.in_region && h('p', { class: 'hint' }, 'Liegt im Pufferbereich außerhalb der Region.'),
     h('p', { class: 'hint' }, `Datenstand: ${fmtDate(data?.meta.snapshot_date)}`),
-    h(
-      'a',
-      { href: safeOsmUrl(p.osm_url, p.osm_id), target: '_blank', rel: 'noopener noreferrer' },
-      'Objekt in OpenStreetMap ansehen',
-    ),
+    p.osm_url
+      ? h(
+          'a',
+          { href: safeOsmUrl(p.osm_url, p.osm_id), target: '_blank', rel: 'noopener noreferrer' },
+          'Objekt in OpenStreetMap ansehen',
+        )
+      : h('p', { class: 'hint' }, 'Vom Team erfasst, noch nicht in OpenStreetMap.'),
   );
 }
 
@@ -280,7 +294,7 @@ function buildAeds(): void {
     const marker = L.marker([lat, lon], { icon: aedIcon(p), title, alt: title, keyboard: true });
     marker.bindPopup(() => aedPopup(p), { maxWidth: 300 });
     aedLayer.addLayer(marker);
-    aedMarkers.push({ marker, props: p });
+    aedMarkers.push({ marker, props: p, lat, lon });
   }
 }
 
@@ -709,6 +723,12 @@ function bindControls(): void {
     refreshRecs();
   });
   setupSearch();
+  nearby = setupNearby({
+    map,
+    getAeds: () => aedMarkers,
+    getDetour: () => state.data?.meta.detour_factor ?? 1.3,
+    getSnapshot: () => state.data?.meta.snapshot_date,
+  });
 }
 
 // ------------------------------------------------------------- routing

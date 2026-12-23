@@ -64,7 +64,7 @@ export function h<K extends keyof HTMLElementTagNameMap>(
 }
 
 /** Only allow links to OSM objects. */
-export function safeOsmUrl(url: string | null | undefined, id: number): string {
+export function safeOsmUrl(url: string | null | undefined, id: number | null): string {
   if (url && /^https:\/\/www\.openstreetmap\.org\//.test(url)) return url;
   return `https://www.openstreetmap.org/node/${id}`;
 }

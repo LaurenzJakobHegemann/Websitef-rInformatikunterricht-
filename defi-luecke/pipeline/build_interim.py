@@ -15,7 +15,7 @@ from typing import Any
 
 import geopandas as gpd
 
-from pipeline import fetch_osm, plausibility
+from pipeline import extra_sources, fetch_osm, plausibility
 from pipeline.config import INTERIM_DIR, RAW_DIR, Params, RegionConfig
 from pipeline.fetch_boundaries import Boundaries, load_boundaries
 from pipeline.fetch_osm import OsmSnapshot, OsmUnavailableError
@@ -25,8 +25,12 @@ log = logging.getLogger(__name__)
 
 
 def _prepare_aeds(
-    snap: OsmSnapshot, bounds: Boundaries, params: Params, bbox: fetch_osm.Bbox
-) -> tuple[gpd.GeoDataFrame, list[plausibility.CheckResult], list[dict[str, Any]]]:
+    snap: OsmSnapshot,
+    bounds: Boundaries,
+    params: Params,
+    bbox: fetch_osm.Bbox,
+    extra_files: list[Path] | None = None,
+) -> tuple[gpd.GeoDataFrame, list[plausibility.CheckResult], list[dict[str, Any]], dict[str, Any]]:
     crs = params.crs["compute"]
     aeds = fetch_osm.parse_aed_elements(
         snap.elements or [],
@@ -43,8 +47,31 @@ def _prepare_aeds(
         log.warning("%d doppelte AEDs entfernt (Abstand ≤ %s m)", len(dups), dist)
     checks.append(plausibility.check_duplicates(dups, dist))
     aeds = aeds[keep].reset_index(drop=True)
-    aeds["in_region"] = aeds.within(bounds.district.geometry.union_all()).to_numpy()
-    return aeds, checks, dups
+    aeds["source"] = "OpenStreetMap"
+    extra_info: dict[str, Any] = {"files": [], "added": 0, "already_in_osm": []}
+    extra_cfg = params.osm.get("extra_sources") or {}
+    if extra_files and extra_cfg.get("enabled", True):
+        extra = extra_sources.load_extra_aeds(
+            extra_files,
+            list(params.osm["aed_tags_to_keep"]),
+            list(params.coverage["excluded_access_values"]),
+        )
+        n_osm = len(aeds)
+        aeds, already = extra_sources.merge_with_osm(
+            aeds, extra, float(extra_cfg.get("dedupe_distance_m", 50))
+        )
+        extra_info = {
+            "files": [f.name for f in extra_files],
+            "rows": len(extra),
+            "added": len(aeds) - n_osm,
+            "already_in_osm": already,
+        }
+    district = bounds.district.geometry.union_all()
+    aeds["in_region"] = aeds.within(district).to_numpy()
+    # Shown in the web app and used for coverage: district + query buffer (edge effects).
+    aeds = aeds[aeds.within(district.buffer(float(params.osm["query_buffer_m"])))]
+    aeds = aeds.reset_index(drop=True)
+    return aeds, checks, dups, extra_info
 
 
 def _prepare_candidates(snap: OsmSnapshot, bounds: Boundaries, params: Params):
@@ -123,8 +150,11 @@ def run(
         "cells": census.cells,
     }
     duplicates: list[dict[str, Any]] = []
+    extra_info: dict[str, Any] = {}
     if snaps["aed"] is not None:
-        layers["aeds"], aed_checks, duplicates = _prepare_aeds(snaps["aed"], bounds, params, bbox)
+        layers["aeds"], aed_checks, duplicates, extra_info = _prepare_aeds(
+            snaps["aed"], bounds, params, bbox, extra_sources.list_files(raw_dir, region)
+        )
         checks += aed_checks
     if snaps["candidates"] is not None:
         layers["candidates"] = _prepare_candidates(snaps["candidates"], bounds, params)
@@ -168,6 +198,7 @@ def run(
         },
         "plausibility": [c.to_dict() for c in checks],
         "duplicates_dropped": duplicates,
+        "extra_sources": extra_info,
     }
     (interim_dir / f"{region}_fetch_report.json").write_text(
         json.dumps(report, indent=2, ensure_ascii=False, default=str), encoding="utf-8"

@@ -290,10 +290,14 @@ def _aeds_geojson(aeds: gpd.GeoDataFrame, excluded: tuple[str, ...]) -> dict[str
             continue
         osm_id = _clean(row["osm_id"])
         osm_type = _clean(row.get("osm_type")) or "node"
-        url = _clean(row.get("osm_url")) or f"https://www.openstreetmap.org/{osm_type}/{osm_id}"
+        is_osm = osm_type != "extra"
+        url = _clean(row.get("osm_url")) or (
+            f"https://www.openstreetmap.org/{osm_type}/{osm_id}" if is_osm else None
+        )
         props: dict[str, Any] = {
-            "osm_id": int(osm_id) if osm_id is not None else None,
+            "osm_id": int(osm_id) if osm_id is not None and is_osm else None,
             "osm_url": url,
+            "source": _clean(row.get("source")) or "OpenStreetMap",
             "access_class": row["access_class"],
             "is_public": bool(row["is_public"]),
             "in_region": bool(row.get("in_region", True)),

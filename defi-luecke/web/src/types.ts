@@ -78,8 +78,10 @@ export interface GapsFile {
 }
 
 export interface AedProps {
-  osm_id: number;
-  osm_url: string;
+  osm_id: number | null;
+  osm_url: string | null;
+  /** "OpenStreetMap" or the name of a team-collected source */
+  source?: string;
   access_class: AccessClass;
   is_public: boolean;
   in_region: boolean;

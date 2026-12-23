@@ -153,3 +153,20 @@ td:nth-child(3), td:nth-child(4), td:nth-child(1) { text-align: right; font-vari
   .area-side { border-right: 1px solid var(--line); }
 }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; animation: none !important; } }
+
+/* ---- Defis in der Nähe ---- */
+.nearby { border: 2px solid #b00020; border-radius: 8px; padding: 8px 10px; margin: 10px 0; }
+.nearby h2 { font-size: 1.05rem; margin: 0 0 4px; }
+.near-112 { background: #fde8ea; border-radius: 6px; padding: 6px 8px; margin: 0 0 8px; font-size: 0.9rem; }
+.near-112 a { color: #b00020; font-weight: 700; }
+.near-btns { display: flex; flex-wrap: wrap; gap: 6px; }
+.btn-secondary { background: #fff; color: #222; border: 1px solid #555; }
+.btn-secondary[aria-pressed='true'] { background: #2b7bff; color: #fff; border-color: #2b7bff; }
+.near-list { padding-left: 1.2rem; margin: 8px 0 4px; }
+.near-list li { margin-bottom: 8px; }
+.near-list p { margin: 2px 0; font-size: 0.88rem; }
+.near-warn { color: #8a4b00; font-weight: 600; }
+.near-links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 3px; }
+.btn-small { font: inherit; font-size: 0.8rem; padding: 3px 8px; border: 1px solid #555; border-radius: 4px; background: #fff; color: #111; text-decoration: none; cursor: pointer; }
+#map.picking { cursor: crosshair; }
+.legend-note { margin-top: 4px; max-width: 260px; white-space: normal; color: #333; }

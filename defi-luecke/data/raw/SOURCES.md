@@ -106,3 +106,16 @@ Keine eigene Datenquelle.
 - **Variante B:** OSM-Orte aus der Kandidaten-Abfrage (Abschnitt 1), Ebene `candidates` mit `category` (z. B. `amenity=pharmacy`).
 
 Ablage der Ergebnisse: `data/interim/<region>.gpkg` (Ebenen `aeds`, `cells`, `municipalities`, `vg`, `district`, `candidates`, alle EPSG:3035) und `data/interim/<region>_fetch_report.json` (Snapshot-Dateien, Datenstände, Quellenvermerke, Plausibilitätsergebnisse, verwendete Bevölkerungsspalte).
+
+## Zusätzliche AED-Standorte des Teams (`extra_aeds_<region>_<name>.csv`)
+
+Standorte, die nicht in OpenStreetMap stehen (eigene Erhebung, Listen von Gemeinden oder
+Betreibern), legt das Team als CSV ab, z. B. `extra_aeds_bernkastel-wittlich_jonathan.csv`.
+Vorlage mit allen Spalten: `extra_aeds_VORLAGE.csv` (wird selbst nicht eingelesen).
+
+- Pflicht: `lat`, `lon` (WGS84, Dezimalgrad, Punkt oder Komma), `source` (woher die Angabe stammt)
+- Optional: `defibrillator_location`, `opening_hours` (OSM-Schreibweise, z. B. `24/7`),
+  `access` (`yes`, `private`, `no`), `operator`, `description`, `check_date`
+- Trennzeichen `,` oder `;`. Nur Geräte eintragen, die jemand gesehen hat oder die der
+  Betreiber bestätigt hat. Koordinaten nicht schätzen.
+- Standorte bis 50 m neben einem OSM-AED gelten als dasselbe Gerät (Liste im Fetch-Report).

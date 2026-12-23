@@ -9,6 +9,8 @@ data/raw/*
 !data/raw/osm_*.json
 !data/raw/osm_*.geojson
 !data/raw/overpass_query_*.overpassql
+# Team-collected AED sites (pipeline/extra_sources.py)
+!data/raw/extra_aeds_*.csv
 data/interim/*
 !data/interim/.gitkeep
 data/processed/*
