@@ -20,7 +20,7 @@ lang: de
 - Schule, Bundesland: [Schule], Rheinland-Pfalz
 - Projektbetreuung: [Name]
 
----
+<div class="pb"></div>
 
 ## Kurzfassung
 
@@ -41,7 +41,7 @@ In 68 von 107 Gemeinden ist niemand abgedeckt. 20 optimal platzierte zusätzlich
 die Abdeckung auf rund **24 %** steigern. Weil OpenStreetMap unvollständig ist, sind diese Werte
 eine untere Schranke; wie groß die Datenlücke ist, prüfen wir mit einer eigenen Erhebung vor Ort.
 
----
+<div class="pb"></div>
 
 ## Inhaltsverzeichnis
 
@@ -53,7 +53,7 @@ eine untere Schranke; wie groß die Datenlücke ist, prüfen wir mit einer eigen
 6. Quellen- und Literaturverzeichnis
 7. Unterstützungsleistungen und Einsatz von KI
 
----
+<div class="pb"></div>
 
 ## 1. Einleitung
 
@@ -87,6 +87,16 @@ Bernkastel-Wittlich mit seinen vielen kleinen Ortsgemeinden versorgt ist.
    Einwohnern, und wie viel ließe sich mit wenigen Geräten erreichen?
 4. Wie vollständig sind die frei verfügbaren AED-Daten, und wie stark beeinflusst das die
    Ergebnisse?
+
+**Hypothesen** [Vorschlag, vom Team zu prüfen und vor der Auswertung festzuhalten]:
+
+- H1: Weniger als ein Viertel der Einwohner erreicht tagsüber innerhalb von 300 m einen
+  eingetragenen AED.
+- H2: Nachts ist die Abdeckung deutlich geringer als tagsüber, weil viele Geräte in Gebäuden
+  hängen.
+- H3: Wenige zusätzliche, optimal platzierte Geräte erhöhen die Abdeckung stärker als die
+  gleiche Zahl zufällig platzierter Geräte.
+- H4: OpenStreetMap enthält nicht alle öffentlich zugänglichen AEDs.
 
 ### 1.3 Abgrenzung
 
@@ -402,7 +412,7 @@ nicht über Koordinatensysteme, Zensusdaten oder Optimierung? Wo habt ihr der KI
 oder einen Fehler gefunden? Wie habt ihr euch im Team aufgeteilt, obwohl ihr euch oft nur per
 Videoanruf getroffen habt? Was würdet ihr beim nächsten Projekt anders machen?]
 
----
+<div class="pb"></div>
 
 ## 6. Quellen- und Literaturverzeichnis
 
