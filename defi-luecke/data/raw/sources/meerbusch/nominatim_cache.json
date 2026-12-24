@@ -1,0 +1,327 @@
+{
+ "Neusser Feldweg 4, 40670 Meerbusch": [
+  {
+   "place_id": 112726993,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 121085134,
+   "lat": "51.2671527",
+   "lon": "6.6362861",
+   "category": "amenity",
+   "type": "archive",
+   "place_rank": 30,
+   "importance": 5.1206988631983174e-05,
+   "addresstype": "amenity",
+   "name": "Stadtarchiv Meerbusch",
+   "display_name": "Stadtarchiv Meerbusch, 4, Neusser Feldweg, Bovert, Osterath, Meerbusch, Rhein-Kreis Neuss, Nordrhein-Westfalen, 40670, Deutschland",
+   "address": {
+    "amenity": "Stadtarchiv Meerbusch",
+    "house_number": "4",
+    "road": "Neusser Feldweg",
+    "suburb": "Bovert",
+    "town": "Meerbusch",
+    "county": "Rhein-Kreis Neuss",
+    "state": "Nordrhein-Westfalen",
+    "ISO3166-2-lvl4": "DE-NW",
+    "postcode": "40670",
+    "country": "Deutschland",
+    "country_code": "de"
+   },
+   "boundingbox": [
+    "51.2670782",
+    "51.2673189",
+    "6.6362032",
+    "6.6363641"
+   ]
+  }
+ ],
+ "Wienenweg 38, 40670 Meerbusch": [
+  {
+   "place_id": 112665556,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 119066295,
+   "lat": "51.2707617",
+   "lon": "6.6322057",
+   "category": "amenity",
+   "type": "school",
+   "place_rank": 30,
+   "importance": 5.1206988631983174e-05,
+   "addresstype": "amenity",
+   "name": "Nikolaus-Schule - Grundschule Wienenweg",
+   "display_name": "Nikolaus-Schule - Grundschule Wienenweg, 38, Wienenweg, Bovert, Osterath, Meerbusch, Rhein-Kreis Neuss, Nordrhein-Westfalen, 40670, Deutschland",
+   "address": {
+    "amenity": "Nikolaus-Schule - Grundschule Wienenweg",
+    "house_number": "38",
+    "road": "Wienenweg",
+    "suburb": "Bovert",
+    "town": "Meerbusch",
+    "county": "Rhein-Kreis Neuss",
+    "state": "Nordrhein-Westfalen",
+    "ISO3166-2-lvl4": "DE-NW",
+    "postcode": "40670",
+    "country": "Deutschland",
+    "country_code": "de"
+   },
+   "boundingbox": [
+    "51.2699613",
+    "51.2715938",
+    "6.6303253",
+    "6.6336616"
+   ]
+  }
+ ],
+ "Wittenberger Straße 21, 40668 Meerbusch": [
+  {
+   "place_id": 112054777,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "relation",
+   "osm_id": 3174760,
+   "lat": "51.3077478",
+   "lon": "6.6890487",
+   "category": "amenity",
+   "type": "townhall",
+   "place_rank": 30,
+   "importance": 5.1206988631983174e-05,
+   "addresstype": "amenity",
+   "name": "Bürgerbüro Lank-Latum",
+   "display_name": "Bürgerbüro Lank-Latum, 21, Wittenberger Straße, Latum, Lank-Latum, Meerbusch, Rhein-Kreis Neuss, Nordrhein-Westfalen, 40668, Deutschland",
+   "address": {
+    "amenity": "Bürgerbüro Lank-Latum",
+    "house_number": "21",
+    "road": "Wittenberger Straße",
+    "neighbourhood": "Latum",
+    "suburb": "Lank-Latum",
+    "town": "Meerbusch",
+    "county": "Rhein-Kreis Neuss",
+    "state": "Nordrhein-Westfalen",
+    "ISO3166-2-lvl4": "DE-NW",
+    "postcode": "40668",
+    "country": "Deutschland",
+    "country_code": "de"
+   },
+   "boundingbox": [
+    "51.3074103",
+    "51.3080964",
+    "6.6885781",
+    "6.6897519"
+   ]
+  }
+ ],
+ "Bommershöfer Weg 2, 40670 Meerbusch": [
+  {
+   "place_id": 112603735,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 120551856,
+   "lat": "51.2702736",
+   "lon": "6.6202278",
+   "category": "shop",
+   "type": "supermarket",
+   "place_rank": 30,
+   "importance": 5.1206988631983174e-05,
+   "addresstype": "shop",
+   "name": "REWE",
+   "display_name": "REWE, 2, Bommershöfer Weg, Schweinheim, Osterath, Meerbusch, Rhein-Kreis Neuss, Nordrhein-Westfalen, 40670, Deutschland",
+   "address": {
+    "shop": "REWE",
+    "house_number": "2",
+    "road": "Bommershöfer Weg",
+    "hamlet": "Schweinheim",
+    "suburb": "Osterath",
+    "town": "Meerbusch",
+    "county": "Rhein-Kreis Neuss",
+    "state": "Nordrhein-Westfalen",
+    "ISO3166-2-lvl4": "DE-NW",
+    "postcode": "40670",
+    "country": "Deutschland",
+    "country_code": "de"
+   },
+   "boundingbox": [
+    "51.2700753",
+    "51.2704105",
+    "6.6199932",
+    "6.6203242"
+   ]
+  }
+ ],
+ "Friedenstraße 21, 40667 Meerbusch": [
+  {
+   "place_id": 113098154,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 47723341,
+   "lat": "51.2546039",
+   "lon": "6.6892310",
+   "category": "leisure",
+   "type": "sports_centre",
+   "place_rank": 30,
+   "importance": 5.1206988631983174e-05,
+   "addresstype": "leisure",
+   "name": "Meerbad",
+   "display_name": "Meerbad, 21, Friedenstraße, Necklenbroich, Büderich, Meerbusch, Rhein-Kreis Neuss, Nordrhein-Westfalen, 40667, Deutschland",
+   "address": {
+    "leisure": "Meerbad",
+    "house_number": "21",
+    "road": "Friedenstraße",
+    "suburb": "Necklenbroich",
+    "town": "Meerbusch",
+    "county": "Rhein-Kreis Neuss",
+    "state": "Nordrhein-Westfalen",
+    "ISO3166-2-lvl4": "DE-NW",
+    "postcode": "40667",
+    "country": "Deutschland",
+    "country_code": "de"
+   },
+   "boundingbox": [
+    "51.2542928",
+    "51.2549149",
+    "6.6888660",
+    "6.6896252"
+   ]
+  }
+ ],
+ "Mönkesweg 58, 40670 Meerbusch": [
+  {
+   "place_id": 113094278,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 143887525,
+   "lat": "51.2788769",
+   "lon": "6.6501156",
+   "category": "building",
+   "type": "sports_hall",
+   "place_rank": 30,
+   "importance": 5.1206988631983174e-05,
+   "addresstype": "building",
+   "name": "Städtisches Meerbusch-Gymnasium Sporthallen",
+   "display_name": "Städtisches Meerbusch-Gymnasium Sporthallen, 58, Mönkesweg, Strümp, Meerbusch, Rhein-Kreis Neuss, Nordrhein-Westfalen, 40670, Deutschland",
+   "address": {
+    "building": "Städtisches Meerbusch-Gymnasium Sporthallen",
+    "house_number": "58",
+    "road": "Mönkesweg",
+    "village": "Strümp",
+    "town": "Meerbusch",
+    "county": "Rhein-Kreis Neuss",
+    "state": "Nordrhein-Westfalen",
+    "ISO3166-2-lvl4": "DE-NW",
+    "postcode": "40670",
+    "country": "Deutschland",
+    "country_code": "de"
+   },
+   "boundingbox": [
+    "51.2786324",
+    "51.2793238",
+    "6.6494670",
+    "6.6506971"
+   ]
+  }
+ ],
+ "Hochstraße 1, 40670 Meerbusch": [
+  {
+   "place_id": 112702017,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 119988570,
+   "lat": "51.2711669",
+   "lon": "6.6219495",
+   "category": "building",
+   "type": "office",
+   "place_rank": 30,
+   "importance": 5.1206988631983174e-05,
+   "addresstype": "building",
+   "name": "",
+   "display_name": "1, Hochstraße, Schweinheim, Osterath, Meerbusch, Rhein-Kreis Neuss, Nordrhein-Westfalen, 40670, Deutschland",
+   "address": {
+    "house_number": "1",
+    "road": "Hochstraße",
+    "hamlet": "Schweinheim",
+    "suburb": "Osterath",
+    "town": "Meerbusch",
+    "county": "Rhein-Kreis Neuss",
+    "state": "Nordrhein-Westfalen",
+    "ISO3166-2-lvl4": "DE-NW",
+    "postcode": "40670",
+    "country": "Deutschland",
+    "country_code": "de"
+   },
+   "boundingbox": [
+    "51.2709959",
+    "51.2712918",
+    "6.6217400",
+    "6.6221298"
+   ]
+  }
+ ],
+ "Berta-Benz-Straße 8, 40670 Meerbusch": [
+  {
+   "place_id": 112912108,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 136214750,
+   "lat": "51.2765466",
+   "lon": "6.6434237",
+   "category": "building",
+   "type": "yes",
+   "place_rank": 30,
+   "importance": 5.1206988631983174e-05,
+   "addresstype": "building",
+   "name": "Baubetriebshof, Friedhöfe, Grünflächen - Stadt Meerbusch",
+   "display_name": "Baubetriebshof, Friedhöfe, Grünflächen - Stadt Meerbusch, 8, Berta-Benz-Straße, Strümp, Meerbusch, Rhein-Kreis Neuss, Nordrhein-Westfalen, 40670, Deutschland",
+   "address": {
+    "building": "Baubetriebshof, Friedhöfe, Grünflächen - Stadt Meerbusch",
+    "house_number": "8",
+    "road": "Berta-Benz-Straße",
+    "village": "Strümp",
+    "town": "Meerbusch",
+    "county": "Rhein-Kreis Neuss",
+    "state": "Nordrhein-Westfalen",
+    "ISO3166-2-lvl4": "DE-NW",
+    "postcode": "40670",
+    "country": "Deutschland",
+    "country_code": "de"
+   },
+   "boundingbox": [
+    "51.2763652",
+    "51.2767280",
+    "6.6432215",
+    "6.6436260"
+   ]
+  }
+ ],
+ "Alter Kirchweg 57, 40667 Meerbusch": [
+  {
+   "place_id": 112168724,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 46933749,
+   "lat": "51.2535232",
+   "lon": "6.6976429",
+   "category": "building",
+   "type": "yes",
+   "place_rank": 30,
+   "importance": 5.1206988631983174e-05,
+   "addresstype": "building",
+   "name": "",
+   "display_name": "57, Alter Kirchweg, Niederdonk, Büderich, Meerbusch, Rhein-Kreis Neuss, Nordrhein-Westfalen, 40667, Deutschland",
+   "address": {
+    "house_number": "57",
+    "road": "Alter Kirchweg",
+    "suburb": "Niederdonk",
+    "town": "Meerbusch",
+    "county": "Rhein-Kreis Neuss",
+    "state": "Nordrhein-Westfalen",
+    "ISO3166-2-lvl4": "DE-NW",
+    "postcode": "40667",
+    "country": "Deutschland",
+    "country_code": "de"
+   },
+   "boundingbox": [
+    "51.2534044",
+    "51.2535757",
+    "6.6975665",
+    "6.6977369"
+   ]
+  }
+ ]
+}

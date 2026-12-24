@@ -1,0 +1,257 @@
+# Hinweise auf Defis, deren genauer Standort uns fehlt.
+# Kreise mit Einträgen werden auf der Deutschlandkarte schraffiert und mit Quelle aufgelistet.
+# Sie zählen in keiner Auswertung mit.
+#   status:   vorhanden | angekündigt | geplant
+#   geprueft: true = Quellseite selbst gelesen, false = nur Auszug der Websuche
+#   anzahl:   nur, wenn die Quelle sie nennt
+# Weggelassen am 24.12.2026: Einträge ohne Quellen-URL (Bitterfeld, Möser/Körbelitz), Suhl (Beleg nennt
+# die Stadt nicht) und Orte, die eine Meldung nur aus einem ausgeschlossenen Register wiedergibt.
+hinweise:
+- ags: "15083"
+  ort: Gröningen
+  was: Milchhof Helming (Betriebsgelände)
+  anzahl: 1
+  status: vorhanden
+  grund: nicht hausgenau geokodierbar
+  quelle: https://www.drk-wanzleben.de/aktuell/presse-service/meldung/defis-gehen-ins-ganze-land.html
+  geprueft: true
+- ags: "15083"
+  ort: Kroppenstedt
+  was: DRK-Begegnungsstätte, Am Turnplatz 1
+  anzahl: null
+  status: vorhanden
+  grund: nicht hausgenau geokodierbar
+  quelle: https://www.drk-wanzleben.de/aktuell/presse-service/meldung/defis-gehen-ins-ganze-land.html
+  geprueft: true
+- ags: "15083"
+  ort: Wolmirstedt
+  was: Freibad
+  anzahl: null
+  status: vorhanden
+  grund: nicht hausgenau geokodierbar
+  quelle: https://www.drk-wanzleben.de/aktuell/presse-service/meldung/lebensretter-hier-finden-buerger-defibrillatoren.html
+  geprueft: true
+- ags: "15083"
+  ort: Verbandsgemeinde Flechtingen
+  was: Defis an drei Vereine überreicht
+  anzahl: 3
+  status: vorhanden
+  grund: Vereine und Standorte nicht genannt
+  quelle: https://www.drk-wanzleben.de/aktuell/presse-service/meldung/lebensretter-hier-finden-buerger-defibrillatoren.html
+  geprueft: true
+- ags: "15082"
+  ort: Köthen (Anhalt)
+  was: öffentliche Toiletten auf dem Friedhof
+  anzahl: 1
+  status: vorhanden
+  grund: Friedhof nicht genannt
+  quelle: https://www.radiosaw.de/artikel/koethen-stadt-installiert-defibrillatoren
+  geprueft: true
+- ags: "16077"
+  ort: Schmölln
+  was: Friedrich-Jahn-Turnhalle, Außenbereich
+  anzahl: 1
+  status: angekündigt
+  grund: Montage für August 2026 angekündigt; nicht hausgenau geokodierbar
+  quelle: https://www.schmoelln.de/stadt-und-rathaus/weitere-seiten/presseberichte/2026/08/zwei-neue-defibrillatoren-fuer-schmoellner-sportstaetten
+  geprueft: true
+- ags: "16077"
+  ort: Schmölln
+  was: Feuerwehr-Hauptwache am Brauereiteich
+  anzahl: null
+  status: vorhanden
+  grund: keine Adresse in der Quelle
+  quelle: https://www.schmoelln.de/stadt-und-rathaus/weitere-seiten/presseberichte/2026/08/zwei-neue-defibrillatoren-fuer-schmoellner-sportstaetten
+  geprueft: true
+- ags: "16077"
+  ort: Schmölln
+  was: Freizeitbad TATAMI
+  anzahl: null
+  status: vorhanden
+  grund: keine Adresse in der Quelle
+  quelle: https://www.schmoelln.de/stadt-und-rathaus/weitere-seiten/presseberichte/2026/08/zwei-neue-defibrillatoren-fuer-schmoellner-sportstaetten
+  geprueft: true
+- ags: "16077"
+  ort: Schmölln
+  was: SV 1913 Schmölln
+  anzahl: null
+  status: vorhanden
+  grund: keine Adresse in der Quelle
+  quelle: https://www.schmoelln.de/stadt-und-rathaus/weitere-seiten/presseberichte/2026/08/zwei-neue-defibrillatoren-fuer-schmoellner-sportstaetten
+  geprueft: true
+- ags: "16077"
+  ort: Großstöbnitz
+  was: Freiwillige Feuerwehr
+  anzahl: null
+  status: vorhanden
+  grund: keine Adresse in der Quelle
+  quelle: https://www.schmoelln.de/stadt-und-rathaus/weitere-seiten/presseberichte/2026/08/zwei-neue-defibrillatoren-fuer-schmoellner-sportstaetten
+  geprueft: true
+- ags: "16077"
+  ort: Untschen/Lohma
+  was: Freiwillige Feuerwehr
+  anzahl: null
+  status: vorhanden
+  grund: keine Adresse in der Quelle
+  quelle: https://www.schmoelln.de/stadt-und-rathaus/weitere-seiten/presseberichte/2026/08/zwei-neue-defibrillatoren-fuer-schmoellner-sportstaetten
+  geprueft: true
+- ags: "16077"
+  ort: Wildenbörten
+  was: Sportstätten
+  anzahl: null
+  status: vorhanden
+  grund: keine Adresse in der Quelle
+  quelle: https://www.schmoelln.de/stadt-und-rathaus/weitere-seiten/presseberichte/2026/08/zwei-neue-defibrillatoren-fuer-schmoellner-sportstaetten
+  geprueft: true
+- ags: "16077"
+  ort: Weißbach
+  was: Sportverein 1951
+  anzahl: null
+  status: vorhanden
+  grund: keine Adresse in der Quelle
+  quelle: https://www.schmoelln.de/stadt-und-rathaus/weitere-seiten/presseberichte/2026/08/zwei-neue-defibrillatoren-fuer-schmoellner-sportstaetten
+  geprueft: true
+- ags: "12071"
+  ort: Guben
+  was: Defibrillatoren aus dem Bürgerbudget 2026
+  anzahl: null
+  status: geplant
+  grund: Standorte nicht bekannt; Quellseite nicht gelesen
+  quelle: https://www.niederlausitz-aktuell.de/niederlausitz-aktuell/orte/spree-neisse/guben/323607/guben-stadtverordnete-villa-guben-mehrgenerationenhaus-buergerbudget-defibrillatoren-2026.html
+  geprueft: false
+- ags: "03401"
+  ort: Delmenhorst
+  was: Stadion, Hauptgebäude (Düsternortstraße 55)
+  anzahl: 1
+  status: vorhanden
+  grund: nicht hausgenau geokodierbar
+  quelle: https://www.delmenhorst.de/leben/soziales/defibrillatoren.php
+  geprueft: true
+- ags: "03401"
+  ort: Delmenhorst
+  was: Sporthalle Am Stadtbad (Am Stadtbad 1)
+  anzahl: 1
+  status: vorhanden
+  grund: nicht hausgenau geokodierbar
+  quelle: https://www.delmenhorst.de/leben/soziales/defibrillatoren.php
+  geprueft: true
+- ags: "03401"
+  ort: Delmenhorst
+  was: Sporthalle Am Stadion (Düsternortstraße 57B)
+  anzahl: 1
+  status: vorhanden
+  grund: nicht hausgenau geokodierbar
+  quelle: https://www.delmenhorst.de/leben/soziales/defibrillatoren.php
+  geprueft: true
+- ags: "03401"
+  ort: Delmenhorst
+  was: Sporthalle Blücherweg
+  anzahl: 1
+  status: vorhanden
+  grund: nicht hausgenau geokodierbar
+  quelle: https://www.delmenhorst.de/leben/soziales/defibrillatoren.php
+  geprueft: true
+- ags: "03401"
+  ort: Delmenhorst
+  was: Sporthalle Rosenstraße (Rosenstraße 11)
+  anzahl: 1
+  status: vorhanden
+  grund: nicht hausgenau geokodierbar
+  quelle: https://www.delmenhorst.de/leben/soziales/defibrillatoren.php
+  geprueft: true
+- ags: "03401"
+  ort: Delmenhorst
+  was: Wasserwerk Annenheide
+  anzahl: 1
+  status: vorhanden
+  grund: nicht hausgenau geokodierbar
+  quelle: https://www.delmenhorst.de/leben/soziales/defibrillatoren.php
+  geprueft: true
+- ags: "03401"
+  ort: Delmenhorst
+  was: Kläranlage, altes Betriebsgebäude
+  anzahl: 1
+  status: vorhanden
+  grund: nicht hausgenau geokodierbar
+  quelle: https://www.delmenhorst.de/leben/soziales/defibrillatoren.php
+  geprueft: true
+- ags: "03401"
+  ort: Delmenhorst
+  was: StadtWerke ServiceCenter Lange Straße
+  anzahl: 1
+  status: vorhanden
+  grund: nicht hausgenau geokodierbar
+  quelle: https://www.delmenhorst.de/leben/soziales/defibrillatoren.php
+  geprueft: true
+- ags: "05916"
+  ort: Herne
+  was: Flottmann-Hallen
+  anzahl: 1
+  status: vorhanden
+  grund: nicht hausgenau geokodierbar; nur Suchauszug
+  quelle: https://www.piraten-herne.de/piraten-wirken-herner-piraten-begruessen-schnelle-umsetzung-bei-defibrillatoren/
+  geprueft: false
+- ags: "05916"
+  ort: Herne
+  was: Minizoo Revierpark Gysenberg (Notfallkoffer mit Defibrillator im Eingangsbereich)
+  anzahl: 1
+  status: vorhanden
+  grund: nicht hausgenau geokodierbar; nur Suchauszug
+  quelle: https://www.halloherne.de/artikel/notfallkoffer-am-minizoo-im-gysenberg-31606.htm
+  geprueft: false
+- ags: "05915"
+  ort: Hamm
+  was: Zentralhallen (Veranstaltungshalle)
+  anzahl: 1
+  status: vorhanden
+  grund: nicht hausgenau geokodierbar; nur Suchauszug
+  quelle: https://hammwiki.info/wiki/Zentralhallen_Hamm
+  geprueft: false
+- ags: "05915"
+  ort: Hamm
+  was: Maximare (Sanitätsraum)
+  anzahl: 1
+  status: vorhanden
+  grund: nicht hausgenau geokodierbar; nur Suchauszug
+  quelle: https://hammwiki.info/wiki/Maximare
+  geprueft: false
+- ags: "05915"
+  ort: Hamm
+  was: Berufsförderungswerk (Beim Pförtner)
+  anzahl: 1
+  status: vorhanden
+  grund: nicht hausgenau geokodierbar; nur Suchauszug
+  quelle: https://hammwiki.info/wiki/Berufsf%C3%B6rderungswerk_Hamm_GmbH
+  geprueft: false
+- ags: "05915"
+  ort: Hamm
+  was: Märkisches Gymnasium (Während der Öffnungszeiten)
+  anzahl: 1
+  status: vorhanden
+  grund: nicht hausgenau geokodierbar; nur Suchauszug
+  quelle: https://hammwiki.info/wiki/M%C3%A4rkisches_Gymnasium
+  geprueft: false
+- ags: "05915"
+  ort: Hamm
+  was: Maximilianpark
+  anzahl: 1
+  status: vorhanden
+  grund: Gelände zu weitläufig; nur Suchauszug
+  quelle: https://hammwiki.info/wiki/Kategorie:Defibrillatoren
+  geprueft: false
+- ags: "05914"
+  ort: Hagen
+  was: Kiosk am Bismarckturm (während der Öffnungszeiten des Kiosks)
+  anzahl: 1
+  status: vorhanden
+  grund: nicht hausgenau geokodierbar; nur Suchauszug
+  quelle: https://www.laienreanimationkannjeder.de/2026/06/05/ein-weiterer-defibrillator-fuer-hagen/
+  geprueft: false
+- ags: "05162"
+  ort: Meerbusch
+  was: Verwaltungsgebäude, Dr. Franz-Schütz-Platz (OG links)
+  anzahl: 1
+  status: vorhanden
+  grund: keine Hausnummer im Datensatz
+  quelle: https://opendata.rhein-kreis-neuss.de/explore/dataset/meerbusch-standorte-von-defibrillatoren/
+  geprueft: true

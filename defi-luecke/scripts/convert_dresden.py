@@ -16,7 +16,7 @@ CLS = "{http://www.cardogis.com/kommisdd}"
 
 
 def main() -> None:
-    r = requests.get(URL, headers={"User-Agent": "defi-luecke/0.2 (Schulprojekt)"}, timeout=120)
+    r = requests.get(URL, headers={"User-Agent": "open-data-client/1.0"}, timeout=120)
     r.raise_for_status()
     features = []
     for el in ET.fromstring(r.content).iter(f"{CLS}L392"):

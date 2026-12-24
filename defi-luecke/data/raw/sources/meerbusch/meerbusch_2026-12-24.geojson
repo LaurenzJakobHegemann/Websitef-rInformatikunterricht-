@@ -1,0 +1,239 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.6362861,
+     51.2671527
+    ]
+   },
+   "properties": {
+    "id": 1,
+    "location": "Verwaltungsgebäude",
+    "description": "Reserve Keller",
+    "address": "Neusser Feldweg 4, 40670 Meerbusch",
+    "geocoder": "Nominatim",
+    "geocode_type": "amenity"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.6322057,
+     51.2707617
+    ]
+   },
+   "properties": {
+    "id": 2,
+    "location": "Nikolaus-Schule",
+    "description": "Eigentum des Osterather Turnvereins",
+    "address": "Wienenweg 38, 40670 Meerbusch",
+    "geocoder": "Nominatim",
+    "geocode_type": "amenity"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.6362861,
+     51.2671527
+    ]
+   },
+   "properties": {
+    "id": 4,
+    "location": "Verwaltungsgebäude",
+    "description": "Orga, Haupteingang",
+    "address": "Neusser Feldweg 4, 40670 Meerbusch",
+    "geocoder": "Nominatim",
+    "geocode_type": "amenity"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.6890487,
+     51.3077478
+    ]
+   },
+   "properties": {
+    "id": 5,
+    "location": "Forstenberghalle",
+    "description": "rechts hinter der Tribüne",
+    "address": "Wittenberger Straße 21, 40668 Meerbusch",
+    "geocoder": "Nominatim",
+    "geocode_type": "amenity"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.6202278,
+     51.2702736
+    ]
+   },
+   "properties": {
+    "id": 6,
+    "location": "Verwaltungsgebäude",
+    "description": "1. Etage Wartezone vor Sekretariat",
+    "address": "Bommershöfer Weg 2-8, 40670 Meerbusch",
+    "geocoder": "Nominatim",
+    "geocode_type": "shop"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.6362861,
+     51.2671527
+    ]
+   },
+   "properties": {
+    "id": 7,
+    "location": "Verwaltungsgebäude",
+    "description": "Orga, Nebeneingang Asyl Keller",
+    "address": "Neusser Feldweg 4, 40670 Meerbusch",
+    "geocoder": "Nominatim",
+    "geocode_type": "amenity"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.689231,
+     51.2546039
+    ]
+   },
+   "properties": {
+    "id": 8,
+    "location": "Hallenbad",
+    "description": "Eingangshalle",
+    "address": "Friedenstraße 21, 40667 Meerbusch",
+    "geocoder": "Nominatim",
+    "geocode_type": "leisure"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.6890487,
+     51.3077478
+    ]
+   },
+   "properties": {
+    "id": 9,
+    "location": "Verwaltungsgebäude",
+    "description": "EG Hintereingang",
+    "address": "Wittenberger Straße 21, 40668 Meerbusch",
+    "geocoder": "Nominatim",
+    "geocode_type": "amenity"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.6501156,
+     51.2788769
+    ]
+   },
+   "properties": {
+    "id": 10,
+    "location": "Meerbusch-Gymnasium",
+    "description": "Im Flur zwischen der Groß- und Zweifachsporthalle",
+    "address": "Mönkesweg 58, 40670 Meerbusch",
+    "geocoder": "Nominatim",
+    "geocode_type": "building"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.6890487,
+     51.3077478
+    ]
+   },
+   "properties": {
+    "id": 11,
+    "location": "Verwaltungsgebäude",
+    "description": "Bürgerhaus Flur",
+    "address": "Wittenberger Straße 21, 40668 Meerbusch",
+    "geocoder": "Nominatim",
+    "geocode_type": "amenity"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.6219495,
+     51.2711669
+    ]
+   },
+   "properties": {
+    "id": 12,
+    "location": "Verwaltungsgebäude",
+    "description": "EG Flur",
+    "address": "Hochstraße 1, 40670 Meerbusch",
+    "geocoder": "Nominatim",
+    "geocode_type": "building"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.6434237,
+     51.2765466
+    ]
+   },
+   "properties": {
+    "id": 13,
+    "location": "Baubetriebshof",
+    "description": "EG Flur",
+    "address": "Berta-Benz-Straße 8, 40670 Meerbusch",
+    "geocoder": "Nominatim",
+    "geocode_type": "building"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.6976429,
+     51.2535232
+    ]
+   },
+   "properties": {
+    "id": 14,
+    "location": "Standesamt",
+    "description": "OG Flur",
+    "address": "Alter Kirchweg 57, 40667 Meerbusch",
+    "geocoder": "Nominatim",
+    "geocode_type": "building"
+   }
+  }
+ ]
+}

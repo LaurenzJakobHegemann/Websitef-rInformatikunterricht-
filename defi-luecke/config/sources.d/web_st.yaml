@@ -1,0 +1,10 @@
+web_st:
+  name: "Webrecherche Sachsen-Anhalt (Jerichower Land, Salzlandkreis, Anhalt-Bitterfeld, Börde, Saalekreis)"
+  kind: web
+  file: "data/raw/sources/web_st/web_st_2026-12-24.geojson"
+  format: geojson
+  parser: geojson
+  fields: {location: defibrillator_location, description: [address, access_note], url: source_url}
+  license: "Angaben öffentlicher Webseiten, Nutzung nicht geklärt (Quelle je Standort)"
+  area: "Sachsen-Anhalt (5 Kreise)"
+  count_in_coverage: verified

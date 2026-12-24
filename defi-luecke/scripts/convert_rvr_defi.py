@@ -26,7 +26,7 @@ PARAMS = {
 
 def main() -> None:
     r = requests.get(
-        URL, params=PARAMS, headers={"User-Agent": "defi-luecke/0.2 (Schulprojekt)"}, timeout=300
+        URL, params=PARAMS, headers={"User-Agent": "open-data-client/1.0"}, timeout=300
     )
     r.raise_for_status()
     fc = r.json()

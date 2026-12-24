@@ -10,4 +10,4 @@ gelsenkirchen:
   license: "Datenlizenz Deutschland – Zero – Version 2.0"
   attribution: "Stadt Gelsenkirchen, dl-de/zero-2-0"
   area: "Gelsenkirchen"
-  count_in_coverage: false
+  count_in_coverage: true

@@ -1,0 +1,2544 @@
+{
+ "Fischstraße 30, Delmenhorst": [
+  {
+   "place_id": 142507597,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 49049342,
+   "lat": "53.0521705",
+   "lon": "8.6337840",
+   "category": "building",
+   "type": "yes",
+   "place_rank": 30,
+   "importance": 6.0855268177264323e-05,
+   "addresstype": "building",
+   "name": "",
+   "display_name": "30, Fischstraße, Güterbahnhof Süd, Mitte, Delmenhorst, Dötlingen, Niedersachsen, 27749, Deutschland",
+   "address": {
+    "house_number": "30",
+    "road": "Fischstraße",
+    "neighbourhood": "Güterbahnhof Süd",
+    "suburb": "Mitte",
+    "town": "Delmenhorst",
+    "municipality": "Dötlingen",
+    "state": "Niedersachsen",
+    "ISO3166-2-lvl4": "DE-NI",
+    "postcode": "27749",
+    "country": "Deutschland",
+    "country_code": "de"
+   },
+   "boundingbox": [
+    "53.0521123",
+    "53.0522285",
+    "8.6336500",
+    "8.6339180"
+   ]
+  }
+ ],
+ "Düsternortstraße 55, Delmenhorst": [
+  {
+   "place_id": 141364372,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 804732309,
+   "lat": "53.0261257",
+   "lon": "8.6351600",
+   "category": "highway",
+   "type": "residential",
+   "place_rank": 26,
+   "importance": 0.05339418860151061,
+   "addresstype": "residential",
+   "name": "Düsternortstraße",
+   "display_name": "Düsternortstraße, Overbergstraße, Düsternort, Delmenhorst, Dötlingen, Niedersachsen, 27755, Deutschland",
+   "address": {
+    "road": "Düsternortstraße",
+    "neighbourhood": "Overbergstraße",
+    "suburb": "Düsternort",
+    "town": "Delmenhorst",
+    "municipality": "Dötlingen",
+    "state": "Niedersachsen",
+    "ISO3166-2-lvl4": "DE-NI",
+    "postcode": "27755",
+    "country": "Deutschland",
+    "country_code": "de"
+   },
+   "boundingbox": [
+    "53.0259627",
+    "53.0262886",
+    "8.6349227",
+    "8.6353974"
+   ]
+  }
+ ],
+ "Max-Planck-Straße 4, Delmenhorst": [
+  {
+   "place_id": 142034966,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 56144166,
+   "lat": "53.0438249",
+   "lon": "8.6308581",
+   "category": "amenity",
+   "type": "school",
+   "place_rank": 30,
+   "importance": 0.17283327415591612,
+   "addresstype": "amenity",
+   "name": "Max-Planck-Gymnasium",
+   "display_name": "Max-Planck-Gymnasium, 4, Max-Planck-Straße, Wiekhorn, Mitte, Delmenhorst, Dötlingen, Niedersachsen, 27749, Deutschland",
+   "address": {
+    "amenity": "Max-Planck-Gymnasium",
+    "house_number": "4",
+    "road": "Max-Planck-Straße",
+    "neighbourhood": "Wiekhorn",
+    "suburb": "Mitte",
+    "town": "Delmenhorst",
+    "municipality": "Dötlingen",
+    "state": "Niedersachsen",
+    "ISO3166-2-lvl4": "DE-NI",
+    "postcode": "27749",
+    "country": "Deutschland",
+    "country_code": "de"
+   },
+   "boundingbox": [
+    "53.0428450",
+    "53.0446286",
+    "8.6293499",
+    "8.6325984"
+   ]
+  }
+ ],
+ "Rudolf-Königer-Straße 35, Delmenhorst": [
+  {
+   "place_id": 141462551,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 256148525,
+   "lat": "53.0481028",
+   "lon": "8.6199077",
+   "category": "building",
+   "type": "fire_station",
+   "place_rank": 30,
+   "importance": 6.0855268177264323e-05,
+   "addresstype": "building",
+   "name": "",
+   "display_name": "35, Rudolf-Königer-Straße, Berufsbildende Schule II, Deichhorst, Delmenhorst, Dötlingen, Niedersachsen, 27753, Deutschland",
+   "address": {
+    "house_number": "35",
+    "road": "Rudolf-Königer-Straße",
+    "neighbourhood": "Berufsbildende Schule II",
+    "suburb": "Deichhorst",
+    "town": "Delmenhorst",
+    "municipality": "Dötlingen",
+    "state": "Niedersachsen",
+    "ISO3166-2-lvl4": "DE-NI",
+    "postcode": "27753",
+    "country": "Deutschland",
+    "country_code": "de"
+   },
+   "boundingbox": [
+    "53.0479780",
+    "53.0482246",
+    "8.6197631",
+    "8.6200411"
+   ]
+  }
+ ],
+ "Lange Straße 1a, Delmenhorst": [
+  {
+   "place_id": 141409025,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "node",
+   "osm_id": 647277828,
+   "lat": "53.0496417",
+   "lon": "8.6257617",
+   "category": "amenity",
+   "type": "library",
+   "place_rank": 30,
+   "importance": 6.0855268177264323e-05,
+   "addresstype": "amenity",
+   "name": "Stadtbücherei Delmenhorst",
+   "display_name": "Stadtbücherei Delmenhorst, 1a, Lange Straße, Mitte, Delmenhorst, Dötlingen, Niedersachsen, 27749, Deutschland",
+   "address": {
+    "amenity": "Stadtbücherei Delmenhorst",
+    "house_number": "1a",
+    "road": "Lange Straße",
+    "neighbourhood": "Lange Straße",
+    "suburb": "Mitte",
+    "town": "Delmenhorst",
+    "municipality": "Dötlingen",
+    "state": "Niedersachsen",
+    "ISO3166-2-lvl4": "DE-NI",
+    "postcode": "27749",
+    "country": "Deutschland",
+    "country_code": "de"
+   },
+   "boundingbox": [
+    "53.0495917",
+    "53.0496917",
+    "8.6257117",
+    "8.6258117"
+   ]
+  }
+ ],
+ "Rathausplatz 1, Delmenhorst": [
+  {
+   "place_id": 142394306,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 266232562,
+   "lat": "53.0478062",
+   "lon": "8.6282766",
+   "category": "amenity",
+   "type": "townhall",
+   "place_rank": 30,
+   "importance": 0.18554865524912875,
+   "addresstype": "amenity",
+   "name": "Rathaus Delmenhorst",
+   "display_name": "Rathaus Delmenhorst, 1, Rathausplatz, Lange Straße, Mitte, Delmenhorst, Dötlingen, Niedersachsen, 27749, Deutschland",
+   "address": {
+    "amenity": "Rathaus Delmenhorst",
+    "house_number": "1",
+    "road": "Rathausplatz",
+    "neighbourhood": "Lange Straße",
+    "suburb": "Mitte",
+    "town": "Delmenhorst",
+    "municipality": "Dötlingen",
+    "state": "Niedersachsen",
+    "ISO3166-2-lvl4": "DE-NI",
+    "postcode": "27749",
+    "country": "Deutschland",
+    "country_code": "de"
+   },
+   "boundingbox": [
+    "53.0475657",
+    "53.0480447",
+    "8.6272059",
+    "8.6285697"
+   ]
+  }
+ ],
+ "Am Turbinenhaus 11, Delmenhorst": [
+  {
+   "place_id": 143071777,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 176503069,
+   "lat": "53.0541120",
+   "lon": "8.6387093",
+   "category": "building",
+   "type": "school",
+   "place_rank": 30,
+   "importance": 6.0855268177264323e-05,
+   "addresstype": "building",
+   "name": "Volkshochschule",
+   "display_name": "Volkshochschule, 11, Am Turbinenhaus, Otto-Jenzok-Straße, Schafkoven/Donneresch, Bungerhof, Delmenhorst, Dötlingen, Niedersachsen, 27749, Deutschland",
+   "address": {
+    "building": "Volkshochschule",
+    "house_number": "11",
+    "road": "Am Turbinenhaus",
+    "city_block": "Otto-Jenzok-Straße",
+    "suburb": "Schafkoven/Donneresch",
+    "village": "Bungerhof",
+    "town": "Delmenhorst",
+    "municipality": "Dötlingen",
+    "state": "Niedersachsen",
+    "ISO3166-2-lvl4": "DE-NI",
+    "postcode": "27749",
+    "country": "Deutschland",
+    "country_code": "de"
+   },
+   "boundingbox": [
+    "53.0539459",
+    "53.0542771",
+    "8.6383944",
+    "8.6389668"
+   ]
+  }
+ ],
+ "Am Stadtbad 2, Delmenhorst": [
+  {
+   "place_id": 141906930,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 37697068,
+   "lat": "53.0454881",
+   "lon": "8.6209020",
+   "category": "leisure",
+   "type": "water_park",
+   "place_rank": 30,
+   "importance": 6.0855268177264323e-05,
+   "addresstype": "leisure",
+   "name": "GraftTherme",
+   "display_name": "GraftTherme, 2, Am Stadtbad, Wiekhorn, Mitte, Delmenhorst, Dötlingen, Niedersachsen, 27753, Deutschland",
+   "address": {
+    "leisure": "GraftTherme",
+    "house_number": "2",
+    "road": "Am Stadtbad",
+    "neighbourhood": "Wiekhorn",
+    "suburb": "Mitte",
+    "town": "Delmenhorst",
+    "municipality": "Dötlingen",
+    "state": "Niedersachsen",
+    "ISO3166-2-lvl4": "DE-NI",
+    "postcode": "27753",
+    "country": "Deutschland",
+    "country_code": "de"
+   },
+   "boundingbox": [
+    "53.0451148",
+    "53.0458608",
+    "8.6200586",
+    "8.6217127"
+   ]
+  }
+ ],
+ "Am Stadtwall 1, Delmenhorst": [
+  {
+   "place_id": 142215973,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 266030554,
+   "lat": "53.0482131",
+   "lon": "8.6273655",
+   "category": "highway",
+   "type": "residential",
+   "place_rank": 26,
+   "importance": 0.05339418860151061,
+   "addresstype": "residential",
+   "name": "Am Stadtwall",
+   "display_name": "Am Stadtwall, Lange Straße, Mitte, Delmenhorst, Dötlingen, Niedersachsen, 27749, Deutschland",
+   "address": {
+    "road": "Am Stadtwall",
+    "neighbourhood": "Lange Straße",
+    "suburb": "Mitte",
+    "town": "Delmenhorst",
+    "municipality": "Dötlingen",
+    "state": "Niedersachsen",
+    "ISO3166-2-lvl4": "DE-NI",
+    "postcode": "27749",
+    "country": "Deutschland",
+    "country_code": "de"
+   },
+   "boundingbox": [
+    "53.0480559",
+    "53.0483597",
+    "8.6272169",
+    "8.6275246"
+   ]
+  }
+ ],
+ "Rathausplatz 2, Delmenhorst": [
+  {
+   "place_id": 142163238,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 52918641,
+   "lat": "53.0483565",
+   "lon": "8.6284970",
+   "category": "amenity",
+   "type": "community_centre",
+   "place_rank": 30,
+   "importance": 0.12743869505990896,
+   "addresstype": "amenity",
+   "name": "Markthalle",
+   "display_name": "Markthalle, 2, Rathausplatz, Lange Straße, Mitte, Delmenhorst, Dötlingen, Niedersachsen, 27749, Deutschland",
+   "address": {
+    "amenity": "Markthalle",
+    "house_number": "2",
+    "road": "Rathausplatz",
+    "neighbourhood": "Lange Straße",
+    "suburb": "Mitte",
+    "town": "Delmenhorst",
+    "municipality": "Dötlingen",
+    "state": "Niedersachsen",
+    "ISO3166-2-lvl4": "DE-NI",
+    "postcode": "27749",
+    "country": "Deutschland",
+    "country_code": "de"
+   },
+   "boundingbox": [
+    "53.0482240",
+    "53.0484720",
+    "8.6281564",
+    "8.6288168"
+   ]
+  }
+ ],
+ "Schulstraße 19, Delmenhorst": [
+  {
+   "place_id": 140401066,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 56143781,
+   "lat": "53.0509879",
+   "lon": "8.6308958",
+   "category": "amenity",
+   "type": "music_school",
+   "place_rank": 30,
+   "importance": 6.0855268177264323e-05,
+   "addresstype": "amenity",
+   "name": "Musikschule der Stadt Delmenhorst",
+   "display_name": "Musikschule der Stadt Delmenhorst, 19, Schulstraße, Lange Straße, Mitte, Delmenhorst, Dötlingen, Niedersachsen, 27749, Deutschland",
+   "address": {
+    "amenity": "Musikschule der Stadt Delmenhorst",
+    "house_number": "19",
+    "road": "Schulstraße",
+    "neighbourhood": "Lange Straße",
+    "suburb": "Mitte",
+    "town": "Delmenhorst",
+    "municipality": "Dötlingen",
+    "state": "Niedersachsen",
+    "ISO3166-2-lvl4": "DE-NI",
+    "postcode": "27749",
+    "country": "Deutschland",
+    "country_code": "de"
+   },
+   "boundingbox": [
+    "53.0507254",
+    "53.0512613",
+    "8.6305767",
+    "8.6312200"
+   ]
+  }
+ ],
+ "Am Turbinenhaus 10, Delmenhorst": [
+  {
+   "place_id": 142590029,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 25760640,
+   "lat": "53.0542294",
+   "lon": "8.6374438",
+   "category": "highway",
+   "type": "residential",
+   "place_rank": 26,
+   "importance": 0.05339418860151061,
+   "addresstype": "residential",
+   "name": "Am Turbinenhaus",
+   "display_name": "Am Turbinenhaus, Otto-Jenzok-Straße, Schafkoven/Donneresch, Bungerhof, Delmenhorst, Dötlingen, Niedersachsen, 27749, Deutschland",
+   "address": {
+    "road": "Am Turbinenhaus",
+    "city_block": "Otto-Jenzok-Straße",
+    "suburb": "Schafkoven/Donneresch",
+    "village": "Bungerhof",
+    "town": "Delmenhorst",
+    "municipality": "Dötlingen",
+    "state": "Niedersachsen",
+    "ISO3166-2-lvl4": "DE-NI",
+    "postcode": "27749",
+    "country": "Deutschland",
+    "country_code": "de"
+   },
+   "boundingbox": [
+    "53.0541824",
+    "53.0542805",
+    "8.6367437",
+    "8.6381437"
+   ]
+  }
+ ],
+ "Pestalozziweg 88, Delmenhorst": [
+  {
+   "place_id": 142061134,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "relation",
+   "osm_id": 5311958,
+   "lat": "53.0507599",
+   "lon": "8.6490894",
+   "category": "amenity",
+   "type": "school",
+   "place_rank": 30,
+   "importance": 6.0855268177264323e-05,
+   "addresstype": "amenity",
+   "name": "Integrierte Gesamtschule",
+   "display_name": "Integrierte Gesamtschule, 88, Pestalozziweg, Stephanusstift, Stickgras/Annenriede, Delmenhorst, Dötlingen, Niedersachsen, 27749, Deutschland",
+   "address": {
+    "amenity": "Integrierte Gesamtschule",
+    "house_number": "88",
+    "road": "Pestalozziweg",
+    "neighbourhood": "Stephanusstift",
+    "suburb": "Stickgras/Annenriede",
+    "town": "Delmenhorst",
+    "municipality": "Dötlingen",
+    "state": "Niedersachsen",
+    "ISO3166-2-lvl4": "DE-NI",
+    "postcode": "27749",
+    "country": "Deutschland",
+    "country_code": "de"
+   },
+   "boundingbox": [
+    "53.0483224",
+    "53.0514555",
+    "8.6473525",
+    "8.6522149"
+   ]
+  }
+ ],
+ "Am Stadtbad 4, Delmenhorst": [
+  {
+   "place_id": 142785348,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 619919116,
+   "lat": "53.0462133",
+   "lon": "8.6193554",
+   "category": "building",
+   "type": "civic",
+   "place_rank": 30,
+   "importance": 6.0855268177264323e-05,
+   "addresstype": "building",
+   "name": "",
+   "display_name": "4, Am Stadtbad, Wiekhorn, Mitte, Delmenhorst, Dötlingen, Niedersachsen, 27753, Deutschland",
+   "address": {
+    "house_number": "4",
+    "road": "Am Stadtbad",
+    "neighbourhood": "Wiekhorn",
+    "suburb": "Mitte",
+    "town": "Delmenhorst",
+    "municipality": "Dötlingen",
+    "state": "Niedersachsen",
+    "ISO3166-2-lvl4": "DE-NI",
+    "postcode": "27753",
+    "country": "Deutschland",
+    "country_code": "de"
+   },
+   "boundingbox": [
+    "53.0461168",
+    "53.0463097",
+    "8.6192201",
+    "8.6194906"
+   ]
+  }
+ ],
+ "Breslauer Straße 41, Delmenhorst": [
+  {
+   "place_id": 142230071,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 242948768,
+   "lat": "53.0371848",
+   "lon": "8.6387045",
+   "category": "building",
+   "type": "yes",
+   "place_rank": 30,
+   "importance": 6.0855268177264323e-05,
+   "addresstype": "building",
+   "name": "Lebenshilfe Kindergarten",
+   "display_name": "Lebenshilfe Kindergarten, 41, Breslauer Straße, Stadion, Düsternort, Delmenhorst, Dötlingen, Niedersachsen, 27755, Deutschland",
+   "address": {
+    "building": "Lebenshilfe Kindergarten",
+    "house_number": "41",
+    "road": "Breslauer Straße",
+    "neighbourhood": "Stadion",
+    "suburb": "Düsternort",
+    "town": "Delmenhorst",
+    "municipality": "Dötlingen",
+    "state": "Niedersachsen",
+    "ISO3166-2-lvl4": "DE-NI",
+    "postcode": "27755",
+    "country": "Deutschland",
+    "country_code": "de"
+   },
+   "boundingbox": [
+    "53.0370864",
+    "53.0373633",
+    "8.6385598",
+    "8.6389439"
+   ]
+  }
+ ],
+ "Cramerstraße 177, Delmenhorst": [
+  {
+   "place_id": 142740736,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 41961716,
+   "lat": "53.0455746",
+   "lon": "8.6361317",
+   "category": "building",
+   "type": "yes",
+   "place_rank": 30,
+   "importance": 6.0855268177264323e-05,
+   "addresstype": "building",
+   "name": "",
+   "display_name": "177, Cramerstraße, Wiekhorn, Mitte, Delmenhorst, Dötlingen, Niedersachsen, 27749, Deutschland",
+   "address": {
+    "house_number": "177",
+    "road": "Cramerstraße",
+    "neighbourhood": "Wiekhorn",
+    "suburb": "Mitte",
+    "town": "Delmenhorst",
+    "municipality": "Dötlingen",
+    "state": "Niedersachsen",
+    "ISO3166-2-lvl4": "DE-NI",
+    "postcode": "27749",
+    "country": "Deutschland",
+    "country_code": "de"
+   },
+   "boundingbox": [
+    "53.0454806",
+    "53.0456712",
+    "8.6359275",
+    "8.6363358"
+   ]
+  }
+ ],
+ "Moorkampstraße 30, Delmenhorst": [
+  {
+   "place_id": 141349349,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 960906856,
+   "lat": "53.0306300",
+   "lon": "8.6294451",
+   "category": "building",
+   "type": "kindergarten",
+   "place_rank": 30,
+   "importance": 6.0855268177264323e-05,
+   "addresstype": "building",
+   "name": "",
+   "display_name": "30, Moorkampstraße, Overbergstraße, Düsternort, Delmenhorst, Dötlingen, Niedersachsen, 27755, Deutschland",
+   "address": {
+    "house_number": "30",
+    "road": "Moorkampstraße",
+    "neighbourhood": "Overbergstraße",
+    "suburb": "Düsternort",
+    "town": "Delmenhorst",
+    "municipality": "Dötlingen",
+    "state": "Niedersachsen",
+    "ISO3166-2-lvl4": "DE-NI",
+    "postcode": "27755",
+    "country": "Deutschland",
+    "country_code": "de"
+   },
+   "boundingbox": [
+    "53.0304677",
+    "53.0308110",
+    "8.6289685",
+    "8.6298886"
+   ]
+  }
+ ],
+ "Schreberstraße 10, Delmenhorst": [
+  {
+   "place_id": 142139515,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 960906857,
+   "lat": "53.0185934",
+   "lon": "8.6472303",
+   "category": "building",
+   "type": "kindergarten",
+   "place_rank": 30,
+   "importance": 6.0855268177264323e-05,
+   "addresstype": "building",
+   "name": "",
+   "display_name": "10, Schreberstraße, Annenheide-Ost, Hasport/Annenheide, Delmenhorst, Niedersachsen, 27755, Deutschland",
+   "address": {
+    "house_number": "10",
+    "road": "Schreberstraße",
+    "neighbourhood": "Annenheide-Ost",
+    "suburb": "Hasport/Annenheide",
+    "town": "Delmenhorst",
+    "state": "Niedersachsen",
+    "ISO3166-2-lvl4": "DE-NI",
+    "postcode": "27755",
+    "country": "Deutschland",
+    "country_code": "de"
+   },
+   "boundingbox": [
+    "53.0184829",
+    "53.0188243",
+    "8.6467649",
+    "8.6476946"
+   ]
+  }
+ ],
+ "Mühlenstraße 146, Delmenhorst": [
+  {
+   "place_id": 142055103,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 52011338,
+   "lat": "53.0514543",
+   "lon": "8.6250094",
+   "category": "amenity",
+   "type": "bank",
+   "place_rank": 30,
+   "importance": 6.0855268177264323e-05,
+   "addresstype": "amenity",
+   "name": "Volksbank",
+   "display_name": "Volksbank, 146, Mühlenstraße, Ludwig-Kaufmann-Straße, Mitte, Delmenhorst, Dötlingen, Niedersachsen, 27753, Deutschland",
+   "address": {
+    "amenity": "Volksbank",
+    "house_number": "146",
+    "road": "Mühlenstraße",
+    "neighbourhood": "Ludwig-Kaufmann-Straße",
+    "suburb": "Mitte",
+    "town": "Delmenhorst",
+    "municipality": "Dötlingen",
+    "state": "Niedersachsen",
+    "ISO3166-2-lvl4": "DE-NI",
+    "postcode": "27753",
+    "country": "Deutschland",
+    "country_code": "de"
+   },
+   "boundingbox": [
+    "53.0512083",
+    "53.0516227",
+    "8.6248039",
+    "8.6252190"
+   ]
+  }
+ ],
+ "Am Stadtbad, Delmenhorst": [
+  {
+   "place_id": 141917249,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 27435270,
+   "lat": "53.0474669",
+   "lon": "8.6206320",
+   "category": "highway",
+   "type": "residential",
+   "place_rank": 26,
+   "importance": 0.05339418860151061,
+   "addresstype": "residential",
+   "name": "Am Stadtbad",
+   "display_name": "Am Stadtbad, Berufsbildende Schule II, Deichhorst, Delmenhorst, Dötlingen, Niedersachsen, 27753, Deutschland",
+   "address": {
+    "road": "Am Stadtbad",
+    "neighbourhood": "Berufsbildende Schule II",
+    "suburb": "Deichhorst",
+    "town": "Delmenhorst",
+    "municipality": "Dötlingen",
+    "state": "Niedersachsen",
+    "ISO3166-2-lvl4": "DE-NI",
+    "postcode": "27753",
+    "country": "Deutschland",
+    "country_code": "de"
+   },
+   "boundingbox": [
+    "53.0474131",
+    "53.0475207",
+    "8.6206163",
+    "8.6206477"
+   ]
+  }
+ ],
+ "Uhlandstraße, Delmenhorst": [
+  {
+   "place_id": 142244283,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 25829857,
+   "lat": "53.0586760",
+   "lon": "8.6188046",
+   "category": "highway",
+   "type": "residential",
+   "place_rank": 26,
+   "importance": 0.05339418860151061,
+   "addresstype": "residential",
+   "name": "Uhlandstraße",
+   "display_name": "Uhlandstraße, Goethestraße, Dwoberg/Ströhen, Bungerhof, Delmenhorst, Niedersachsen, 27753, Deutschland",
+   "address": {
+    "road": "Uhlandstraße",
+    "neighbourhood": "Goethestraße",
+    "suburb": "Dwoberg/Ströhen",
+    "village": "Bungerhof",
+    "town": "Delmenhorst",
+    "state": "Niedersachsen",
+    "ISO3166-2-lvl4": "DE-NI",
+    "postcode": "27753",
+    "country": "Deutschland",
+    "country_code": "de"
+   },
+   "boundingbox": [
+    "53.0579272",
+    "53.0594134",
+    "8.6176433",
+    "8.6199732"
+   ]
+  }
+ ],
+ "Am Stadion, Delmenhorst": [
+  {
+   "place_id": 142669229,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 324879321,
+   "lat": "53.0358208",
+   "lon": "8.6463990",
+   "category": "highway",
+   "type": "residential",
+   "place_rank": 26,
+   "importance": 0.05339418860151061,
+   "addresstype": "residential",
+   "name": "Am Stadion",
+   "display_name": "Am Stadion, Hakenweg, Stickgras/Annenriede, Delmenhorst, Dötlingen, Niedersachsen, 27755, Deutschland",
+   "address": {
+    "road": "Am Stadion",
+    "neighbourhood": "Hakenweg",
+    "suburb": "Stickgras/Annenriede",
+    "town": "Delmenhorst",
+    "municipality": "Dötlingen",
+    "state": "Niedersachsen",
+    "ISO3166-2-lvl4": "DE-NI",
+    "postcode": "27755",
+    "country": "Deutschland",
+    "country_code": "de"
+   },
+   "boundingbox": [
+    "53.0356196",
+    "53.0361031",
+    "8.6457251",
+    "8.6470456"
+   ]
+  }
+ ],
+ "Blücherweg, Delmenhorst": [
+  {
+   "place_id": 142106426,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 1234924264,
+   "lat": "53.0267666",
+   "lon": "8.6256909",
+   "category": "highway",
+   "type": "residential",
+   "place_rank": 26,
+   "importance": 0.05339418860151061,
+   "addresstype": "residential",
+   "name": "Blücherweg",
+   "display_name": "Blücherweg, Brendel, Brendel/Adelheide, Delmenhorst, Dötlingen, Niedersachsen, 27755, Deutschland",
+   "address": {
+    "road": "Blücherweg",
+    "neighbourhood": "Brendel",
+    "suburb": "Brendel/Adelheide",
+    "town": "Delmenhorst",
+    "municipality": "Dötlingen",
+    "state": "Niedersachsen",
+    "ISO3166-2-lvl4": "DE-NI",
+    "postcode": "27755",
+    "country": "Deutschland",
+    "country_code": "de"
+   },
+   "boundingbox": [
+    "53.0266319",
+    "53.0269013",
+    "8.6255614",
+    "8.6258203"
+   ]
+  }
+ ],
+ "Stubbenweg, Delmenhorst": [
+  {
+   "place_id": 150147613,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 23523724,
+   "lat": "53.0468569",
+   "lon": "8.6155919",
+   "category": "highway",
+   "type": "residential",
+   "place_rank": 26,
+   "importance": 0.05339418860151061,
+   "addresstype": "residential",
+   "name": "Stubbenweg",
+   "display_name": "Stubbenweg, Berufsbildende Schule II, Deichhorst, Delmenhorst, Niedersachsen, 27753, Deutschland",
+   "address": {
+    "road": "Stubbenweg",
+    "neighbourhood": "Berufsbildende Schule II",
+    "suburb": "Deichhorst",
+    "town": "Delmenhorst",
+    "state": "Niedersachsen",
+    "ISO3166-2-lvl4": "DE-NI",
+    "postcode": "27753",
+    "country": "Deutschland",
+    "country_code": "de"
+   },
+   "boundingbox": [
+    "53.0459250",
+    "53.0477149",
+    "8.6129647",
+    "8.6182066"
+   ]
+  }
+ ],
+ "Annenweg, Delmenhorst": [
+  {
+   "place_id": 141365140,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 26150304,
+   "lat": "53.0168364",
+   "lon": "8.6450650",
+   "category": "highway",
+   "type": "residential",
+   "place_rank": 26,
+   "importance": 0.05339418860151061,
+   "addresstype": "residential",
+   "name": "Annenweg",
+   "display_name": "Annenweg, Annenheide-Ost, Hasport/Annenheide, Delmenhorst, Niedersachsen, 27755, Deutschland",
+   "address": {
+    "road": "Annenweg",
+    "neighbourhood": "Annenheide-Ost",
+    "suburb": "Hasport/Annenheide",
+    "town": "Delmenhorst",
+    "state": "Niedersachsen",
+    "ISO3166-2-lvl4": "DE-NI",
+    "postcode": "27755",
+    "country": "Deutschland",
+    "country_code": "de"
+   },
+   "boundingbox": [
+    "53.0153138",
+    "53.0183574",
+    "8.6442812",
+    "8.6458517"
+   ]
+  }
+ ],
+ "Am Wehrhahn, Delmenhorst": [
+  {
+   "place_id": 142502480,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 51587533,
+   "lat": "53.0535542",
+   "lon": "8.6272673",
+   "category": "highway",
+   "type": "tertiary",
+   "place_rank": 26,
+   "importance": 0.05339418860151061,
+   "addresstype": "tertiary",
+   "name": "Am Wehrhahn",
+   "display_name": "Am Wehrhahn, Berufsbildende Schule I, Mitte, Bungerhof, Delmenhorst, Dötlingen, Niedersachsen, 27753, Deutschland",
+   "address": {
+    "road": "Am Wehrhahn",
+    "neighbourhood": "Berufsbildende Schule I",
+    "suburb": "Mitte",
+    "village": "Bungerhof",
+    "town": "Delmenhorst",
+    "municipality": "Dötlingen",
+    "state": "Niedersachsen",
+    "ISO3166-2-lvl4": "DE-NI",
+    "postcode": "27753",
+    "country": "Deutschland",
+    "country_code": "de"
+   },
+   "boundingbox": [
+    "53.0533591",
+    "53.0536709",
+    "8.6264527",
+    "8.6280655"
+   ]
+  }
+ ],
+ "Pestalozziweg, Delmenhorst": [
+  {
+   "place_id": 141354905,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 23240333,
+   "lat": "53.0480520",
+   "lon": "8.6482331",
+   "category": "highway",
+   "type": "residential",
+   "place_rank": 26,
+   "importance": 0.05339418860151061,
+   "addresstype": "residential",
+   "name": "Pestalozziweg",
+   "display_name": "Pestalozziweg, Stephanusstift, Stickgras/Annenriede, Delmenhorst, Dötlingen, Niedersachsen, 27749, Deutschland",
+   "address": {
+    "road": "Pestalozziweg",
+    "neighbourhood": "Stephanusstift",
+    "suburb": "Stickgras/Annenriede",
+    "town": "Delmenhorst",
+    "municipality": "Dötlingen",
+    "state": "Niedersachsen",
+    "ISO3166-2-lvl4": "DE-NI",
+    "postcode": "27749",
+    "country": "Deutschland",
+    "country_code": "de"
+   },
+   "boundingbox": [
+    "53.0459886",
+    "53.0501197",
+    "8.6470299",
+    "8.6493690"
+   ]
+  }
+ ],
+ "Rosenstraße, Delmenhorst": [
+  {
+   "place_id": 142340438,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 63825847,
+   "lat": "53.0488317",
+   "lon": "8.6377974",
+   "category": "highway",
+   "type": "residential",
+   "place_rank": 26,
+   "importance": 0.05339418860151061,
+   "addresstype": "residential",
+   "name": "Rosenstraße",
+   "display_name": "Rosenstraße, Güterbahnhof Süd, Mitte, Delmenhorst, Dötlingen, Niedersachsen, 27749, Deutschland",
+   "address": {
+    "road": "Rosenstraße",
+    "neighbourhood": "Güterbahnhof Süd",
+    "suburb": "Mitte",
+    "town": "Delmenhorst",
+    "municipality": "Dötlingen",
+    "state": "Niedersachsen",
+    "ISO3166-2-lvl4": "DE-NI",
+    "postcode": "27749",
+    "country": "Deutschland",
+    "country_code": "de"
+   },
+   "boundingbox": [
+    "53.0475195",
+    "53.0500848",
+    "8.6359272",
+    "8.6396212"
+   ]
+  }
+ ],
+ "Friedrich-Ebert-Platz 2, Herne": [
+  {
+   "place_id": 112776913,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 107517275,
+   "lat": "51.5379383",
+   "lon": "7.2194907",
+   "category": "amenity",
+   "type": "townhall",
+   "place_rank": 30,
+   "importance": 0.1507975276546128,
+   "addresstype": "amenity",
+   "name": "Rathaus Herne",
+   "display_name": "Rathaus Herne, 2, Friedrich-Ebert-Platz, Herne-Mitte, Herne, Nordrhein-Westfalen, 44623, Deutschland",
+   "address": {
+    "amenity": "Rathaus Herne",
+    "house_number": "2",
+    "road": "Friedrich-Ebert-Platz",
+    "suburb": "Herne-Mitte",
+    "city_district": "Herne-Mitte",
+    "city": "Herne",
+    "state": "Nordrhein-Westfalen",
+    "ISO3166-2-lvl4": "DE-NW",
+    "postcode": "44623",
+    "country": "Deutschland",
+    "country_code": "de"
+   },
+   "boundingbox": [
+    "51.5375947",
+    "51.5382949",
+    "7.2188946",
+    "7.2197406"
+   ]
+  }
+ ],
+ "Rathausstraße 6, Herne": [
+  {
+   "place_id": 113815785,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 88686726,
+   "lat": "51.5326656",
+   "lon": "7.1615495",
+   "category": "amenity",
+   "type": "townhall",
+   "place_rank": 30,
+   "importance": 0.1507975276546128,
+   "addresstype": "amenity",
+   "name": "Rathaus Wanne-Eickel",
+   "display_name": "Rathaus Wanne-Eickel, 6, Rathausstraße, Wanne-Bickern, Wanne, Herne, Nordrhein-Westfalen, 44649, Deutschland",
+   "address": {
+    "amenity": "Rathaus Wanne-Eickel",
+    "house_number": "6",
+    "road": "Rathausstraße",
+    "suburb": "Wanne-Bickern",
+    "city_district": "Wanne",
+    "city": "Herne",
+    "state": "Nordrhein-Westfalen",
+    "ISO3166-2-lvl4": "DE-NW",
+    "postcode": "44649",
+    "country": "Deutschland",
+    "country_code": "de"
+   },
+   "boundingbox": [
+    "51.5324629",
+    "51.5328667",
+    "7.1614430",
+    "7.1620725"
+   ]
+  }
+ ],
+ "Langekampstraße 36, Herne": [
+  {
+   "place_id": 114356075,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 113669209,
+   "lat": "51.5258822",
+   "lon": "7.1667730",
+   "category": "office",
+   "type": "government",
+   "place_rank": 30,
+   "importance": 6.252460517276292e-05,
+   "addresstype": "office",
+   "name": "Stadt Herne - Technisches Rathaus",
+   "display_name": "Stadt Herne - Technisches Rathaus, 36, Langekampstraße, Wanne-Süd, Eickel, Herne, Nordrhein-Westfalen, 44652, Deutschland",
+   "address": {
+    "office": "Stadt Herne - Technisches Rathaus",
+    "house_number": "36",
+    "road": "Langekampstraße",
+    "suburb": "Wanne-Süd",
+    "city_district": "Eickel",
+    "city": "Herne",
+    "state": "Nordrhein-Westfalen",
+    "ISO3166-2-lvl4": "DE-NW",
+    "postcode": "44652",
+    "country": "Deutschland",
+    "country_code": "de"
+   },
+   "boundingbox": [
+    "51.5254993",
+    "51.5262859",
+    "7.1657370",
+    "7.1670101"
+   ]
+  }
+ ],
+ "Ludwigstraße 24, Herne": [
+  {
+   "place_id": 113642295,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 114656608,
+   "lat": "51.5398112",
+   "lon": "7.1651837",
+   "category": "building",
+   "type": "house",
+   "place_rank": 30,
+   "importance": 6.252460517276292e-05,
+   "addresstype": "building",
+   "name": "",
+   "display_name": "24, Ludwigstraße, Wanne-Bickern, Wanne, Herne, Nordrhein-Westfalen, 44649, Deutschland",
+   "address": {
+    "house_number": "24",
+    "road": "Ludwigstraße",
+    "suburb": "Wanne-Bickern",
+    "city_district": "Wanne",
+    "city": "Herne",
+    "state": "Nordrhein-Westfalen",
+    "ISO3166-2-lvl4": "DE-NW",
+    "postcode": "44649",
+    "country": "Deutschland",
+    "country_code": "de"
+   },
+   "boundingbox": [
+    "51.5397603",
+    "51.5398623",
+    "7.1650978",
+    "7.1652694"
+   ]
+  }
+ ],
+ "Freiligrathstraße 12, Herne": [
+  {
+   "place_id": 113976584,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 107540344,
+   "lat": "51.5389397",
+   "lon": "7.2203269",
+   "category": "building",
+   "type": "office",
+   "place_rank": 30,
+   "importance": 6.252460517276292e-05,
+   "addresstype": "building",
+   "name": "",
+   "display_name": "12, Freiligrathstraße, Herne-Mitte, Herne, Nordrhein-Westfalen, 44623, Deutschland",
+   "address": {
+    "house_number": "12",
+    "road": "Freiligrathstraße",
+    "suburb": "Herne-Mitte",
+    "city_district": "Herne-Mitte",
+    "city": "Herne",
+    "state": "Nordrhein-Westfalen",
+    "ISO3166-2-lvl4": "DE-NW",
+    "postcode": "44623",
+    "country": "Deutschland",
+    "country_code": "de"
+   },
+   "boundingbox": [
+    "51.5387614",
+    "51.5391008",
+    "7.2199459",
+    "7.2207589"
+   ]
+  }
+ ],
+ "Südstraße 8, Herne": [
+  {
+   "place_id": 112868974,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 348355081,
+   "lat": "51.5231107",
+   "lon": "7.1939464",
+   "category": "building",
+   "type": "yes",
+   "place_rank": 30,
+   "importance": 6.252460517276292e-05,
+   "addresstype": "building",
+   "name": "",
+   "display_name": "8, Südstraße, Holsterhausen, Herne-Mitte, Herne, Nordrhein-Westfalen, 44625, Deutschland",
+   "address": {
+    "house_number": "8",
+    "road": "Südstraße",
+    "suburb": "Holsterhausen",
+    "city_district": "Herne-Mitte",
+    "city": "Herne",
+    "state": "Nordrhein-Westfalen",
+    "ISO3166-2-lvl4": "DE-NW",
+    "postcode": "44625",
+    "country": "Deutschland",
+    "country_code": "de"
+   },
+   "boundingbox": [
+    "51.5230136",
+    "51.5231975",
+    "7.1937249",
+    "7.1941677"
+   ]
+  }
+ ],
+ "Willi-Pohlmann-Platz 1, Herne": [
+  {
+   "place_id": 113477504,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 107523880,
+   "lat": "51.5356250",
+   "lon": "7.2232464",
+   "category": "amenity",
+   "type": "theatre",
+   "place_rank": 30,
+   "importance": 0.22274623325780465,
+   "addresstype": "amenity",
+   "name": "Kulturzentrum",
+   "display_name": "Kulturzentrum, 1, Willi-Pohlmann-Platz, Herne-Mitte, Herne, Nordrhein-Westfalen, 44623, Deutschland",
+   "address": {
+    "amenity": "Kulturzentrum",
+    "house_number": "1",
+    "road": "Willi-Pohlmann-Platz",
+    "suburb": "Herne-Mitte",
+    "city_district": "Herne-Mitte",
+    "city": "Herne",
+    "state": "Nordrhein-Westfalen",
+    "ISO3166-2-lvl4": "DE-NW",
+    "postcode": "44623",
+    "country": "Deutschland",
+    "country_code": "de"
+   },
+   "boundingbox": [
+    "51.5352855",
+    "51.5359910",
+    "7.2226740",
+    "7.2237431"
+   ]
+  }
+ ],
+ "Flottmann-Hallen, Herne": [],
+ "Streichelzoo Gysenberg, Herne": [],
+ "Pferdemarkt 8, Bottrop": [
+  {
+   "place_id": 114400168,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 389434036,
+   "lat": "51.5213925",
+   "lon": "6.9224146",
+   "category": "building",
+   "type": "office",
+   "place_rank": 30,
+   "importance": 6.286945906762824e-05,
+   "addresstype": "building",
+   "name": "",
+   "display_name": "8, Pferdemarkt, Stadtmitte, Bottrop, Nordrhein-Westfalen, 46236, Deutschland",
+   "address": {
+    "house_number": "8",
+    "road": "Pferdemarkt",
+    "suburb": "Stadtmitte",
+    "city": "Bottrop",
+    "state": "Nordrhein-Westfalen",
+    "ISO3166-2-lvl4": "DE-NW",
+    "postcode": "46236",
+    "country": "Deutschland",
+    "country_code": "de"
+   },
+   "boundingbox": [
+    "51.5212767",
+    "51.5215210",
+    "6.9222432",
+    "6.9225625"
+   ]
+  }
+ ],
+ "Kreuzkampkapelle, Bottrop": [
+  {
+   "place_id": 113637002,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 113800436,
+   "lat": "51.5256714",
+   "lon": "6.9295043",
+   "category": "amenity",
+   "type": "place_of_worship",
+   "place_rank": 30,
+   "importance": 6.286945906762824e-05,
+   "addresstype": "amenity",
+   "name": "Verkündigung des Herrn",
+   "display_name": "Verkündigung des Herrn, 40, Gladbecker Straße, Stadtmitte, Bottrop, Nordrhein-Westfalen, 46236, Deutschland",
+   "address": {
+    "amenity": "Verkündigung des Herrn",
+    "house_number": "40",
+    "road": "Gladbecker Straße",
+    "suburb": "Stadtmitte",
+    "city": "Bottrop",
+    "state": "Nordrhein-Westfalen",
+    "ISO3166-2-lvl4": "DE-NW",
+    "postcode": "46236",
+    "country": "Deutschland",
+    "country_code": "de"
+   },
+   "boundingbox": [
+    "51.5255608",
+    "51.5257810",
+    "6.9293245",
+    "6.9297213"
+   ]
+  }
+ ],
+ "Weststraße 5, Hamm": [
+  {
+   "place_id": 116231439,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 658312598,
+   "lat": "50.7643818",
+   "lon": "7.7120916",
+   "category": "amenity",
+   "type": "kindergarten",
+   "place_rank": 30,
+   "importance": 5.4243533989425766e-05,
+   "addresstype": "amenity",
+   "name": "Kindergarten Meilenstein",
+   "display_name": "Kindergarten Meilenstein, 5, Weststraße, Nisterau, Oettershagen, Roth, Hamm (Sieg), Landkreis Altenkirchen (Westerwald), Rheinland-Pfalz, 57539, Deutschland",
+   "address": {
+    "amenity": "Kindergarten Meilenstein",
+    "house_number": "5",
+    "road": "Weststraße",
+    "hamlet": "Nisterau",
+    "village": "Oettershagen",
+    "municipality": "Hamm (Sieg)",
+    "county": "Landkreis Altenkirchen (Westerwald)",
+    "state": "Rheinland-Pfalz",
+    "ISO3166-2-lvl4": "DE-RP",
+    "postcode": "57539",
+    "country": "Deutschland",
+    "country_code": "de"
+   },
+   "boundingbox": [
+    "50.7642541",
+    "50.7645134",
+    "7.7119012",
+    "7.7121752"
+   ]
+  }
+ ],
+ "Hohenhöveler Straße 33, Hamm": [
+  {
+   "place_id": 115005058,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "node",
+   "osm_id": 1058457093,
+   "lat": "51.6947056",
+   "lon": "7.7635265",
+   "category": "amenity",
+   "type": "bank",
+   "place_rank": 30,
+   "importance": 6.494163424119963e-05,
+   "addresstype": "amenity",
+   "name": "Stadtsparkasse Hamm",
+   "display_name": "Stadtsparkasse Hamm, 33, Hohenhöveler Straße, Hövel, Bockum-Hövel, Hamm, Nordrhein-Westfalen, 59075, Deutschland",
+   "address": {
+    "amenity": "Stadtsparkasse Hamm",
+    "house_number": "33",
+    "road": "Hohenhöveler Straße",
+    "suburb": "Hövel",
+    "city_district": "Bockum-Hövel",
+    "city": "Hamm",
+    "state": "Nordrhein-Westfalen",
+    "ISO3166-2-lvl4": "DE-NW",
+    "postcode": "59075",
+    "country": "Deutschland",
+    "country_code": "de"
+   },
+   "boundingbox": [
+    "51.6946556",
+    "51.6947556",
+    "7.7634765",
+    "7.7635765"
+   ]
+  }
+ ],
+ "Richard-Matthaei-Platz 1, Hamm": [
+  {
+   "place_id": 114521375,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 28806361,
+   "lat": "51.6820194",
+   "lon": "7.8135366",
+   "category": "shop",
+   "type": "mall",
+   "place_rank": 30,
+   "importance": 0.10540294855860563,
+   "addresstype": "shop",
+   "name": "Allee-Center Hamm",
+   "display_name": "Allee-Center Hamm, 1, Richard-Matthaei-Platz, Hamm-Mitte, Hamm, Nordrhein-Westfalen, 59065, Deutschland",
+   "address": {
+    "shop": "Allee-Center Hamm",
+    "house_number": "1",
+    "road": "Richard-Matthaei-Platz",
+    "city_district": "Hamm-Mitte",
+    "city": "Hamm",
+    "state": "Nordrhein-Westfalen",
+    "ISO3166-2-lvl4": "DE-NW",
+    "postcode": "59065",
+    "country": "Deutschland",
+    "country_code": "de"
+   },
+   "boundingbox": [
+    "51.6810981",
+    "51.6829612",
+    "7.8116184",
+    "7.8159478"
+   ]
+  }
+ ],
+ "Gustav-Heinemann-Straße 10, Hamm": [
+  {
+   "place_id": 114436483,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "node",
+   "osm_id": 7714226803,
+   "lat": "51.6799691",
+   "lon": "7.8104726",
+   "category": "place",
+   "type": "house",
+   "place_rank": 30,
+   "importance": 6.494163424119963e-05,
+   "addresstype": "place",
+   "name": "",
+   "display_name": "10, Gustav-Heinemann-Straße, Hamm-Mitte, Hamm, Nordrhein-Westfalen, 59065, Deutschland",
+   "address": {
+    "house_number": "10",
+    "road": "Gustav-Heinemann-Straße",
+    "city_district": "Hamm-Mitte",
+    "city": "Hamm",
+    "state": "Nordrhein-Westfalen",
+    "ISO3166-2-lvl4": "DE-NW",
+    "postcode": "59065",
+    "country": "Deutschland",
+    "country_code": "de"
+   },
+   "boundingbox": [
+    "51.6799191",
+    "51.6800191",
+    "7.8104226",
+    "7.8105226"
+   ]
+  }
+ ],
+ "Marker Allee 20, Hamm": [
+  {
+   "place_id": 114363467,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 305975203,
+   "lat": "51.6811058",
+   "lon": "7.8284967",
+   "category": "amenity",
+   "type": "school",
+   "place_rank": 30,
+   "importance": 6.494163424119963e-05,
+   "addresstype": "amenity",
+   "name": "Friedensschule",
+   "display_name": "Friedensschule, 20, Marker Allee, Hamm-Mitte, Hamm, Nordrhein-Westfalen, 59063, Deutschland",
+   "address": {
+    "amenity": "Friedensschule",
+    "house_number": "20",
+    "road": "Marker Allee",
+    "city_district": "Hamm-Mitte",
+    "city": "Hamm",
+    "state": "Nordrhein-Westfalen",
+    "ISO3166-2-lvl4": "DE-NW",
+    "postcode": "59063",
+    "country": "Deutschland",
+    "country_code": "de"
+   },
+   "boundingbox": [
+    "51.6800670",
+    "51.6816492",
+    "7.8273487",
+    "7.8295892"
+   ]
+  }
+ ],
+ "Grünstraße 10, Hamm": [
+  {
+   "place_id": 113267912,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 111240137,
+   "lat": "51.6757813",
+   "lon": "7.8209275",
+   "category": "building",
+   "type": "yes",
+   "place_rank": 30,
+   "importance": 6.494163424119963e-05,
+   "addresstype": "building",
+   "name": "",
+   "display_name": "10, Grünstraße, Hamm-Mitte, Hamm, Nordrhein-Westfalen, 59065, Deutschland",
+   "address": {
+    "house_number": "10",
+    "road": "Grünstraße",
+    "city_district": "Hamm-Mitte",
+    "city": "Hamm",
+    "state": "Nordrhein-Westfalen",
+    "ISO3166-2-lvl4": "DE-NW",
+    "postcode": "59065",
+    "country": "Deutschland",
+    "country_code": "de"
+   },
+   "boundingbox": [
+    "51.6755717",
+    "51.6759834",
+    "7.8203657",
+    "7.8210512"
+   ]
+  }
+ ],
+ "Zentralhallen, Hamm": [
+  {
+   "place_id": 114703182,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 984574999,
+   "lat": "51.6682855",
+   "lon": "7.8306506",
+   "category": "highway",
+   "type": "platform",
+   "place_rank": 30,
+   "importance": 6.494163424119963e-05,
+   "addresstype": "highway",
+   "name": "Zentralhallen",
+   "display_name": "Zentralhallen, Werler Straße, Hamm-Mitte, Hamm, Nordrhein-Westfalen, 59063, Deutschland",
+   "address": {
+    "highway": "Zentralhallen",
+    "road": "Werler Straße",
+    "city_district": "Hamm-Mitte",
+    "city": "Hamm",
+    "state": "Nordrhein-Westfalen",
+    "ISO3166-2-lvl4": "DE-NW",
+    "postcode": "59063",
+    "country": "Deutschland",
+    "country_code": "de"
+   },
+   "boundingbox": [
+    "51.6682314",
+    "51.6683396",
+    "7.8305813",
+    "7.8307199"
+   ]
+  }
+ ],
+ "Kurhaus Bad Hamm, Hamm": [
+  {
+   "place_id": 114520920,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 31875969,
+   "lat": "51.6902551",
+   "lon": "7.8447566",
+   "category": "amenity",
+   "type": "theatre",
+   "place_rank": 30,
+   "importance": 6.494163424119963e-05,
+   "addresstype": "amenity",
+   "name": "Kurhaus Bad Hamm",
+   "display_name": "Kurhaus Bad Hamm, 87, Ostenallee, Bad Hamm, Mark, Uentrop, Hamm, Nordrhein-Westfalen, 59071, Deutschland",
+   "address": {
+    "amenity": "Kurhaus Bad Hamm",
+    "house_number": "87",
+    "road": "Ostenallee",
+    "quarter": "Bad Hamm",
+    "suburb": "Mark",
+    "city_district": "Uentrop",
+    "city": "Hamm",
+    "state": "Nordrhein-Westfalen",
+    "ISO3166-2-lvl4": "DE-NW",
+    "postcode": "59071",
+    "country": "Deutschland",
+    "country_code": "de"
+   },
+   "boundingbox": [
+    "51.6900221",
+    "51.6904913",
+    "7.8442460",
+    "7.8452020"
+   ]
+  }
+ ],
+ "Maximare, Hamm": [
+  {
+   "place_id": 114636778,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 961238906,
+   "lat": "51.6862392",
+   "lon": "7.8355421",
+   "category": "highway",
+   "type": "platform",
+   "place_rank": 30,
+   "importance": 6.494163424119963e-05,
+   "addresstype": "highway",
+   "name": "Maximare",
+   "display_name": "Maximare, Ostenallee, Hamm-Mitte, Hamm, Nordrhein-Westfalen, 59063, Deutschland",
+   "address": {
+    "highway": "Maximare",
+    "road": "Ostenallee",
+    "city_district": "Hamm-Mitte",
+    "city": "Hamm",
+    "state": "Nordrhein-Westfalen",
+    "ISO3166-2-lvl4": "DE-NW",
+    "postcode": "59063",
+    "country": "Deutschland",
+    "country_code": "de"
+   },
+   "boundingbox": [
+    "51.6862012",
+    "51.6862771",
+    "7.8354279",
+    "7.8356563"
+   ]
+  }
+ ],
+ "Berufsförderungswerk, Hamm": [
+  {
+   "place_id": 114375148,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "node",
+   "osm_id": 1272972341,
+   "lat": "51.6657648",
+   "lon": "7.8536109",
+   "category": "highway",
+   "type": "bus_stop",
+   "place_rank": 30,
+   "importance": 6.494163424119963e-05,
+   "addresstype": "highway",
+   "name": "Berufsförderungswerk",
+   "display_name": "Berufsförderungswerk, Caldenhofer Weg, Westtünnen, Rhynern, Hamm, Nordrhein-Westfalen, 59063, Deutschland",
+   "address": {
+    "highway": "Berufsförderungswerk",
+    "road": "Caldenhofer Weg",
+    "suburb": "Westtünnen",
+    "city_district": "Rhynern",
+    "city": "Hamm",
+    "state": "Nordrhein-Westfalen",
+    "ISO3166-2-lvl4": "DE-NW",
+    "postcode": "59063",
+    "country": "Deutschland",
+    "country_code": "de"
+   },
+   "boundingbox": [
+    "51.6657148",
+    "51.6658148",
+    "7.8535609",
+    "7.8536609"
+   ]
+  }
+ ],
+ "Mercure Hotel, Hamm, Westfalen": [
+  {
+   "place_id": 116871408,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "node",
+   "osm_id": 2455917055,
+   "lat": "51.6786653",
+   "lon": "7.8137304",
+   "category": "tourism",
+   "type": "hotel",
+   "place_rank": 30,
+   "importance": 6.494163424119963e-05,
+   "addresstype": "tourism",
+   "name": "Mercure",
+   "display_name": "Mercure, 3, Neue Bahnhofstraße, Hamm-Mitte, Hamm, Nordrhein-Westfalen, 59065, Deutschland",
+   "address": {
+    "tourism": "Mercure",
+    "house_number": "3",
+    "road": "Neue Bahnhofstraße",
+    "city_district": "Hamm-Mitte",
+    "city": "Hamm",
+    "state": "Nordrhein-Westfalen",
+    "ISO3166-2-lvl4": "DE-NW",
+    "postcode": "59065",
+    "country": "Deutschland",
+    "country_code": "de"
+   },
+   "boundingbox": [
+    "51.6786153",
+    "51.6787153",
+    "7.8136804",
+    "7.8137804"
+   ]
+  }
+ ],
+ "Märkisches Gymnasium, Hamm": [
+  {
+   "place_id": 114030945,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 962581633,
+   "lat": "51.6629587",
+   "lon": "7.7919116",
+   "category": "highway",
+   "type": "platform",
+   "place_rank": 30,
+   "importance": 6.494163424119963e-05,
+   "addresstype": "highway",
+   "name": "Märkisches Gymnasium",
+   "display_name": "Märkisches Gymnasium, Wilhelm-Liebknecht-Straße, Daberg, Pelkum, Hamm, Nordrhein-Westfalen, 59067, Deutschland",
+   "address": {
+    "highway": "Märkisches Gymnasium",
+    "road": "Wilhelm-Liebknecht-Straße",
+    "suburb": "Daberg",
+    "city_district": "Pelkum",
+    "city": "Hamm",
+    "state": "Nordrhein-Westfalen",
+    "ISO3166-2-lvl4": "DE-NW",
+    "postcode": "59067",
+    "country": "Deutschland",
+    "country_code": "de"
+   },
+   "boundingbox": [
+    "51.6629564",
+    "51.6629609",
+    "7.7917920",
+    "7.7920311"
+   ]
+  }
+ ],
+ "Polizeiwache Bockum-Hövel, Hamm": [
+  {
+   "place_id": 114035902,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 93359995,
+   "lat": "51.6956941",
+   "lon": "7.7587780",
+   "category": "amenity",
+   "type": "police",
+   "place_rank": 30,
+   "importance": 6.494163424119963e-05,
+   "addresstype": "amenity",
+   "name": "Polizeiwache Bockum-Hövel",
+   "display_name": "Polizeiwache Bockum-Hövel, 16, Friedrich-Ebert-Straße, Hövel, Bockum-Hövel, Hamm, Nordrhein-Westfalen, 59075, Deutschland",
+   "address": {
+    "amenity": "Polizeiwache Bockum-Hövel",
+    "house_number": "16",
+    "road": "Friedrich-Ebert-Straße",
+    "suburb": "Hövel",
+    "city_district": "Bockum-Hövel",
+    "city": "Hamm",
+    "state": "Nordrhein-Westfalen",
+    "ISO3166-2-lvl4": "DE-NW",
+    "postcode": "59075",
+    "country": "Deutschland",
+    "country_code": "de"
+   },
+   "boundingbox": [
+    "51.6955409",
+    "51.6957599",
+    "7.7586164",
+    "7.7589393"
+   ]
+  }
+ ],
+ "Heinrich-von-Kleist-Forum, Hamm": [
+  {
+   "place_id": 113197918,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 110152898,
+   "lat": "51.6787292",
+   "lon": "7.8112348",
+   "category": "building",
+   "type": "public",
+   "place_rank": 30,
+   "importance": 6.494163424119963e-05,
+   "addresstype": "building",
+   "name": "Heinrich-von-Kleist-Forum",
+   "display_name": "Heinrich-von-Kleist-Forum, 1, Platz der Deutschen Einheit, Hamm-Mitte, Hamm, Nordrhein-Westfalen, 59065, Deutschland",
+   "address": {
+    "building": "Heinrich-von-Kleist-Forum",
+    "house_number": "1",
+    "road": "Platz der Deutschen Einheit",
+    "city_district": "Hamm-Mitte",
+    "city": "Hamm",
+    "state": "Nordrhein-Westfalen",
+    "ISO3166-2-lvl4": "DE-NW",
+    "postcode": "59065",
+    "country": "Deutschland",
+    "country_code": "de"
+   },
+   "boundingbox": [
+    "51.6784706",
+    "51.6789776",
+    "7.8100714",
+    "7.8115616"
+   ]
+  }
+ ],
+ "Hamm (Westf) Hauptbahnhof": [
+  {
+   "place_id": 114459919,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "node",
+   "osm_id": 2146217850,
+   "lat": "51.6785747",
+   "lon": "7.8077130",
+   "category": "railway",
+   "type": "station",
+   "place_rank": 30,
+   "importance": 0.43284981228622266,
+   "addresstype": "railway",
+   "name": "Hamm (Westf) Hbf",
+   "display_name": "Hamm (Westf) Hbf, 1, Willy-Brandt-Platz, Hamm-Mitte, Hamm, Nordrhein-Westfalen, 59065, Deutschland",
+   "address": {
+    "railway": "Hamm (Westf) Hbf",
+    "house_number": "1",
+    "road": "Willy-Brandt-Platz",
+    "city_district": "Hamm-Mitte",
+    "city": "Hamm",
+    "state": "Nordrhein-Westfalen",
+    "ISO3166-2-lvl4": "DE-NW",
+    "postcode": "59065",
+    "country": "Deutschland",
+    "country_code": "de"
+   },
+   "boundingbox": [
+    "51.6735747",
+    "51.6835747",
+    "7.8027130",
+    "7.8127130"
+   ]
+  }
+ ],
+ "Maximilianpark, Hamm": [
+  {
+   "place_id": 114705511,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 42797817,
+   "lat": "51.6815183",
+   "lon": "7.8826019",
+   "category": "tourism",
+   "type": "theme_park",
+   "place_rank": 30,
+   "importance": 0.4486184215818616,
+   "addresstype": "tourism",
+   "name": "Maximilianpark",
+   "display_name": "Maximilianpark, 2, Alter Grenzweg, Werries, Uentrop, Hamm, Nordrhein-Westfalen, 59071, Deutschland",
+   "address": {
+    "tourism": "Maximilianpark",
+    "house_number": "2",
+    "road": "Alter Grenzweg",
+    "suburb": "Werries",
+    "city_district": "Uentrop",
+    "city": "Hamm",
+    "state": "Nordrhein-Westfalen",
+    "ISO3166-2-lvl4": "DE-NW",
+    "postcode": "59071",
+    "country": "Deutschland",
+    "country_code": "de"
+   },
+   "boundingbox": [
+    "51.6789127",
+    "51.6837496",
+    "7.8782686",
+    "7.8864137"
+   ]
+  }
+ ],
+ "Schwerter Straße 168, Hagen": [
+  {
+   "place_id": 115070306,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 58552735,
+   "lat": "51.3979533",
+   "lon": "7.4726310",
+   "category": "amenity",
+   "type": "public_building",
+   "place_rank": 30,
+   "importance": 6.568017090099974e-05,
+   "addresstype": "amenity",
+   "name": "Amtshaus-Bürgerbüro Boele",
+   "display_name": "Amtshaus-Bürgerbüro Boele, 168, Schwerter Straße, Kabel, Boele, Hagen-Nord, Hagen, Nordrhein-Westfalen, 58099, Deutschland",
+   "address": {
+    "amenity": "Amtshaus-Bürgerbüro Boele",
+    "house_number": "168",
+    "road": "Schwerter Straße",
+    "suburb": "Kabel",
+    "city_district": "Hagen-Nord",
+    "city": "Hagen",
+    "state": "Nordrhein-Westfalen",
+    "ISO3166-2-lvl4": "DE-NW",
+    "postcode": "58099",
+    "country": "Deutschland",
+    "country_code": "de"
+   },
+   "boundingbox": [
+    "51.3977883",
+    "51.3981185",
+    "7.4723006",
+    "7.4729082"
+   ]
+  }
+ ],
+ "Bismarckturm, Hagen, Westfalen": [
+  {
+   "place_id": 115328912,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 236409119,
+   "lat": "51.3472548",
+   "lon": "7.4646259",
+   "category": "highway",
+   "type": "service",
+   "place_rank": 27,
+   "importance": 0.040065680170901036,
+   "addresstype": "road",
+   "name": "Bismarckturm",
+   "display_name": "Bismarckturm, Kuhlerkamp, Wehringhausen, Hagen-Mitte, Hagen, Nordrhein-Westfalen, 58089, Deutschland",
+   "address": {
+    "road": "Bismarckturm",
+    "suburb": "Kuhlerkamp",
+    "city_district": "Hagen-Mitte",
+    "city": "Hagen",
+    "state": "Nordrhein-Westfalen",
+    "ISO3166-2-lvl4": "DE-NW",
+    "postcode": "58089",
+    "country": "Deutschland",
+    "country_code": "de"
+   },
+   "boundingbox": [
+    "51.3471487",
+    "51.3473677",
+    "7.4645539",
+    "7.4650310"
+   ]
+  }
+ ],
+ "Stadion Düsternortstraße, Delmenhorst": [
+  {
+   "place_id": 141945669,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 943252153,
+   "lat": "53.0408299",
+   "lon": "8.6365251",
+   "category": "amenity",
+   "type": "social_facility",
+   "place_rank": 30,
+   "importance": 6.0855268177264323e-05,
+   "addresstype": "amenity",
+   "name": "Seniorenresidenz Delmenhorst",
+   "display_name": "Seniorenresidenz Delmenhorst, 2, Düsternortstraße, Stadion, Düsternort, Delmenhorst, Dötlingen, Niedersachsen, 27755, Deutschland",
+   "address": {
+    "amenity": "Seniorenresidenz Delmenhorst",
+    "house_number": "2",
+    "road": "Düsternortstraße",
+    "neighbourhood": "Stadion",
+    "suburb": "Düsternort",
+    "town": "Delmenhorst",
+    "municipality": "Dötlingen",
+    "state": "Niedersachsen",
+    "ISO3166-2-lvl4": "DE-NI",
+    "postcode": "27755",
+    "country": "Deutschland",
+    "country_code": "de"
+   },
+   "boundingbox": [
+    "53.0405219",
+    "53.0411707",
+    "8.6357540",
+    "8.6370014"
+   ]
+  }
+ ],
+ "Stadthaus, Delmenhorst": [
+  {
+   "place_id": 141409310,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 37696922,
+   "lat": "53.0483842",
+   "lon": "8.6269035",
+   "category": "amenity",
+   "type": "townhall",
+   "place_rank": 30,
+   "importance": 6.0855268177264323e-05,
+   "addresstype": "amenity",
+   "name": "Stadthaus",
+   "display_name": "Stadthaus, Am Stadtwall, Lange Straße, Mitte, Delmenhorst, Dötlingen, Niedersachsen, 27749, Deutschland",
+   "address": {
+    "amenity": "Stadthaus",
+    "road": "Am Stadtwall",
+    "neighbourhood": "Lange Straße",
+    "suburb": "Mitte",
+    "town": "Delmenhorst",
+    "municipality": "Dötlingen",
+    "state": "Niedersachsen",
+    "ISO3166-2-lvl4": "DE-NI",
+    "postcode": "27749",
+    "country": "Deutschland",
+    "country_code": "de"
+   },
+   "boundingbox": [
+    "53.0481994",
+    "53.0485701",
+    "8.6263913",
+    "8.6273571"
+   ]
+  }
+ ],
+ "Nordwestdeutsches Museum für IndustrieKultur, Delmenhorst": [
+  {
+   "place_id": 142040804,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 25769322,
+   "lat": "53.0545684",
+   "lon": "8.6390612",
+   "category": "tourism",
+   "type": "museum",
+   "place_rank": 30,
+   "importance": 0.21080589711721126,
+   "addresstype": "tourism",
+   "name": "Fabrikmuseum Nordwolle",
+   "display_name": "Fabrikmuseum Nordwolle, Lahusenstraße, Otto-Jenzok-Straße, Schafkoven/Donneresch, Bungerhof, Delmenhorst, Dötlingen, Niedersachsen, 27749, Deutschland",
+   "address": {
+    "tourism": "Fabrikmuseum Nordwolle",
+    "road": "Lahusenstraße",
+    "city_block": "Otto-Jenzok-Straße",
+    "suburb": "Schafkoven/Donneresch",
+    "village": "Bungerhof",
+    "town": "Delmenhorst",
+    "municipality": "Dötlingen",
+    "state": "Niedersachsen",
+    "ISO3166-2-lvl4": "DE-NI",
+    "postcode": "27749",
+    "country": "Deutschland",
+    "country_code": "de"
+   },
+   "boundingbox": [
+    "53.0543495",
+    "53.0547843",
+    "8.6388718",
+    "8.6405766"
+   ]
+  }
+ ],
+ "Weststraße 5, 59065 Hamm": [
+  {
+   "place_id": 114371667,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 204568604,
+   "lat": "51.6809401",
+   "lon": "7.8185202",
+   "category": "amenity",
+   "type": "bank",
+   "place_rank": 30,
+   "importance": 6.494163424119963e-05,
+   "addresstype": "amenity",
+   "name": "Sparkasse",
+   "display_name": "Sparkasse, 5-7, Weststraße, Hamm-Mitte, Hamm, Nordrhein-Westfalen, 59065, Deutschland",
+   "address": {
+    "amenity": "Sparkasse",
+    "house_number": "5-7",
+    "road": "Weststraße",
+    "city_district": "Hamm-Mitte",
+    "city": "Hamm",
+    "state": "Nordrhein-Westfalen",
+    "ISO3166-2-lvl4": "DE-NW",
+    "postcode": "59065",
+    "country": "Deutschland",
+    "country_code": "de"
+   },
+   "boundingbox": [
+    "51.6807101",
+    "51.6811193",
+    "7.8181317",
+    "7.8188879"
+   ]
+  }
+ ],
+ "Oldenburger Straße 74, Delmenhorst": [
+  {
+   "place_id": 140468680,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "node",
+   "osm_id": 914763635,
+   "lat": "53.0489450",
+   "lon": "8.6084347",
+   "category": "shop",
+   "type": "supermarket",
+   "place_rank": 30,
+   "importance": 6.0855268177264323e-05,
+   "addresstype": "shop",
+   "name": "Inkoop",
+   "display_name": "Inkoop, 74, Oldenburger Straße, Allerheiligenkirche, Deichhorst, Delmenhorst, Dötlingen, Niedersachsen, 27753, Deutschland",
+   "address": {
+    "shop": "Inkoop",
+    "house_number": "74",
+    "road": "Oldenburger Straße",
+    "neighbourhood": "Allerheiligenkirche",
+    "suburb": "Deichhorst",
+    "town": "Delmenhorst",
+    "municipality": "Dötlingen",
+    "state": "Niedersachsen",
+    "ISO3166-2-lvl4": "DE-NI",
+    "postcode": "27753",
+    "country": "Deutschland",
+    "country_code": "de"
+   },
+   "boundingbox": [
+    "53.0488950",
+    "53.0489950",
+    "8.6083847",
+    "8.6084847"
+   ]
+  }
+ ],
+ "Hasporter Damm 127, Delmenhorst": [
+  {
+   "place_id": 143754896,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "node",
+   "osm_id": 11412703625,
+   "lat": "53.0366422",
+   "lon": "8.6477444",
+   "category": "place",
+   "type": "house",
+   "place_rank": 30,
+   "importance": 6.0855268177264323e-05,
+   "addresstype": "place",
+   "name": "",
+   "display_name": "127, Hasporter Damm, Tiefes Moor, Stickgras/Annenriede, Delmenhorst, Dötlingen, Niedersachsen, 27755, Deutschland",
+   "address": {
+    "house_number": "127",
+    "road": "Hasporter Damm",
+    "neighbourhood": "Tiefes Moor",
+    "suburb": "Stickgras/Annenriede",
+    "town": "Delmenhorst",
+    "municipality": "Dötlingen",
+    "state": "Niedersachsen",
+    "ISO3166-2-lvl4": "DE-NI",
+    "postcode": "27755",
+    "country": "Deutschland",
+    "country_code": "de"
+   },
+   "boundingbox": [
+    "53.0365922",
+    "53.0366922",
+    "8.6476944",
+    "8.6477944"
+   ]
+  }
+ ],
+ "Bremer Straße 14, Delmenhorst": [
+  {
+   "place_id": 142190553,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 304386603,
+   "lat": "53.0513426",
+   "lon": "8.6361406",
+   "category": "building",
+   "type": "yes",
+   "place_rank": 30,
+   "importance": 6.0855268177264323e-05,
+   "addresstype": "building",
+   "name": "",
+   "display_name": "14, Bremer Straße, Güterbahnhof Süd, Mitte, Delmenhorst, Dötlingen, Niedersachsen, 27751, Deutschland",
+   "address": {
+    "house_number": "14",
+    "road": "Bremer Straße",
+    "neighbourhood": "Güterbahnhof Süd",
+    "suburb": "Mitte",
+    "town": "Delmenhorst",
+    "municipality": "Dötlingen",
+    "state": "Niedersachsen",
+    "ISO3166-2-lvl4": "DE-NI",
+    "postcode": "27751",
+    "country": "Deutschland",
+    "country_code": "de"
+   },
+   "boundingbox": [
+    "53.0512747",
+    "53.0514103",
+    "8.6360276",
+    "8.6362537"
+   ]
+  }
+ ],
+ "Hans-Böckler-Platz 16, Delmenhorst": [
+  {
+   "place_id": 142239468,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 76255654,
+   "lat": "53.0478353",
+   "lon": "8.6254572",
+   "category": "office",
+   "type": "government",
+   "place_rank": 30,
+   "importance": 6.0855268177264323e-05,
+   "addresstype": "office",
+   "name": "Stadtverwaltung Delmenhorst STADTHAUS II",
+   "display_name": "Stadtverwaltung Delmenhorst STADTHAUS II, 16, Hans-Böckler-Platz, Lange Straße, Mitte, Delmenhorst, Dötlingen, Niedersachsen, 27753, Deutschland",
+   "address": {
+    "office": "Stadtverwaltung Delmenhorst STADTHAUS II",
+    "house_number": "16",
+    "road": "Hans-Böckler-Platz",
+    "neighbourhood": "Lange Straße",
+    "suburb": "Mitte",
+    "town": "Delmenhorst",
+    "municipality": "Dötlingen",
+    "state": "Niedersachsen",
+    "ISO3166-2-lvl4": "DE-NI",
+    "postcode": "27753",
+    "country": "Deutschland",
+    "country_code": "de"
+   },
+   "boundingbox": [
+    "53.0477284",
+    "53.0479422",
+    "8.6252435",
+    "8.6256709"
+   ]
+  }
+ ],
+ "Am Stadtbad 1, Delmenhorst": [
+  {
+   "place_id": 141917249,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 27435270,
+   "lat": "53.0474669",
+   "lon": "8.6206320",
+   "category": "highway",
+   "type": "residential",
+   "place_rank": 26,
+   "importance": 0.05339418860151061,
+   "addresstype": "residential",
+   "name": "Am Stadtbad",
+   "display_name": "Am Stadtbad, Berufsbildende Schule II, Deichhorst, Delmenhorst, Dötlingen, Niedersachsen, 27753, Deutschland",
+   "address": {
+    "road": "Am Stadtbad",
+    "neighbourhood": "Berufsbildende Schule II",
+    "suburb": "Deichhorst",
+    "town": "Delmenhorst",
+    "municipality": "Dötlingen",
+    "state": "Niedersachsen",
+    "ISO3166-2-lvl4": "DE-NI",
+    "postcode": "27753",
+    "country": "Deutschland",
+    "country_code": "de"
+   },
+   "boundingbox": [
+    "53.0474131",
+    "53.0475207",
+    "8.6206163",
+    "8.6206477"
+   ]
+  }
+ ],
+ "Uhlandstraße 2, Delmenhorst": [
+  {
+   "place_id": 141177200,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 25830151,
+   "lat": "53.0581224",
+   "lon": "8.6198841",
+   "category": "amenity",
+   "type": "school",
+   "place_rank": 30,
+   "importance": 6.0855268177264323e-05,
+   "addresstype": "amenity",
+   "name": "Wilhelm-von-der-Heyde-Schule",
+   "display_name": "Wilhelm-von-der-Heyde-Schule, 2, Uhlandstraße, Goethestraße, Dwoberg/Ströhen, Bungerhof, Delmenhorst, Niedersachsen, 27753, Deutschland",
+   "address": {
+    "amenity": "Wilhelm-von-der-Heyde-Schule",
+    "house_number": "2",
+    "road": "Uhlandstraße",
+    "neighbourhood": "Goethestraße",
+    "suburb": "Dwoberg/Ströhen",
+    "village": "Bungerhof",
+    "town": "Delmenhorst",
+    "state": "Niedersachsen",
+    "ISO3166-2-lvl4": "DE-NI",
+    "postcode": "27753",
+    "country": "Deutschland",
+    "country_code": "de"
+   },
+   "boundingbox": [
+    "53.0571901",
+    "53.0590259",
+    "8.6183664",
+    "8.6214516"
+   ]
+  }
+ ],
+ "Düsternortstraße 57B, Delmenhorst": [
+  {
+   "place_id": 140477238,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 804746821,
+   "lat": "53.0272118",
+   "lon": "8.6367273",
+   "category": "highway",
+   "type": "residential",
+   "place_rank": 26,
+   "importance": 0.05339418860151061,
+   "addresstype": "residential",
+   "name": "Düsternortstraße",
+   "display_name": "Düsternortstraße, Overbergstraße, Düsternort, Delmenhorst, Dötlingen, Niedersachsen, 27755, Deutschland",
+   "address": {
+    "road": "Düsternortstraße",
+    "neighbourhood": "Overbergstraße",
+    "suburb": "Düsternort",
+    "town": "Delmenhorst",
+    "municipality": "Dötlingen",
+    "state": "Niedersachsen",
+    "ISO3166-2-lvl4": "DE-NI",
+    "postcode": "27755",
+    "country": "Deutschland",
+    "country_code": "de"
+   },
+   "boundingbox": [
+    "53.0268266",
+    "53.0276130",
+    "8.6361712",
+    "8.6372716"
+   ]
+  }
+ ],
+ "Stubbenweg 3, Delmenhorst": [
+  {
+   "place_id": 142232436,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 302995172,
+   "lat": "53.0477923",
+   "lon": "8.6144224",
+   "category": "amenity",
+   "type": "school",
+   "place_rank": 30,
+   "importance": 6.0855268177264323e-05,
+   "addresstype": "amenity",
+   "name": "Schulzentrum West - Hauptschule",
+   "display_name": "Schulzentrum West - Hauptschule, 3, Stubbenweg, Berufsbildende Schule II, Deichhorst, Delmenhorst, Niedersachsen, 27753, Deutschland",
+   "address": {
+    "amenity": "Schulzentrum West - Hauptschule",
+    "house_number": "3",
+    "road": "Stubbenweg",
+    "neighbourhood": "Berufsbildende Schule II",
+    "suburb": "Deichhorst",
+    "town": "Delmenhorst",
+    "state": "Niedersachsen",
+    "ISO3166-2-lvl4": "DE-NI",
+    "postcode": "27753",
+    "country": "Deutschland",
+    "country_code": "de"
+   },
+   "boundingbox": [
+    "53.0470280",
+    "53.0485422",
+    "8.6128746",
+    "8.6158368"
+   ]
+  }
+ ],
+ "Annenweg 24, Delmenhorst": [
+  {
+   "place_id": 141606997,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 257629799,
+   "lat": "53.0200058",
+   "lon": "8.6475921",
+   "category": "amenity",
+   "type": "school",
+   "place_rank": 30,
+   "importance": 6.0855268177264323e-05,
+   "addresstype": "amenity",
+   "name": "Knister Grundschule Standort Annenheide",
+   "display_name": "Knister Grundschule Standort Annenheide, 24, Annenweg, Annenheide-Ost, Hasport/Annenheide, Delmenhorst, Niedersachsen, 27755, Deutschland",
+   "address": {
+    "amenity": "Knister Grundschule Standort Annenheide",
+    "house_number": "24",
+    "road": "Annenweg",
+    "neighbourhood": "Annenheide-Ost",
+    "suburb": "Hasport/Annenheide",
+    "town": "Delmenhorst",
+    "state": "Niedersachsen",
+    "ISO3166-2-lvl4": "DE-NI",
+    "postcode": "27755",
+    "country": "Deutschland",
+    "country_code": "de"
+   },
+   "boundingbox": [
+    "53.0192257",
+    "53.0208861",
+    "8.6466625",
+    "8.6484851"
+   ]
+  }
+ ],
+ "Am Wehrhahn 6, Delmenhorst": [
+  {
+   "place_id": 142166478,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 41936204,
+   "lat": "53.0546605",
+   "lon": "8.6277952",
+   "category": "leisure",
+   "type": "sports_centre",
+   "place_rank": 30,
+   "importance": 6.0855268177264323e-05,
+   "addresstype": "leisure",
+   "name": "Wehrhahnhalle",
+   "display_name": "Wehrhahnhalle, 6, Am Wehrhahn, Berufsbildende Schule I, Mitte, Bungerhof, Delmenhorst, Dötlingen, Niedersachsen, 27753, Deutschland",
+   "address": {
+    "leisure": "Wehrhahnhalle",
+    "house_number": "6",
+    "road": "Am Wehrhahn",
+    "neighbourhood": "Berufsbildende Schule I",
+    "suburb": "Mitte",
+    "village": "Bungerhof",
+    "town": "Delmenhorst",
+    "municipality": "Dötlingen",
+    "state": "Niedersachsen",
+    "ISO3166-2-lvl4": "DE-NI",
+    "postcode": "27753",
+    "country": "Deutschland",
+    "country_code": "de"
+   },
+   "boundingbox": [
+    "53.0544408",
+    "53.0549054",
+    "8.6274394",
+    "8.6281621"
+   ]
+  }
+ ],
+ "Rosenstraße 11, Delmenhorst": [
+  {
+   "place_id": 141499134,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 63825847,
+   "lat": "53.0488317",
+   "lon": "8.6377974",
+   "category": "highway",
+   "type": "residential",
+   "place_rank": 26,
+   "importance": 0.05339418860151061,
+   "addresstype": "residential",
+   "name": "Rosenstraße",
+   "display_name": "Rosenstraße, Güterbahnhof Süd, Mitte, Delmenhorst, Dötlingen, Niedersachsen, 27749, Deutschland",
+   "address": {
+    "road": "Rosenstraße",
+    "neighbourhood": "Güterbahnhof Süd",
+    "suburb": "Mitte",
+    "town": "Delmenhorst",
+    "municipality": "Dötlingen",
+    "state": "Niedersachsen",
+    "ISO3166-2-lvl4": "DE-NI",
+    "postcode": "27749",
+    "country": "Deutschland",
+    "country_code": "de"
+   },
+   "boundingbox": [
+    "53.0475195",
+    "53.0500848",
+    "8.6359272",
+    "8.6396212"
+   ]
+  }
+ ],
+ "StadtWerke, Fischstraße, Delmenhorst": [
+  {
+   "place_id": 142276287,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 301834421,
+   "lat": "53.0522047",
+   "lon": "8.6346282",
+   "category": "building",
+   "type": "yes",
+   "place_rank": 30,
+   "importance": 6.0855268177264323e-05,
+   "addresstype": "building",
+   "name": "Stadtwerke Delmenhorst",
+   "display_name": "Stadtwerke Delmenhorst, 32-34, Fischstraße, Güterbahnhof Süd, Mitte, Delmenhorst, Dötlingen, Niedersachsen, 27751, Deutschland",
+   "address": {
+    "building": "Stadtwerke Delmenhorst",
+    "house_number": "32-34",
+    "road": "Fischstraße",
+    "neighbourhood": "Güterbahnhof Süd",
+    "suburb": "Mitte",
+    "town": "Delmenhorst",
+    "municipality": "Dötlingen",
+    "state": "Niedersachsen",
+    "ISO3166-2-lvl4": "DE-NI",
+    "postcode": "27751",
+    "country": "Deutschland",
+    "country_code": "de"
+   },
+   "boundingbox": [
+    "53.0519924",
+    "53.0524384",
+    "8.6343984",
+    "8.6352476"
+   ]
+  }
+ ],
+ "Wasserwerk Annenheide, Delmenhorst": [],
+ "Kläranlage altes Betriebsgebäude, Delmenhorst": [],
+ "ServiceCenter StadtWerke, Delmenhorst": []
+}

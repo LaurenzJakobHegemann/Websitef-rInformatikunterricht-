@@ -21,9 +21,7 @@ URL = "https://opendata.oldenburg.de/sites/default/files/E0701_AEDs_2026_09_15_0
 def fetch() -> bytes:
     for attempt in range(6):
         try:
-            r = requests.get(
-                URL, headers={"User-Agent": "defi-luecke/0.2 (Schulprojekt)"}, timeout=60
-            )
+            r = requests.get(URL, headers={"User-Agent": "open-data-client/1.0"}, timeout=60)
             r.raise_for_status()
             return r.content
         except requests.ConnectionError:

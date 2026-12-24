@@ -37,7 +37,8 @@ from pipeline.plausibility import find_duplicates
 log = logging.getLogger(__name__)
 
 SOURCES_DIR = RAW_DIR / "sources"
-USER_AGENT = "defi-luecke/0.2 (Jugend-forscht-Schulprojekt; Daten werden selten abgerufen)"
+# Neutral client name: never send the project or team name to outside services.
+USER_AGENT = "open-data-client/1.0"
 DATE_RE = re.compile(r"_(\d{4}-\d{2}-\d{2})\.(?:json|geojson|csv)(?:\.gz)?$")
 TIMEOUT_S = (20, 600)
 
@@ -95,7 +96,7 @@ class SourceResult:
     attribution: str | None = None
     url: str | None = None
     area: str | None = None
-    count_in_coverage: bool = False
+    count_in_coverage: bool | str = False
     error: str | None = None
     dropped: list[dict[str, Any]] = field(default_factory=list)
 
@@ -279,6 +280,8 @@ def _mapped(props: dict[str, Any], fields: dict[str, str]) -> dict[str, Any]:
     names = {"location": "defibrillator_location", "url": "source_url", "id": "source_id"}
     for std in (*TEXT_FIELDS, "source_url", "source_id"):
         out[std] = _text(props.get(std))
+    # per-site flag for sources with ``count_in_coverage: verified`` (web research)
+    out["in_coverage"] = props.get("verified") is True
     for ours, theirs in (fields or {}).items():
         target = names.get(ours, ours)
         if isinstance(theirs, list):
@@ -361,8 +364,18 @@ def parse_bytes(key: str, cfg: dict[str, Any], content: bytes) -> tuple[gpd.GeoD
     gdf["source_key"] = key
     gdf["source"] = cfg.get("name", key)
     gdf["source_kind"] = cfg.get("kind", "official")
-    gdf["in_coverage"] = bool(cfg.get("count_in_coverage", cfg.get("kind") == "osm"))
+    flag = _coverage_flag(cfg)
+    if flag == "verified":
+        gdf["in_coverage"] = gdf["in_coverage"].fillna(False).astype(bool)
+    else:
+        gdf["in_coverage"] = flag
     return gdf, skipped
+
+
+def _coverage_flag(cfg: dict[str, Any]) -> bool | str:
+    """``count_in_coverage``: true/false, or "verified" (only sites checked at the source)."""
+    flag = cfg.get("count_in_coverage", cfg.get("kind") == "osm")
+    return "verified" if str(flag).lower() == "verified" else bool(flag)
 
 
 # --------------------------------------------------------------------------- merging
@@ -393,7 +406,7 @@ def load_all(
             attribution=cfg.get("attribution"),
             url=cfg.get("page") or cfg.get("url"),
             area=cfg.get("area"),
-            count_in_coverage=bool(cfg.get("count_in_coverage", cfg.get("kind") == "osm")),
+            count_in_coverage=_coverage_flag(cfg),
         )
         results.append(res)
         snap = snapshot_for(key, cfg, base)

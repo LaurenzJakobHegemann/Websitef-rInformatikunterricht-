@@ -1,0 +1,14 @@
+bretten:
+  name: "Stadt Bretten – Defibrillatoren"
+  kind: official
+  # Datensatz ohne Koordinaten: Adressen hausgenau über Nominatim geokodiert
+  convert: "scripts/convert_bretten.py"
+  source_url_original: "https://opendata.readi.de/dataset/f849301c-55ed-4270-977f-9a9fa32c5b70/resource/97f033b4-3bfa-4680-bc51-de80cb0dc312/download/defis.csv"
+  page: "https://data.europa.eu/data/datasets/f849301c-55ed-4270-977f-9a9fa32c5b70"
+  format: geojson
+  parser: geojson
+  fields: {location: [location, address], description: description, id: id}
+  license: "Creative Commons Namensnennung 4.0 (CC BY 4.0)"
+  attribution: "Stadt Bretten, CC BY 4.0 (verändert: geokodiert)"
+  area: "Bretten"
+  count_in_coverage: true

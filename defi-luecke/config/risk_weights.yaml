@@ -1,0 +1,71 @@
+# Automatisch erzeugt von scripts/build_risk_weights.py am 24.12.2026.
+# „klassen“ sind die Gewichte je Zensus-Altersklasse. Liegen Inzidenzen zum
+# Herzstillstand nach Alter vor (z. B. Deutsches Reanimationsregister), hier eintragen
+# und Quelle, Fundstelle und Hinweise anpassen.
+quelle: Statistisches Bundesamt (Destatis), Statistischer Bericht „Todesursachen in Deutschland 2025“,
+  erschienen am 09.10.2026
+url: https://www.destatis.de/DE/Themen/Gesellschaft-Umwelt/Gesundheit/Todesursachen/Publikationen/Downloads-Todesursachen/statistischer-bericht-todesursachen-2120400257005.html
+fundstelle: 'Tabelle 23211-b11, Zeile „I21: Akuter Myokardinfarkt“'
+lizenz: Vervielfältigung und Verbreitung mit Quellenangabe gestattet
+ist_naeherung: true
+hinweise: 'Näherung: Sterbefälle an akutem Herzinfarkt je 100.000 Einwohner der Altersklasse stehen stellvertretend
+  für das Risiko eines Herzstillstands. Zahlen zum Herzstillstand nach Alter (Deutsches Reanimationsregister)
+  liegen uns nicht vor. Sterbefälle 2025, Einwohner je Altersklasse aus dem Zensus 2022; die amtliche
+  Gruppe 15–19 Jahre ist zu 3/5 und 2/5 auf „unter 18“ und „18–29“ verteilt.'
+zensus_datei: Alter_in_5_Altersklassen.zip
+einwohner_zensus:
+  Unter18: 13811360
+  a18bis29: 10683537
+  a30bis49: 20852646
+  a50bis64: 18973344
+  a65undaelter: 18389990
+variante: I21
+klassen:
+  Unter18: 0.016
+  a18bis29: 0.185
+  a30bis49: 3.453
+  a50bis64: 28.371
+  a65undaelter: 181.68
+varianten:
+  I21:
+    name: 'I21: Akuter Myokardinfarkt'
+    sterbefaelle:
+      Unter18: 2.2
+      a18bis29: 19.8
+      a30bis49: 720.0
+      a50bis64: 5383.0
+      a65undaelter: 33411.0
+    je_100000:
+      Unter18: 0.016
+      a18bis29: 0.185
+      a30bis49: 3.453
+      a50bis64: 28.371
+      a65undaelter: 181.68
+  I20-I25:
+    name: 'I20-I25: Ischämische Herzkrankheiten'
+    sterbefaelle:
+      Unter18: 2.2
+      a18bis29: 24.8
+      a30bis49: 1003.0
+      a50bis64: 8795.0
+      a65undaelter: 99312.0
+    je_100000:
+      Unter18: 0.016
+      a18bis29: 0.232
+      a30bis49: 4.81
+      a50bis64: 46.355
+      a65undaelter: 540.033
+  I46:
+    name: 'I46: Herzstillstand'
+    sterbefaelle:
+      Unter18: 0.0
+      a18bis29: 3.0
+      a30bis49: 40.0
+      a50bis64: 189.0
+      a65undaelter: 696.0
+    je_100000:
+      Unter18: 0.0
+      a18bis29: 0.028
+      a30bis49: 0.192
+      a50bis64: 0.996
+      a65undaelter: 3.785

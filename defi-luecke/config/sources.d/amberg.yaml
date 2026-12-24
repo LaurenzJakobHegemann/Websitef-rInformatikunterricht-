@@ -11,4 +11,4 @@ amberg:
   license: "CC BY 3.0 DE"
   attribution: "Stadt Amberg, CC BY 3.0 DE"
   area: "Amberg / Amberg-Sulzbach"
-  count_in_coverage: false
+  count_in_coverage: true

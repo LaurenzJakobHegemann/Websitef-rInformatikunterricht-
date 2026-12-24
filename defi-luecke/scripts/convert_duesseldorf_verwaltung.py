@@ -25,17 +25,15 @@ WKT = re.compile(r"^POINT \((-?[\d.]+) (-?[\d.]+)\)$")
 
 
 def download() -> str:
-    for attempt in range(3):
+    for attempt in range(8):
         try:
-            resp = requests.get(
-                URL, headers={"User-Agent": "defi-luecke/0.2 (Schulprojekt)"}, timeout=60
-            )
+            resp = requests.get(URL, headers={"User-Agent": "open-data-client/1.0"}, timeout=60)
             resp.raise_for_status()
             return resp.content.decode("utf-8-sig")
         except requests.ConnectionError:
-            if attempt == 2:
+            if attempt == 7:
                 raise
-            time.sleep(20)
+            time.sleep(10 + 5 * attempt)
     raise RuntimeError("nicht erreichbar")
 
 

@@ -1,0 +1,14 @@
+kreis_kleve:
+  name: "Kreis Kleve – AED (alle behördlich gemeldeten)"
+  kind: official
+  # OGC API Features, drei Collections (24/7, Öffnungszeiten, eingeschränkter Personenkreis)
+  convert: "scripts/convert_kreis_kleve.py"
+  source_url_original: "https://gdi-api.krzn.de/kkle_rettung_aed/collections"
+  page: "https://geodatenkatalog-niederrhein.de/trefferanzeige?docuuid=686e3af9-6093-4aef-aca2-0bb3beb14e32"
+  format: geojson
+  parser: geojson
+  fields: {location: location, description: description, access: access, opening_hours: opening_hours, indoor: indoor, level: level, id: id}
+  license: "Datenlizenz Deutschland – Zero – Version 2.0"
+  attribution: "Kreis Kleve / KRZN, dl-de/zero-2-0"
+  area: "Kreis Kleve"
+  count_in_coverage: true

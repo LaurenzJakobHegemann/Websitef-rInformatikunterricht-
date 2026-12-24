@@ -1,0 +1,450 @@
+{
+ "Unter Kirchgasse 9, Bretten": [],
+ "Melanchthonstraße 3, Bretten": [
+  {
+   "place_id": 122430087,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "node",
+   "osm_id": 8251596939,
+   "lat": "49.0369052",
+   "lon": "8.7066997",
+   "category": "information",
+   "type": "office",
+   "place_rank": 30,
+   "importance": 5.629282063015209e-05,
+   "addresstype": "information",
+   "name": "Bretten",
+   "display_name": "Bretten, 3, Melanchthonstraße, Bretten, VVG der Stadt Bretten, Landkreis Karlsruhe, Baden-Württemberg, 75015, Deutschland",
+   "address": {
+    "information": "Bretten",
+    "house_number": "3",
+    "road": "Melanchthonstraße",
+    "town": "Bretten",
+    "city": "Bretten",
+    "municipality": "VVG der Stadt Bretten",
+    "county": "Landkreis Karlsruhe",
+    "state": "Baden-Württemberg",
+    "ISO3166-2-lvl4": "DE-BW",
+    "postcode": "75015",
+    "country": "Deutschland",
+    "country_code": "de"
+   },
+   "boundingbox": [
+    "49.0368552",
+    "49.0369552",
+    "8.7066497",
+    "8.7067497"
+   ]
+  }
+ ],
+ "Weißhoferstraße 47, Bretten": [
+  {
+   "place_id": 123699449,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 25812271,
+   "lat": "49.0359167",
+   "lon": "8.7117654",
+   "category": "amenity",
+   "type": "police",
+   "place_rank": 30,
+   "importance": 5.629282063015209e-05,
+   "addresstype": "amenity",
+   "name": "Polizeirevier Bretten",
+   "display_name": "Polizeirevier Bretten, 47, Weißhofer Straße, Bretten, VVG der Stadt Bretten, Landkreis Karlsruhe, Baden-Württemberg, 75015, Deutschland",
+   "address": {
+    "amenity": "Polizeirevier Bretten",
+    "house_number": "47",
+    "road": "Weißhofer Straße",
+    "town": "Bretten",
+    "city": "Bretten",
+    "municipality": "VVG der Stadt Bretten",
+    "county": "Landkreis Karlsruhe",
+    "state": "Baden-Württemberg",
+    "ISO3166-2-lvl4": "DE-BW",
+    "postcode": "75015",
+    "country": "Deutschland",
+    "country_code": "de"
+   },
+   "boundingbox": [
+    "49.0358336",
+    "49.0359998",
+    "8.7116121",
+    "8.7119187"
+   ]
+  }
+ ],
+ "Pforzheimer Str. 23, Bretten": [
+  {
+   "place_id": 123366588,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "node",
+   "osm_id": 1209540804,
+   "lat": "49.0356748",
+   "lon": "8.7068940",
+   "category": "shop",
+   "type": "bakery",
+   "place_rank": 30,
+   "importance": 5.629282063015209e-05,
+   "addresstype": "shop",
+   "name": "Leonhardt",
+   "display_name": "Leonhardt, 23, Pforzheimer Straße, Bretten, VVG der Stadt Bretten, Landkreis Karlsruhe, Baden-Württemberg, 75015, Deutschland",
+   "address": {
+    "shop": "Leonhardt",
+    "house_number": "23",
+    "road": "Pforzheimer Straße",
+    "town": "Bretten",
+    "city": "Bretten",
+    "municipality": "VVG der Stadt Bretten",
+    "county": "Landkreis Karlsruhe",
+    "state": "Baden-Württemberg",
+    "ISO3166-2-lvl4": "DE-BW",
+    "postcode": "75015",
+    "country": "Deutschland",
+    "country_code": "de"
+   },
+   "boundingbox": [
+    "49.0356248",
+    "49.0357248",
+    "8.7068440",
+    "8.7069440"
+   ]
+  }
+ ],
+ "Weißhoferstraße 48, Bretten": [
+  {
+   "place_id": 123356814,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 100744705,
+   "lat": "49.0356066",
+   "lon": "8.7108144",
+   "category": "amenity",
+   "type": "school",
+   "place_rank": 30,
+   "importance": 0.19283288150311992,
+   "addresstype": "amenity",
+   "name": "Melanchthon-Gymnasium Bretten",
+   "display_name": "Melanchthon-Gymnasium Bretten, 48, Weißhofer Straße, Bretten, VVG der Stadt Bretten, Landkreis Karlsruhe, Baden-Württemberg, 75015, Deutschland",
+   "address": {
+    "amenity": "Melanchthon-Gymnasium Bretten",
+    "house_number": "48",
+    "road": "Weißhofer Straße",
+    "town": "Bretten",
+    "city": "Bretten",
+    "municipality": "VVG der Stadt Bretten",
+    "county": "Landkreis Karlsruhe",
+    "state": "Baden-Württemberg",
+    "ISO3166-2-lvl4": "DE-BW",
+    "postcode": "75015",
+    "country": "Deutschland",
+    "country_code": "de"
+   },
+   "boundingbox": [
+    "49.0352456",
+    "49.0360762",
+    "8.7098718",
+    "8.7117522"
+   ]
+  }
+ ],
+ "Breitenbachweg 15, Bretten": [
+  {
+   "place_id": 124178244,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 402005895,
+   "lat": "49.0319678",
+   "lon": "8.7174567",
+   "category": "amenity",
+   "type": "school",
+   "place_rank": 30,
+   "importance": 5.629282063015209e-05,
+   "addresstype": "amenity",
+   "name": "Edith-Stein-Gymnasium Bretten",
+   "display_name": "Edith-Stein-Gymnasium Bretten, 15, Breitenbachweg, Bergmühle, Bretten, VVG der Stadt Bretten, Landkreis Karlsruhe, Baden-Württemberg, 75015, Deutschland",
+   "address": {
+    "amenity": "Edith-Stein-Gymnasium Bretten",
+    "house_number": "15",
+    "road": "Breitenbachweg",
+    "hamlet": "Bergmühle",
+    "town": "Bretten",
+    "city": "Bretten",
+    "municipality": "VVG der Stadt Bretten",
+    "county": "Landkreis Karlsruhe",
+    "state": "Baden-Württemberg",
+    "ISO3166-2-lvl4": "DE-BW",
+    "postcode": "75015",
+    "country": "Deutschland",
+    "country_code": "de"
+   },
+   "boundingbox": [
+    "49.0315462",
+    "49.0324439",
+    "8.7166779",
+    "8.7181691"
+   ]
+  }
+ ],
+ "Sportzentrum 4, Bretten": [
+  {
+   "place_id": 124117154,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 240513473,
+   "lat": "49.0304193",
+   "lon": "8.7190921",
+   "category": "leisure",
+   "type": "sports_centre",
+   "place_rank": 30,
+   "importance": 5.629282063015209e-05,
+   "addresstype": "leisure",
+   "name": "Hallen-Sportzentrum",
+   "display_name": "Hallen-Sportzentrum, 4, Willi-Hesselbacher-Weg, Bergmühle, Bretten, VVG der Stadt Bretten, Landkreis Karlsruhe, Baden-Württemberg, 75015, Deutschland",
+   "address": {
+    "leisure": "Hallen-Sportzentrum",
+    "house_number": "4",
+    "road": "Willi-Hesselbacher-Weg",
+    "hamlet": "Bergmühle",
+    "town": "Bretten",
+    "city": "Bretten",
+    "municipality": "VVG der Stadt Bretten",
+    "county": "Landkreis Karlsruhe",
+    "state": "Baden-Württemberg",
+    "ISO3166-2-lvl4": "DE-BW",
+    "postcode": "75015",
+    "country": "Deutschland",
+    "country_code": "de"
+   },
+   "boundingbox": [
+    "49.0301202",
+    "49.0307348",
+    "8.7183878",
+    "8.7197533"
+   ]
+  }
+ ],
+ "Max-Planck-Str. 7, Bretten": [
+  {
+   "place_id": 123757848,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 381473374,
+   "lat": "49.0283324",
+   "lon": "8.7191782",
+   "category": "amenity",
+   "type": "school",
+   "place_rank": 30,
+   "importance": 5.629282063015209e-05,
+   "addresstype": "amenity",
+   "name": "Schillerschule",
+   "display_name": "Schillerschule, 7, Max-Planck-Straße, Ölmühle, Bretten, VVG der Stadt Bretten, Landkreis Karlsruhe, Baden-Württemberg, 75015, Deutschland",
+   "address": {
+    "amenity": "Schillerschule",
+    "house_number": "7",
+    "road": "Max-Planck-Straße",
+    "hamlet": "Ölmühle",
+    "town": "Bretten",
+    "city": "Bretten",
+    "municipality": "VVG der Stadt Bretten",
+    "county": "Landkreis Karlsruhe",
+    "state": "Baden-Württemberg",
+    "ISO3166-2-lvl4": "DE-BW",
+    "postcode": "75015",
+    "country": "Deutschland",
+    "country_code": "de"
+   },
+   "boundingbox": [
+    "49.0277399",
+    "49.0289839",
+    "8.7180544",
+    "8.7199023"
+   ]
+  }
+ ],
+ "Willi-Hesselbacher-Weg 3, Bretten": [
+  {
+   "place_id": 123814402,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 324023510,
+   "lat": "49.0318283",
+   "lon": "8.7210068",
+   "category": "building",
+   "type": "yes",
+   "place_rank": 30,
+   "importance": 5.629282063015209e-05,
+   "addresstype": "building",
+   "name": "",
+   "display_name": "3, Willi-Hesselbacher-Weg, Bergmühle, Bretten, VVG der Stadt Bretten, Landkreis Karlsruhe, Baden-Württemberg, 75015, Deutschland",
+   "address": {
+    "house_number": "3",
+    "road": "Willi-Hesselbacher-Weg",
+    "hamlet": "Bergmühle",
+    "town": "Bretten",
+    "city": "Bretten",
+    "municipality": "VVG der Stadt Bretten",
+    "county": "Landkreis Karlsruhe",
+    "state": "Baden-Württemberg",
+    "ISO3166-2-lvl4": "DE-BW",
+    "postcode": "75015",
+    "country": "Deutschland",
+    "country_code": "de"
+   },
+   "boundingbox": [
+    "49.0317287",
+    "49.0319278",
+    "8.7209166",
+    "8.7210971"
+   ]
+  }
+ ],
+ "Hügellandstraße 29, Bretten": [
+  {
+   "place_id": 124332915,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 391633383,
+   "lat": "49.0741806",
+   "lon": "8.7101302",
+   "category": "amenity",
+   "type": "townhall",
+   "place_rank": 30,
+   "importance": 5.629282063015209e-05,
+   "addresstype": "amenity",
+   "name": "Ortsverwaltung Büchig",
+   "display_name": "Ortsverwaltung Büchig, 29, Hügellandstraße, Büchig, Bretten, VVG der Stadt Bretten, Landkreis Karlsruhe, Baden-Württemberg, 75015, Deutschland",
+   "address": {
+    "amenity": "Ortsverwaltung Büchig",
+    "house_number": "29",
+    "road": "Hügellandstraße",
+    "village": "Büchig",
+    "city": "Bretten",
+    "municipality": "VVG der Stadt Bretten",
+    "county": "Landkreis Karlsruhe",
+    "state": "Baden-Württemberg",
+    "ISO3166-2-lvl4": "DE-BW",
+    "postcode": "75015",
+    "country": "Deutschland",
+    "country_code": "de"
+   },
+   "boundingbox": [
+    "49.0741015",
+    "49.0742598",
+    "8.7100065",
+    "8.7102538"
+   ]
+  }
+ ],
+ "Kraichgaustraße 3, Bretten": [
+  {
+   "place_id": 124354998,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 395061115,
+   "lat": "49.0215313",
+   "lon": "8.6467835",
+   "category": "amenity",
+   "type": "kindergarten",
+   "place_rank": 30,
+   "importance": 5.629282063015209e-05,
+   "addresstype": "amenity",
+   "name": "Schatzinsel",
+   "display_name": "Schatzinsel, 3, Kraichgaustraße, Dürrenbüchig, Bretten, VVG der Stadt Bretten, Landkreis Karlsruhe, Baden-Württemberg, 75015, Deutschland",
+   "address": {
+    "amenity": "Schatzinsel",
+    "house_number": "3",
+    "road": "Kraichgaustraße",
+    "village": "Dürrenbüchig",
+    "city": "Bretten",
+    "municipality": "VVG der Stadt Bretten",
+    "county": "Landkreis Karlsruhe",
+    "state": "Baden-Württemberg",
+    "ISO3166-2-lvl4": "DE-BW",
+    "postcode": "75015",
+    "country": "Deutschland",
+    "country_code": "de"
+   },
+   "boundingbox": [
+    "49.0214170",
+    "49.0216557",
+    "8.6465974",
+    "8.6469697"
+   ]
+  }
+ ],
+ "Gewerbestraße 30, Bretten": [
+  {
+   "place_id": 123858602,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 378632399,
+   "lat": "49.0474313",
+   "lon": "8.7350584",
+   "category": "building",
+   "type": "industrial",
+   "place_rank": 30,
+   "importance": 5.629282063015209e-05,
+   "addresstype": "building",
+   "name": "",
+   "display_name": "30, Gewerbestraße, Industriegebiet Gölshausen, Gölshausen, Bretten, VVG der Stadt Bretten, Landkreis Karlsruhe, Baden-Württemberg, 75015, Deutschland",
+   "address": {
+    "house_number": "30",
+    "road": "Gewerbestraße",
+    "industrial": "Industriegebiet Gölshausen",
+    "village": "Gölshausen",
+    "city": "Bretten",
+    "municipality": "VVG der Stadt Bretten",
+    "county": "Landkreis Karlsruhe",
+    "state": "Baden-Württemberg",
+    "ISO3166-2-lvl4": "DE-BW",
+    "postcode": "75015",
+    "country": "Deutschland",
+    "country_code": "de"
+   },
+   "boundingbox": [
+    "49.0472198",
+    "49.0476583",
+    "8.7348047",
+    "8.7352731"
+   ]
+  }
+ ],
+ "Untere Kirchgasse 9, Bretten": [
+  {
+   "place_id": 124400614,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 117586621,
+   "lat": "49.0362140",
+   "lon": "8.7047746",
+   "category": "amenity",
+   "type": "townhall",
+   "place_rank": 30,
+   "importance": 5.629282063015209e-05,
+   "addresstype": "amenity",
+   "name": "Rathaus",
+   "display_name": "Rathaus, 9, Untere Kirchgasse, Bretten, VVG der Stadt Bretten, Landkreis Karlsruhe, Baden-Württemberg, 75015, Deutschland",
+   "address": {
+    "amenity": "Rathaus",
+    "house_number": "9",
+    "road": "Untere Kirchgasse",
+    "town": "Bretten",
+    "city": "Bretten",
+    "municipality": "VVG der Stadt Bretten",
+    "county": "Landkreis Karlsruhe",
+    "state": "Baden-Württemberg",
+    "ISO3166-2-lvl4": "DE-BW",
+    "postcode": "75015",
+    "country": "Deutschland",
+    "country_code": "de"
+   },
+   "boundingbox": [
+    "49.0359895",
+    "49.0364884",
+    "8.7043957",
+    "8.7051581"
+   ]
+  }
+ ]
+}

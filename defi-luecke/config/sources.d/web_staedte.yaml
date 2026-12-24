@@ -1,0 +1,10 @@
+web_staedte:
+  name: "Webrecherche Herne, Bottrop, Hamm, Hagen, Delmenhorst (Salzgitter ohne Fund)"
+  kind: web
+  file: "data/raw/sources/web_staedte/web_staedte_2026-12-24.geojson"
+  format: geojson
+  parser: geojson
+  fields: {location: defibrillator_location, description: [address, access_note], url: source_url}
+  license: "Angaben öffentlicher Webseiten, Nutzung nicht geklärt (Quelle je Standort)"
+  area: "Herne, Bottrop, Hamm, Hagen, Salzgitter, Delmenhorst"
+  count_in_coverage: verified

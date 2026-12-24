@@ -1,0 +1,14 @@
+meerbusch:
+  name: "Stadt Meerbusch – Standorte von Defibrillatoren"
+  kind: official
+  # Datensatz ohne Koordinaten: Adressen hausgenau über Nominatim geokodiert
+  convert: "scripts/convert_meerbusch.py"
+  source_url_original: "https://opendata.rhein-kreis-neuss.de/api/explore/v2.1/catalog/datasets/meerbusch-standorte-von-defibrillatoren/records?limit=100"
+  page: "https://opendata.rhein-kreis-neuss.de/explore/dataset/meerbusch-standorte-von-defibrillatoren/"
+  format: geojson
+  parser: geojson
+  fields: {location: [location, address], description: description, id: id}
+  license: "Datenlizenz Deutschland – Zero – Version 2.0"
+  attribution: "Stadt Meerbusch"
+  area: "Meerbusch"
+  count_in_coverage: true

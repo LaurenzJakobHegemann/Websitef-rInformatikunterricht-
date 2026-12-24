@@ -11,6 +11,7 @@ import pytest
 from pipeline import aed_sources as A
 from pipeline import national as N
 from pipeline.coverage import weighted_median
+from pipeline.national_cells import decode_cells, encode_cells
 
 
 def _fc(features, **extra):
@@ -163,3 +164,87 @@ def test_area_metrics_coverage_and_counts():
     rec = N._metrics_record(m, 0, [100, 500])
     assert rec["cov"]["all"] == [0.25, 1.0] and rec["per10k"] == 500.0
     assert N._metrics_record(m, 1, [100, 500])["med"]["all"] is None
+
+
+def test_verified_flag_counts_only_checked_sites():
+    fc = _fc([_pt(7, 50, verified=True), _pt(8, 50, verified=False), _pt(9, 50)])
+    cfg = {"kind": "official", "parser": "geojson", "count_in_coverage": "verified"}
+    gdf, _ = A.parse_bytes("web", cfg, fc)
+    assert gdf["in_coverage"].tolist() == [True, False, False]
+    gdf, _ = A.parse_bytes("web", cfg | {"count_in_coverage": True}, fc)
+    assert gdf["in_coverage"].tolist() == [True, True, True]
+
+
+def test_area_metrics_risk_weights_replace_population():
+    group = np.array([0, 0])
+    pop = np.array([90, 10])
+    d = np.array([50.0, 900.0])
+    aeds = np.array([0])
+    risk = np.array([1.0, 3.0])  # few but old people far away
+    m = N.area_metrics(
+        group, 1, pop, {"all": d, "risk": d}, {"all": aeds, "risk": aeds}, [300], {"risk": risk}
+    )
+    rec = N._metrics_record(m, 0, [300])
+    assert rec["cov"] == {"all": [0.9], "risk": [0.25]}
+    assert rec["cases"] == 4.0 and "risk" not in rec["aeds"]
+
+
+def test_risk_population_and_missing_age_class(tmp_path, monkeypatch):
+    shares = np.array([[0.2, 0.2, 0.2, 0.2, 0.2], [0, 0, 0, 0, 1.0]])
+    got = N.risk_population(np.array([1000, 500]), shares, np.array([0, 0, 0, 100.0, 400.0]))
+    assert got.tolist() == [1.0, 2.0]
+    f = tmp_path / "risk.yaml"
+    f.write_text("klassen: {Unter18: 1}\n")
+    monkeypatch.setattr(N, "RISK_WEIGHTS", f)
+    with pytest.raises(SystemExit, match="Altersklassen fehlen"):
+        N.load_risk_weights()
+
+
+def test_committed_risk_weights_are_complete_and_rise_with_age():
+    cfg = N.load_risk_weights()
+    assert cfg["quelle"] and cfg["url"].startswith("https://") and cfg["ist_naeherung"]
+    assert np.all(np.diff(cfg["weights"]) > 0)
+
+
+def test_recommendations_with_risk_prefer_older_cells():
+    # two isolated cells: many young people vs. few with a high expected number of cases
+    x, y = np.array([4_100_050, 4_105_050]), np.array([3_000_050, 3_000_050])
+    pop, far = np.array([100, 20]), np.array([np.inf, np.inf])
+    zero, names = np.zeros(2, dtype=int), np.array(["Ort"])
+    args = (x, y, pop, far, zero, zero, names, 1, 1.3)
+    assert [r["added"] for r in N.recommendations(*args)[0]] == [100, 20]
+    by_risk = N.recommendations(*args, weight=np.array([1.0, 4.0]))[0]
+    assert [r["added"] for r in by_risk] == [20, 100]
+    assert [r["rate"] for r in by_risk] == [0.8, 1.0]
+
+
+def test_hints_need_source_and_district_key(tmp_path):
+    hints = N.load_hints()
+    assert hints and all(h["quelle"].startswith("https://") for h in hints)
+    f = tmp_path / "h.yaml"
+    f.write_text("hinweise:\n- {ags: '15083', status: vorhanden, quelle: null, geprueft: true}\n")
+    with pytest.raises(SystemExit, match="quelle"):
+        N.load_hints(f)
+    f.write_text("hinweise:\n- {ags: 5916, status: vorhanden, quelle: 'https://a.de'}\n")
+    with pytest.raises(SystemExit, match="5 Ziffern"):
+        N.load_hints(f)
+
+
+def test_cells_round_trip():
+    rng = np.random.default_rng(2)
+    n = 500
+    pick = rng.choice(60 * 60, n, replace=False)
+    x = 4_100_050 + (pick % 60) * 100
+    y = 2_999_050 + (pick // 60) * 100
+    pop = rng.integers(1, 900, n)
+    d = rng.uniform(0, 9000, n)
+    d[0], d[1], d[2] = np.inf, 300.0, 300.01
+    data = json.loads(json.dumps(encode_cells("07231", x, y, pop, {"all": d, "other": d})))
+    assert list(data["d"]) == ["all"] and data["n"] == n
+    got = decode_cells(data)
+    a = np.lexsort((x, y))
+    b = np.lexsort((got["x"], got["y"]))
+    assert np.array_equal(x[a], got["x"][b]) and np.array_equal(y[a], got["y"][b])
+    assert np.array_equal(pop[a], got["pop"][b])
+    for r in (100, 200, 300, 500):  # classes stay exact at every radius
+        assert np.array_equal(d[a] <= r, got["d_all"][b] <= r)

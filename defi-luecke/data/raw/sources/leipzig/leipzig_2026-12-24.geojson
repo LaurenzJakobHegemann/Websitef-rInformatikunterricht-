@@ -1,0 +1,131 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     12.3720833,
+     51.3357575
+    ]
+   },
+   "properties": {
+    "id": 1,
+    "location": "Neues Rathaus, M.-Luther-Ring 4-6",
+    "description": "Neues Rathaus, M.-Luther-Ring 4-6",
+    "address": "Martin-Luther-Ring 4-6, Leipzig",
+    "geocoder": "Nominatim",
+    "geocode_type": "place"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     12.3997944,
+     51.3267436
+    ]
+   },
+   "properties": {
+    "id": 2,
+    "location": "Technisches Rathaus, Prager Straße 118-136",
+    "description": "Technisches Rathaus, Prager Straße 118-136",
+    "address": "Prager Straße 118-136, Leipzig",
+    "geocoder": "Nominatim",
+    "geocode_type": "place"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     12.3938769,
+     51.333442
+    ]
+   },
+   "properties": {
+    "id": 3,
+    "location": "Prager Straße 21, 4. OG",
+    "description": "Prager Straße 21, 4. OG",
+    "address": "Prager Straße 21, Leipzig",
+    "geocoder": "Nominatim",
+    "geocode_type": "place"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     12.3652873,
+     51.3428662
+    ]
+   },
+   "properties": {
+    "id": 4,
+    "location": "Thomasiusstraße 1",
+    "description": "Thomasiusstraße 1",
+    "address": "Thomasiusstraße 1, Leipzig",
+    "geocoder": "Nominatim",
+    "geocode_type": "building"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     12.3981972,
+     51.3195102
+    ]
+   },
+   "properties": {
+    "id": 5,
+    "location": "Stadtarchiv, Str. d. 18. Oktober 42, \"Messehalle 12\"",
+    "description": "Stadtarchiv, Str. d. 18. Oktober 42, \"Messehalle 12\"",
+    "address": "Straße des 18. Oktober 42, Leipzig",
+    "geocoder": "Nominatim",
+    "geocode_type": "amenity"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     12.3974546,
+     51.3194452
+    ]
+   },
+   "properties": {
+    "id": 6,
+    "location": "Perlickstraße 6, \"Messehalle 12\"",
+    "description": "Perlickstraße 6, \"Messehalle 12\"",
+    "address": "Perlickstraße 6, Leipzig",
+    "geocoder": "Nominatim",
+    "geocode_type": "place"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     12.3938769,
+     51.333442
+    ]
+   },
+   "properties": {
+    "id": 7,
+    "location": "Prager Straße 21, Empfang, Sicherheitsdienst",
+    "description": "Prager Straße 21, Empfang, Sicherheitsdienst",
+    "address": "Prager Straße 21, Leipzig",
+    "geocoder": "Nominatim",
+    "geocode_type": "place"
+   }
+  }
+ ]
+}

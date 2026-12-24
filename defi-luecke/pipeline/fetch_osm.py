@@ -278,6 +278,8 @@ def get_snapshot(
     """Return the snapshot for ``kind``; download it if needed. Raises OsmUnavailableError."""
     today_s = (today or dt.date.today()).isoformat()
     cfg_date = params.osm.get("snapshot_date")
+    if kind == "candidates":  # may stay on an older date than the AEDs
+        cfg_date = params.osm.get("candidates_snapshot_date") or cfg_date
     cfg_date = str(cfg_date) if cfg_date else None
     qpath = query_path(raw_dir, kind, region)
     raw_dir.mkdir(parents=True, exist_ok=True)

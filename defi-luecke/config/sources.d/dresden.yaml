@@ -11,4 +11,4 @@ dresden:
   license: "Datenlizenz Deutschland – Namensnennung – Version 2.0"
   attribution: "Landeshauptstadt Dresden, dl-de/by-2-0"
   area: "Dresden"
-  count_in_coverage: false
+  count_in_coverage: true

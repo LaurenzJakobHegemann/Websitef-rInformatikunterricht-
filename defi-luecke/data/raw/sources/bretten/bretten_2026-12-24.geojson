@@ -1,0 +1,221 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.7047746,
+     49.036214
+    ]
+   },
+   "properties": {
+    "id": 1,
+    "location": "Rathaus",
+    "description": "Kernstadt Bretten",
+    "address": "Untere Kirchgasse 9, Bretten",
+    "geocoder": "Nominatim",
+    "geocode_type": "amenity"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.7066997,
+     49.0369052
+    ]
+   },
+   "properties": {
+    "id": 2,
+    "location": "Touristinfo",
+    "description": "Kernstadt Bretten",
+    "address": "Melanchthonstraße 3, Bretten",
+    "geocoder": "Nominatim",
+    "geocode_type": "information"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.7117654,
+     49.0359167
+    ]
+   },
+   "properties": {
+    "id": 3,
+    "location": "Polizeirevier",
+    "description": "Kernstadt Bretten",
+    "address": "Weißhoferstraße 47, Bretten",
+    "geocoder": "Nominatim",
+    "geocode_type": "amenity"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.706894,
+     49.0356748
+    ]
+   },
+   "properties": {
+    "id": 4,
+    "location": "Bäckerei & Konditorei Leonhardt",
+    "description": "Kernstadt Bretten",
+    "address": "Pforzheimer Str. 23, Bretten",
+    "geocoder": "Nominatim",
+    "geocode_type": "shop"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.7108144,
+     49.0356066
+    ]
+   },
+   "properties": {
+    "id": 5,
+    "location": "Melanchthon-Gymnasium",
+    "description": "Kernstadt Bretten",
+    "address": "Weißhoferstraße 48, Bretten",
+    "geocoder": "Nominatim",
+    "geocode_type": "amenity"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.7174567,
+     49.0319678
+    ]
+   },
+   "properties": {
+    "id": 6,
+    "location": "Edith-Stein-Gymnasium",
+    "description": "Kernstadt Bretten",
+    "address": "Breitenbachweg 15, Bretten",
+    "geocoder": "Nominatim",
+    "geocode_type": "amenity"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.7190921,
+     49.0304193
+    ]
+   },
+   "properties": {
+    "id": 7,
+    "location": "Hallen-Sportzentrum",
+    "description": "Kernstadt Bretten",
+    "address": "Sportzentrum 4, Bretten",
+    "geocoder": "Nominatim",
+    "geocode_type": "leisure"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.7191782,
+     49.0283324
+    ]
+   },
+   "properties": {
+    "id": 8,
+    "location": "Schillerschule",
+    "description": "Kernstadt Bretten",
+    "address": "Max-Planck-Str. 7, Bretten",
+    "geocoder": "Nominatim",
+    "geocode_type": "amenity"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.7210068,
+     49.0318283
+    ]
+   },
+   "properties": {
+    "id": 9,
+    "location": "VfB Bretten e.V.",
+    "description": "Kernstadt Bretten",
+    "address": "Willi-Hesselbacher-Weg 3, Bretten",
+    "geocoder": "Nominatim",
+    "geocode_type": "building"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.7101302,
+     49.0741806
+    ]
+   },
+   "properties": {
+    "id": 10,
+    "location": "Ortsverwaltung Büchig",
+    "description": "Stadtteil Büchig",
+    "address": "Hügellandstraße 29, Bretten",
+    "geocoder": "Nominatim",
+    "geocode_type": "amenity"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.6467835,
+     49.0215313
+    ]
+   },
+   "properties": {
+    "id": 11,
+    "location": "Doftgemeinschaftshaus",
+    "description": "Stadtteil Dürrenbüchig",
+    "address": "Kraichgaustraße 3, Bretten",
+    "geocoder": "Nominatim",
+    "geocode_type": "amenity"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.7350584,
+     49.0474313
+    ]
+   },
+   "properties": {
+    "id": 12,
+    "location": "Andritz Kaiser GmbH",
+    "description": "Stadtteil Gölshausen",
+    "address": "Gewerbestraße 30, Bretten",
+    "geocoder": "Nominatim",
+    "geocode_type": "building"
+   }
+  }
+ ]
+}

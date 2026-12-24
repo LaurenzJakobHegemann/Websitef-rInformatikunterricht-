@@ -1,0 +1,3930 @@
+{
+ "type": "FeatureCollection",
+ "generator": "scripts/osm_kreis_schnitt.py (Ausschnitt aus dem OpenAEDMap-Export)",
+ "copyright": "© OpenStreetMap-Mitwirkende, ODbL 1.0",
+ "timestamp": "2026-12-24T00:00:00Z",
+ "features": [
+  {
+   "type": "Feature",
+   "id": "node/10015685269",
+   "properties": {
+    "@id": "node/10015685269",
+    "level": "0",
+    "access": "yes",
+    "indoor": "no",
+    "emergency": "defibrillator",
+    "wheelchair": "no",
+    "opening_hours": "24/7"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.151128,
+     49.8330308
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/10128173756",
+   "properties": {
+    "@id": "node/10128173756",
+    "indoor": "no",
+    "operator": "Feuerwehr Hupperath",
+    "emergency": "defibrillator",
+    "defibrillator:location": "hinter Notfalltüre"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.8340817,
+     49.9980109
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/10284525256",
+   "properties": {
+    "@id": "node/10284525256",
+    "level": "0",
+    "access": "yes",
+    "indoor": "no",
+    "emergency": "defibrillator",
+    "wheelchair": "yes",
+    "opening_hours": "24/7",
+    "defibrillator:location": "Links neben dem Eingang zur Touristinformation Trittenheim"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.8998898,
+     49.8233986
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/10567935734",
+   "properties": {
+    "@id": "node/10567935734",
+    "ref": "3268",
+    "indoor": "yes",
+    "operator": "Björn Steiger Stiftung",
+    "emergency": "defibrillator",
+    "opening_hours": "Mo-Sa 08:00-20:00; Su, PH off",
+    "operator:wikidata": "Q879521",
+    "operator:wikipedia": "de:Björn Steiger Stiftung",
+    "defibrillator:location": "GLOBUS Markthalle Wittlich, links an der Säule an der Info-Theke"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.9086478,
+     49.9813194
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/10615064344",
+   "properties": {
+    "@id": "node/10615064344",
+    "level": "0",
+    "access": "yes",
+    "indoor": "no",
+    "emergency": "defibrillator"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.2707867,
+     49.9630559
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/10896124486",
+   "properties": {
+    "@id": "node/10896124486",
+    "access": "yes",
+    "indoor": "no",
+    "emergency": "defibrillator"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.8495153,
+     49.8958795
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/10937190598",
+   "properties": {
+    "@id": "node/10937190598",
+    "level": "0",
+    "access": "yes",
+    "indoor": "no",
+    "emergency": "defibrillator",
+    "wheelchair": "no",
+    "opening_hours": "24/7"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.2408835,
+     50.1095577
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/11138482751",
+   "properties": {
+    "@id": "node/11138482751",
+    "access": "yes",
+    "emergency": "defibrillator",
+    "defibrillator:location": "Angebracht an der Außenwand des Feuerwehrhauses neben dem Briefkasten"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.9829967,
+     49.7254944
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/11148274740",
+   "properties": {
+    "@id": "node/11148274740",
+    "level": "0",
+    "access": "yes",
+    "indoor": "no",
+    "emergency": "defibrillator",
+    "wheelchair": "yes",
+    "opening_hours": "24/7"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.0098407,
+     49.7446949
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/11230642151",
+   "properties": {
+    "@id": "node/11230642151",
+    "level": "0",
+    "access": "yes",
+    "emergency": "defibrillator",
+    "wheelchair": "yes",
+    "image:license": "CC0",
+    "opening_hours": "24/7"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.2695336,
+     49.8048186
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/11232492845",
+   "properties": {
+    "@id": "node/11232492845",
+    "level": "0",
+    "access": "yes",
+    "indoor": "yes",
+    "emergency": "defibrillator",
+    "image:license": "CC0",
+    "opening_hours": "24/7",
+    "defibrillator:location": "Dorfplatz"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.2788535,
+     49.8132731
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/11249150458",
+   "properties": {
+    "@id": "node/11249150458",
+    "access": "yes",
+    "indoor": "no",
+    "addr:city": "Greimerath",
+    "emergency": "defibrillator",
+    "addr:street": "Im Oberdorf",
+    "addr:country": "DE",
+    "addr:postcode": "54533",
+    "addr:housenumber": "1",
+    "defibrillator:location": "An der Wand des Feuerwehrhauses"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.9079699,
+     50.0406853
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/11274601793",
+   "properties": {
+    "@id": "node/11274601793",
+    "ref": "3412",
+    "access": "yes",
+    "indoor": "no",
+    "operator": "Björn Steiger Stiftung",
+    "emergency": "defibrillator",
+    "opening_hours": "\"Täglich zu den Trainings- und Spielbetriebszeiten\"",
+    "operator:wikidata": "Q879521",
+    "operator:wikipedia": "de:Björn Steiger Stiftung",
+    "defibrillator:location": "SpVgg Mülheim-Brauneberg e.V. - Outdoorgerät, Links neben Geräteraum / Verkaufsstand"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.0028805,
+     49.9101868
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/11302422535",
+   "properties": {
+    "@id": "node/11302422535",
+    "emergency": "defibrillator",
+    "defibrillator:location": "Außen am Gebäude, links neben der Tür zum Supermarkt. // Outside the building, left of the entrance to the supermarket."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.879387,
+     49.8190894
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/11402698347",
+   "properties": {
+    "@id": "node/11402698347",
+    "access": "yes",
+    "indoor": "yes",
+    "operator": "Gemeinde Leisel",
+    "emergency": "defibrillator",
+    "defibrillator:location": "hinter der Haupteingangstür (von der Straße aus) direkt links hinter der Tür"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.2006168,
+     49.7189781
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/11408758573",
+   "properties": {
+    "@id": "node/11408758573",
+    "access": "yes",
+    "indoor": "no",
+    "emergency": "defibrillator",
+    "defibrillator:location": "Hängt an der Hauswand"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.181695,
+     50.0254048
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/11665434812",
+   "properties": {
+    "@id": "node/11665434812",
+    "level": "1",
+    "phone": "+49 651 146480",
+    "access": "customers",
+    "indoor": "yes",
+    "operator": "Malteser Hilfsdienst e.V.",
+    "emergency": "defibrillator",
+    "check_date": "2024-03-01",
+    "wheelchair": "yes",
+    "image:license": "CC0",
+    "opening_hours": "Mo-Th 09:00-12:00,13:00-17:00; Fr 09:00-12:30; PH closed",
+    "defibrillator:location": "Im linken Flur, vor Lehrsaal Malta (Raum 1.08) in einem Wandschrank",
+    "defibrillator:location:de": "Im linken Flur der Diözesangeschäftsstelle des Malteser Hilfsdienstes vor Lehrsaal Malta (Raum 1.08) in einem Wandschrank"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.6691981,
+     49.7683276
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/11665434813",
+   "properties": {
+    "@id": "node/11665434813",
+    "level": "0",
+    "phone": "+49 651 46050",
+    "access": "customers",
+    "indoor": "yes",
+    "operator": "Globus Baumarkt",
+    "emergency": "defibrillator",
+    "check_date": "2024-03-01",
+    "wheelchair": "yes",
+    "image:license": "CC0",
+    "opening_hours": "Mo-Sa 08:00-20:00; PH closed",
+    "defibrillator:location": "Im Haupteingangsbereich auf der rechten Seite in einem Wandkasten (neben der Tür zu den WCs)",
+    "defibrillator:location:de": "Im Haupteingangsbereich zum Globus Baumarkt auf der rechten Seite in einem Wandkasten (neben der Tür zu den WCs)"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.6612321,
+     49.7715925
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/11677114636",
+   "properties": {
+    "@id": "node/11677114636",
+    "access": "yes",
+    "indoor": "no",
+    "emergency": "defibrillator",
+    "opening_hours": "24/7",
+    "defibrillator:location": "Außenwand von Feuerwehrgebäude."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.1037625,
+     49.9768662
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/11684829369",
+   "properties": {
+    "@id": "node/11684829369",
+    "indoor": "yes",
+    "emergency": "defibrillator",
+    "check_date": "2024-03-02"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.6739463,
+     49.7707698
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/11684830369",
+   "properties": {
+    "@id": "node/11684830369",
+    "indoor": "yes",
+    "emergency": "defibrillator",
+    "check_date": "2024-03-02"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.6766236,
+     49.7748004
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/11684830371",
+   "properties": {
+    "@id": "node/11684830371",
+    "emergency": "defibrillator",
+    "check_date": "2024-03-02"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.6925662,
+     49.7251051
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/11684831769",
+   "properties": {
+    "@id": "node/11684831769",
+    "emergency": "defibrillator",
+    "check_date": "2024-03-02"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.6885852,
+     49.7745855
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/11684831770",
+   "properties": {
+    "@id": "node/11684831770",
+    "emergency": "defibrillator",
+    "check_date": "2024-03-02"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.6853458,
+     49.791657
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/11684835369",
+   "properties": {
+    "@id": "node/11684835369",
+    "level": "0",
+    "phone": "+49 651 9917090",
+    "access": "customers",
+    "indoor": "yes",
+    "operator": "Berufliches Trainingszentrum Trier",
+    "emergency": "defibrillator",
+    "check_date": "2024-03-04",
+    "wheelchair": "yes",
+    "image:license": "CC0",
+    "opening_hours": "Mo-Fr 08:00-17:00; PH closed",
+    "defibrillator:location:de": "Im Beruflichen Trainingszentrum Trier hinter der Eingangstür"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.6677046,
+     49.7548357
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/11684837369",
+   "properties": {
+    "@id": "node/11684837369",
+    "indoor": "yes",
+    "emergency": "defibrillator",
+    "check_date": "2024-03-02"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.6695234,
+     49.7554396
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/11684842669",
+   "properties": {
+    "@id": "node/11684842669",
+    "level": "0",
+    "phone": "+49 651 9955778",
+    "access": "customers",
+    "indoor": "yes",
+    "operator": "FSV Trier-Tarforst",
+    "emergency": "defibrillator",
+    "check_date": "2024-03-04",
+    "wheelchair": "yes",
+    "image:license": "CC0",
+    "opening_hours": "Mo,Th-Fr 11:30-24:00; Tu-We,Sa 10:00-24:00; Su 10:00-22:30; PH open \"10:00-22:30\"",
+    "defibrillator:location:de": "Im Dolce Vita Restaurant (Sportzentrum Tarforst) bei der Theke"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.6940828,
+     49.7424622
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/11684844370",
+   "properties": {
+    "@id": "node/11684844370",
+    "indoor": "yes",
+    "emergency": "defibrillator",
+    "check_date": "2024-03-02"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.6833291,
+     49.7287327
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/11684852469",
+   "properties": {
+    "@id": "node/11684852469",
+    "indoor": "yes",
+    "emergency": "defibrillator",
+    "check_date": "2024-03-02"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.655443,
+     49.7305156
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/11684979469",
+   "properties": {
+    "@id": "node/11684979469",
+    "indoor": "yes",
+    "emergency": "defibrillator",
+    "check_date": "2024-03-02"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.6583882,
+     49.7686132
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/11684981470",
+   "properties": {
+    "@id": "node/11684981470",
+    "indoor": "yes",
+    "emergency": "defibrillator",
+    "check_date": "2024-03-02"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.677033,
+     49.787336
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/11684981572",
+   "properties": {
+    "@id": "node/11684981572",
+    "indoor": "yes",
+    "emergency": "defibrillator",
+    "check_date": "2024-03-02"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.6870085,
+     49.7460748
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/11684981573",
+   "properties": {
+    "@id": "node/11684981573",
+    "indoor": "yes",
+    "emergency": "defibrillator",
+    "check_date": "2024-03-02"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.6892375,
+     49.7424647
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/11684981574",
+   "properties": {
+    "@id": "node/11684981574",
+    "level": "0",
+    "phone": "+49 651 15100",
+    "access": "customers",
+    "indoor": "yes",
+    "operator": "Trimmelter Sportverein Trier e.V.",
+    "emergency": "defibrillator",
+    "check_date": "2024-03-02",
+    "wheelchair": "no",
+    "opening_hours": "Tu 08:00-13:00; Th 14:30-18:00; PH closed"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.6934783,
+     49.7434472
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/11684981769",
+   "properties": {
+    "@id": "node/11684981769",
+    "level": "0",
+    "phone": "+49 651 27020",
+    "access": "customers",
+    "indoor": "yes",
+    "operator": "Edeka-Center Trier",
+    "emergency": "defibrillator",
+    "check_date": "2024-03-06",
+    "wheelchair": "yes",
+    "image:license": "CC0",
+    "opening_hours": "Mo-Sa 08:00-22:00; PH closed",
+    "defibrillator:location:de": "An der Betonsäule vor der Kunden-Info des Edeka-Centers (Ratio Einkaufszentrum)"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.6620461,
+     49.7730266
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/11684981770",
+   "properties": {
+    "@id": "node/11684981770",
+    "access": "yes",
+    "indoor": "no",
+    "emergency": "defibrillator",
+    "check_date": "2026-08-23",
+    "image:license": "CC0",
+    "defibrillator:location:de": "An der Front an der Hausseite zum Parkplatz"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.7425909,
+     49.7495574
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/11684983369",
+   "properties": {
+    "@id": "node/11684983369",
+    "phone": "+49 651 2070",
+    "access": "customers",
+    "indoor": "yes",
+    "emergency": "defibrillator",
+    "check_date": "2025-04-10",
+    "defibrillator:location:de": "Eingangsbereich, zwischen beiden Türen"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.680339,
+     49.7754168
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/11684987469",
+   "properties": {
+    "@id": "node/11684987469",
+    "indoor": "yes",
+    "emergency": "defibrillator",
+    "check_date": "2024-03-02"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.687631,
+     49.7958064
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/11685007469",
+   "properties": {
+    "@id": "node/11685007469",
+    "level": "1",
+    "access": "permit",
+    "indoor": "yes",
+    "emergency": "defibrillator",
+    "check_date": "2026-12-17",
+    "image:license": "CC0",
+    "defibrillator:location:de": "Hinter dem Eingang zum Gebäude F. Ausserhalb der Unterrichtszeiten verschlossen."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.6751342,
+     49.747997
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/11685008669",
+   "properties": {
+    "@id": "node/11685008669",
+    "level": "2",
+    "phone": "+49 651 9945800",
+    "access": "customers",
+    "indoor": "yes",
+    "operator": "Orthopädicum Trier",
+    "emergency": "defibrillator",
+    "check_date": "2024-03-04",
+    "wheelchair": "yes",
+    "image:license": "CC0",
+    "opening_hours": "Mo-Th 08:00-11:00,13:00-16:00; Fr 08:00-13:00; PH closed",
+    "defibrillator:location:de": "Im Orthopädicum Trier (2. OG rechts im Ärztehaus Petrisberg) im Flur der Rezeption"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.6706786,
+     49.7561825
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/11691199069",
+   "properties": {
+    "@id": "node/11691199069",
+    "emergency": "defibrillator",
+    "check_date": "2024-03-04"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.6555833,
+     49.7572999
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/11765765393",
+   "properties": {
+    "@id": "node/11765765393",
+    "emergency": "defibrillator"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.2864823,
+     50.0062479
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/11773360420",
+   "properties": {
+    "@id": "node/11773360420",
+    "level": "0",
+    "access": "yes",
+    "indoor": "no",
+    "emergency": "defibrillator"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.9667943,
+     49.743667
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/11782576969",
+   "properties": {
+    "@id": "node/11782576969",
+    "phone": "+49 651 9679810",
+    "access": "permit",
+    "indoor": "yes",
+    "emergency": "defibrillator",
+    "check_date": "2024-10-06",
+    "defibrillator:location:de": "Eingangsflur vor Sekretariat"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.6778424,
+     49.7884848
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/11782580871",
+   "properties": {
+    "@id": "node/11782580871",
+    "phone": "+49 6502 9978620",
+    "access": "private",
+    "indoor": "yes",
+    "emergency": "defibrillator",
+    "check_date": "2024-04-03",
+    "defibrillator:location:de": "Verwaltungsflur neben Sekretariat"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.7500834,
+     49.8180829
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/11782618969",
+   "properties": {
+    "@id": "node/11782618969",
+    "level": "1",
+    "phone": "+49 6502 93980",
+    "access": "private",
+    "indoor": "yes",
+    "emergency": "defibrillator",
+    "check_date": "2024-04-03",
+    "defibrillator:location:de": "Verwaltungsflur neben Sekretariat"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.7470769,
+     49.8168443
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/11782623969",
+   "properties": {
+    "@id": "node/11782623969",
+    "phone": "+49 6502 910950",
+    "access": "private",
+    "indoor": "yes",
+    "emergency": "defibrillator",
+    "check_date": "2024-04-03",
+    "defibrillator:location:de": "Verwaltungsflur der Meulenwald-Schule"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.7497828,
+     49.8224295
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/11782732969",
+   "properties": {
+    "@id": "node/11782732969",
+    "level": "0",
+    "phone": "+49 651 8249800",
+    "access": "customers",
+    "indoor": "yes",
+    "operator": "Bundesanstalt Technisches Hilfswerk",
+    "emergency": "defibrillator",
+    "check_date": "2024-10-06",
+    "image:license": "CC0",
+    "operator:short": "THW",
+    "operator:wikidata": "Q697698",
+    "defibrillator:location": "Im verschlossenen Gebäude, rechts vom Eingang an der Wand. Von aussen sichtbar.",
+    "defibrillator:location:de": "Im Treppenhaus des THW neben der Eingangstüre"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.6887166,
+     49.8033565
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/12061407469",
+   "properties": {
+    "@id": "node/12061407469",
+    "access": "yes",
+    "indoor": "yes",
+    "emergency": "defibrillator",
+    "check_date": "2026-06-20",
+    "image:license": "CC0",
+    "defibrillator:location": "Gemeindehaus - im Innenraum Rechtsseitig an der Wand neben dem Eingang",
+    "defibrillator:location:de": "Rechtsseitig an der Wand hinter dem Eingang im Innenbereich"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.244325,
+     49.7890351
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/12083277469",
+   "properties": {
+    "@id": "node/12083277469",
+    "level": "0",
+    "access": "yes",
+    "indoor": "yes",
+    "emergency": "defibrillator",
+    "check_date": "2026-06-24",
+    "defibrillator:location:de": "Unmittelbar an der Wand neben dem Eingang rechts."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.1972719,
+     49.7756058
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/12100784601",
+   "properties": {
+    "@id": "node/12100784601",
+    "indoor": "no",
+    "emergency": "defibrillator",
+    "defibrillator:location": "an der Gebäudewand zwischen Rolltor und WC Herren;durch Drehkreuz erreichbar, auch wenn der Platz nicht bespielt wird"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.919181,
+     49.8801701
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/12159790028",
+   "properties": {
+    "@id": "node/12159790028",
+    "access": "yes",
+    "indoor": "no",
+    "emergency": "defibrillator",
+    "panoramax": "37dd2ea7-69ab-4298-9c10-e88f87f86b20",
+    "wheelchair": "limited",
+    "survey:date": "2024-09-06",
+    "opening_hours": "24/7"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.2389341,
+     50.1101653
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/12159963085",
+   "properties": {
+    "@id": "node/12159963085",
+    "access": "yes",
+    "indoor": "no",
+    "emergency": "defibrillator",
+    "panoramax": "61fc0e69-f1a8-4e67-b26c-89960067c332",
+    "wheelchair": "no",
+    "defibrillator:location": "Wartehäuschen Bushaltestelle"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.1698343,
+     50.0398344
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/12189847064",
+   "properties": {
+    "@id": "node/12189847064",
+    "covered": "yes",
+    "emergency": "defibrillator",
+    "defibrillator:location": "Links neben den Garagentoren, in dem Unterstand an der Wand"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.9554223,
+     50.1473426
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/12478688392",
+   "properties": {
+    "@id": "node/12478688392",
+    "indoor": "no",
+    "emergency": "defibrillator",
+    "defibrillator:location": "an der Außenwand des Gemeindesaals"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.2704808,
+     49.9383495
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/1248221403",
+   "properties": {
+    "@id": "node/1248221403",
+    "access": "yes",
+    "indoor": "no",
+    "emergency": "defibrillator",
+    "wheelchair": "limited",
+    "opening_hours": "24/7"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.0627323,
+     49.9162858
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/12557370841",
+   "properties": {
+    "@id": "node/12557370841",
+    "access": "yes",
+    "indoor": "no",
+    "source": "survey",
+    "emergency": "defibrillator",
+    "check_date": "2025-08-25",
+    "opening_hours": "24/7",
+    "defibrillator:location": "An Außenwand links neben dem Eingang."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.1163418,
+     49.9509325
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/12733258136",
+   "properties": {
+    "@id": "node/12733258136",
+    "indoor": "no",
+    "source": "local knowledge",
+    "emergency": "defibrillator",
+    "opening_hours": "24/7"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.9044114,
+     49.9523833
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/12744072601",
+   "properties": {
+    "@id": "node/12744072601",
+    "phone": "+49 651 2070",
+    "access": "customers",
+    "indoor": "yes",
+    "emergency": "defibrillator",
+    "check_date": "2025-04-10",
+    "defibrillator:location:de": "Eingang Neubau, links neben der zweiten Tür"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.6817987,
+     49.7750313
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/12744073101",
+   "properties": {
+    "@id": "node/12744073101",
+    "phone": "+49 6502 5911",
+    "access": "yes",
+    "indoor": "no",
+    "emergency": "defibrillator",
+    "check_date": "2026-08-23",
+    "image:license": "CC0",
+    "defibrillator:location:de": "Tore Fahrzeughalle"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.7510243,
+     49.817289
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/12755454099",
+   "properties": {
+    "@id": "node/12755454099",
+    "access": "yes",
+    "indoor": "no",
+    "operator": "Ortsgemeinde Oberbrombach",
+    "emergency": "defibrillator",
+    "defibrillator:location": "Vor dem Haupteingang"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.2626003,
+     49.7003299
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/12822463101",
+   "properties": {
+    "@id": "node/12822463101",
+    "access": "yes",
+    "indoor": "no",
+    "operator": "Gemeinde Irmenach",
+    "emergency": "defibrillator",
+    "defibrillator:location": "Friedrich-Karl-Ströher Saal"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.1874793,
+     49.9244242
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/12822463501",
+   "properties": {
+    "@id": "node/12822463501",
+    "access": "yes",
+    "indoor": "no",
+    "operator": "Gemeinde Irmenach",
+    "emergency": "defibrillator",
+    "defibrillator:location": "Museum Beuren"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.185153,
+     49.9153585
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/12950097408",
+   "properties": {
+    "@id": "node/12950097408",
+    "access": "yes",
+    "indoor": "no",
+    "operator": "Ortsgemeinde Brauneberg",
+    "emergency": "defibrillator",
+    "defibrillator:location": "Neben Eingangstür Touristinformation"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.9829931,
+     49.9083646
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/12951547722",
+   "properties": {
+    "@id": "node/12951547722",
+    "ref": "3489",
+    "access": "yes",
+    "indoor": "no",
+    "operator": "Björn Steiger Stiftung",
+    "emergency": "defibrillator",
+    "opening_hours": "24/7",
+    "operator:wikidata": "Q879521",
+    "operator:wikipedia": "de:Björn Steiger Stiftung",
+    "defibrillator:location": "Waldstadion Laufeld - Außenwandkasten Links neben einer Eingangstür zum Sportlerheim"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.8653802,
+     50.074061
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/12966345689",
+   "properties": {
+    "@id": "node/12966345689",
+    "ref": "3530",
+    "indoor": "yes",
+    "operator": "Björn Steiger Stiftung",
+    "emergency": "defibrillator",
+    "operator:wikidata": "Q879521",
+    "access:conditional": "yes @ opening_hours",
+    "operator:wikipedia": "de:Björn Steiger Stiftung",
+    "defibrillator:location": "Friedrich-Spee-Realschule - Verwaltungstrakt Sekretariat"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.8985338,
+     49.8582409
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/12992410502",
+   "properties": {
+    "@id": "node/12992410502",
+    "access": "yes",
+    "indoor": "no",
+    "operator": "Gemeinde Pünderich",
+    "emergency": "defibrillator",
+    "opening_hours": "24/7",
+    "defibrillator:location": "Pünderich Grundschule"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.1270072,
+     50.0412402
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/13001574139",
+   "properties": {
+    "@id": "node/13001574139",
+    "access": "yes",
+    "indoor": "no",
+    "emergency": "defibrillator",
+    "opening_hours": "24/7"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.8451551,
+     50.1099948
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/13140610591",
+   "properties": {
+    "@id": "node/13140610591",
+    "indoor": "no",
+    "emergency": "defibrillator",
+    "check_date": "2025-09-13",
+    "defibrillator:location": "direkt am Gebäudeeingang"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.0404376,
+     49.9417256
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/13144634499",
+   "properties": {
+    "@id": "node/13144634499",
+    "ref": "3731",
+    "access": "yes",
+    "indoor": "yes",
+    "operator": "Björn Steiger Stiftung",
+    "emergency": "defibrillator",
+    "opening_hours": "\"zu den Schulzeiten\"",
+    "operator:wikidata": "Q879521",
+    "operator:wikipedia": "de:Björn Steiger Stiftung",
+    "defibrillator:location": "Integrierte Gesamtschule Salmtal -"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.837391,
+     49.9282021
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/13146918195",
+   "properties": {
+    "@id": "node/13146918195",
+    "ref": "4039",
+    "access": "yes",
+    "indoor": "yes",
+    "operator": "Björn Steiger Stiftung",
+    "emergency": "defibrillator",
+    "opening_hours": "\"zu den Schulzeiten\"",
+    "operator:wikidata": "Q879521",
+    "operator:wikipedia": "de:Björn Steiger Stiftung",
+    "defibrillator:location": "Integrierte Gesamtschule Morbach -"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.1287354,
+     49.8128116
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/13232793570",
+   "properties": {
+    "@id": "node/13232793570",
+    "ref": "4278",
+    "access": "yes",
+    "indoor": "yes",
+    "operator": "Björn Steiger Stiftung",
+    "emergency": "defibrillator",
+    "opening_hours": "\"zu den Schulzeiten\"",
+    "operator:wikidata": "Q879521",
+    "operator:wikipedia": "de:Björn Steiger Stiftung",
+    "defibrillator:location": "Schule am Pulvermaar -"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.9047139,
+     50.1297938
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/13241505656",
+   "properties": {
+    "@id": "node/13241505656",
+    "access": "yes",
+    "indoor": "no",
+    "emergency": "defibrillator",
+    "defibrillator:location": "Außen an der Feuerwehr"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.9539886,
+     49.9513772
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/13254446230",
+   "properties": {
+    "@id": "node/13254446230",
+    "ref": "4459",
+    "access": "yes",
+    "indoor": "yes",
+    "operator": "Björn Steiger Stiftung",
+    "emergency": "defibrillator",
+    "opening_hours": "\"zu den Schulzeiten\"",
+    "operator:wikidata": "Q879521",
+    "operator:wikipedia": "de:Björn Steiger Stiftung",
+    "defibrillator:location": "Nikolaus-von-Kues-Gymnasium -"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.0647917,
+     49.9242228
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/13353511801",
+   "properties": {
+    "@id": "node/13353511801",
+    "access": "yes",
+    "indoor": "no",
+    "emergency": "defibrillator",
+    "defibrillator:location": "Außenwand des Gebäude der Verbandsgemeinde "
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.9986802,
+     49.7519397
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/13389246801",
+   "properties": {
+    "@id": "node/13389246801",
+    "indoor": "yes",
+    "emergency": "defibrillator",
+    "defibrillator:location": "At the stairs down to the toilets"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.8998508,
+     49.6899788
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/13391072531",
+   "properties": {
+    "@id": "node/13391072531",
+    "indoor": "yes",
+    "operator": "Globus",
+    "emergency": "defibrillator",
+    "opening_hours": "Mo-Sa 08:00-20:00; PH closed"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.660681,
+     49.7715897
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/13607253871",
+   "properties": {
+    "@id": "node/13607253871",
+    "access": "yes",
+    "indoor": "no",
+    "emergency": "defibrillator",
+    "check_date": "2026-08-27",
+    "image:license": "CC0",
+    "defibrillator:location": "Außen an der Fassade",
+    "defibrillator:location:de": "Links neben dem Sparkasseneingang"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.6853362,
+     49.8076183
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/13624682801",
+   "properties": {
+    "@id": "node/13624682801",
+    "access": "yes",
+    "indoor": "no",
+    "operator": "Ortsgemeinde Maring-Noviand",
+    "emergency": "defibrillator",
+    "defibrillator:location": "Defibrillator Bürgerhaus Maring"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.0006202,
+     49.9256496
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/13624684001",
+   "properties": {
+    "@id": "node/13624684001",
+    "access": "yes",
+    "indoor": "no",
+    "operator": "Ortsgemeinde Maring-Noviand",
+    "emergency": "defibrillator",
+    "defibrillator:location": "Defibrillator Haus Aura Noviand"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.9869791,
+     49.9294375
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/13666341832",
+   "properties": {
+    "@id": "node/13666341832",
+    "access": "yes",
+    "indoor": "no",
+    "emergency": "defibrillator",
+    "image:license": "CC0",
+    "defibrillator:location": "Außen an der Sparkasse, links vom Eingang, früher war hier ein Geldautomat"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.6953424,
+     49.7389308
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/13680109702",
+   "properties": {
+    "@id": "node/13680109702",
+    "access": "yes",
+    "indoor": "no",
+    "emergency": "defibrillator",
+    "defibrillator:location": "Gemeindehaus / Garage"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.7770501,
+     50.1253472
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/13852426202",
+   "properties": {
+    "@id": "node/13852426202",
+    "access": "yes",
+    "indoor": "no",
+    "operator": "Freiwillige Feuerwehr Bruttig-Fankel",
+    "emergency": "defibrillator",
+    "opening_hours": "24/7",
+    "defibrillator:location": "Defibrillator"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.2310972,
+     50.1298984
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/13926992601",
+   "properties": {
+    "@id": "node/13926992601",
+    "access": "yes",
+    "indoor": "no",
+    "emergency": "defibrillator",
+    "opening_hours": "24/7",
+    "defibrillator:location": "Feuerwehrhaus Niederbrombach"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.2424116,
+     49.6874232
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/13926995302",
+   "properties": {
+    "@id": "node/13926995302",
+    "access": "yes",
+    "indoor": "yes",
+    "emergency": "defibrillator",
+    "opening_hours": "24/7",
+    "defibrillator:location": "Dorfladen EMMA "
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.2165594,
+     49.679341
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/13926995901",
+   "properties": {
+    "@id": "node/13926995901",
+    "access": "yes",
+    "indoor": "no",
+    "emergency": "defibrillator",
+    "opening_hours": "24/7",
+    "defibrillator:location": "Gemeinschaftshaus Siesbach / Bushaltestelle Außenkasten"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.2397227,
+     49.7302846
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/13926997401",
+   "properties": {
+    "@id": "node/13926997401",
+    "access": "yes",
+    "indoor": "no",
+    "emergency": "defibrillator",
+    "opening_hours": "24/7",
+    "defibrillator:location": "Feuerwehrhaus Mackenrodt Außenkasten"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.2551008,
+     49.7249053
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/13926997402",
+   "properties": {
+    "@id": "node/13926997402",
+    "access": "yes",
+    "indoor": "yes",
+    "emergency": "defibrillator",
+    "image:license": "CC0",
+    "opening_hours": "05:30-23:00",
+    "defibrillator:location": "Sparkasse Tiefenstein"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.2759777,
+     49.7463564
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/13926998701",
+   "properties": {
+    "@id": "node/13926998701",
+    "access": "yes",
+    "indoor": "no",
+    "emergency": "defibrillator",
+    "opening_hours": "24/7",
+    "defibrillator:location": "Dorfladen Hettenrodt Außenkasten Parkplatz"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.2535592,
+     49.739758
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/13927001801",
+   "properties": {
+    "@id": "node/13927001801",
+    "access": "yes",
+    "indoor": "yes",
+    "emergency": "defibrillator",
+    "opening_hours": "24/7",
+    "defibrillator:location": "Dorfladen EMMA "
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.2165594,
+     49.679341
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/13927008303",
+   "properties": {
+    "@id": "node/13927008303",
+    "access": "customers",
+    "indoor": "yes",
+    "emergency": "defibrillator",
+    "defibrillator:location": "Stadenhalle Haupteingang im Flur hinten rechts"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.2695768,
+     49.7519404
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/13927011501",
+   "properties": {
+    "@id": "node/13927011501",
+    "access": "yes",
+    "indoor": "no",
+    "emergency": "defibrillator",
+    "opening_hours": "24/7",
+    "defibrillator:location": "Infohäuschen/Bushaltestelle Außenkasten"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.2210684,
+     49.7056072
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/13927013601",
+   "properties": {
+    "@id": "node/13927013601",
+    "access": "yes",
+    "indoor": "no",
+    "emergency": "defibrillator",
+    "opening_hours": "24/7",
+    "defibrillator:location": "Häuschen am Kelterweg Außenkasten"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.2005386,
+     49.672413
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/13927885901",
+   "properties": {
+    "@id": "node/13927885901",
+    "access": "yes",
+    "indoor": "no",
+    "emergency": "defibrillator",
+    "opening_hours": "24/7",
+    "defibrillator:location": "Vereinshalle Grillstelle CODE 1515"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.1834502,
+     49.7042647
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/13929552304",
+   "properties": {
+    "@id": "node/13929552304",
+    "access": "yes",
+    "emergency": "defibrillator",
+    "check_date": "2026-06-11",
+    "defibrillator:location:de": "Links neben dem roten Garagentor"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.8055987,
+     49.7409909
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/13929670901",
+   "properties": {
+    "@id": "node/13929670901",
+    "access": "no",
+    "indoor": "no",
+    "emergency": "defibrillator",
+    "defibrillator:location": "Grillhaus Sportplatz VfL Algenrodt (temporär nicht verfügbar)"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.289921,
+     49.7127598
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/13929672301",
+   "properties": {
+    "@id": "node/13929672301",
+    "access": "yes",
+    "indoor": "no",
+    "emergency": "defibrillator",
+    "opening_hours": "24/7",
+    "defibrillator:location": "Feuerwehrhaus"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.2279846,
+     49.7000248
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/13929676001",
+   "properties": {
+    "@id": "node/13929676001",
+    "access": "yes",
+    "indoor": "no",
+    "emergency": "defibrillator",
+    "opening_hours": "24/7",
+    "defibrillator:location": "Feuerwehrhaus"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.1585965,
+     49.6987031
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/13938678302",
+   "properties": {
+    "@id": "node/13938678302",
+    "access": "yes",
+    "indoor": "no",
+    "emergency": "defibrillator",
+    "opening_hours": "24/7",
+    "defibrillator:location": "Schlachthaus - Wandkasten neben Tür"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.2037765,
+     49.6650487
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/13938679401",
+   "properties": {
+    "@id": "node/13938679401",
+    "access": "yes",
+    "indoor": "no",
+    "emergency": "defibrillator",
+    "opening_hours": "24/7",
+    "defibrillator:location": "FW-Gerätehaus - neben Garage "
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.207603,
+     49.6565642
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/13940096501",
+   "properties": {
+    "@id": "node/13940096501",
+    "access": "yes",
+    "indoor": "no",
+    "emergency": "defibrillator",
+    "check_date": "2026-06-15",
+    "defibrillator:location:de": "Links neben dem Haupteingang"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.9527029,
+     49.7608104
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/13946191602",
+   "properties": {
+    "@id": "node/13946191602",
+    "phone": "+49 6588 5649978",
+    "access": "yes",
+    "indoor": "no",
+    "emergency": "defibrillator",
+    "check_date": "2026-06-16",
+    "defibrillator:location:de": "Neben Eingang vom Feuerwehrhaus"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.7121417,
+     49.6916014
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/13946198901",
+   "properties": {
+    "@id": "node/13946198901",
+    "access": "yes",
+    "indoor": "no",
+    "emergency": "defibrillator",
+    "check_date": "2026-06-16",
+    "defibrillator:location:de": "Vor dem Eingangsbereich zum Bürgerhaus"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.7206041,
+     49.6981667
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/13946213301",
+   "properties": {
+    "@id": "node/13946213301",
+    "access": "yes",
+    "indoor": "no",
+    "emergency": "defibrillator",
+    "image:license": "CC0",
+    "opening_hours": "24/7",
+    "defibrillator:location": "Gemeindehaus Bruchweiler Außenkasten am Eingang"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.2228196,
+     49.7994799
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/13951688101",
+   "properties": {
+    "@id": "node/13951688101",
+    "access": "yes",
+    "indoor": "no",
+    "emergency": "defibrillator",
+    "check_date": "2026-06-19",
+    "defibrillator:location:de": "Im überdachten Bereich, direkt neben der Sitzbank."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.0203331,
+     50.0889633
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/13953717203",
+   "properties": {
+    "@id": "node/13953717203",
+    "access": "yes",
+    "indoor": "no",
+    "emergency": "defibrillator",
+    "defibrillator:location": "Kindergarten- Aussenwandkasten rechts am Gebäude zur Straße hin"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.2894535,
+     49.8466482
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/13953717301",
+   "properties": {
+    "@id": "node/13953717301",
+    "access": "yes",
+    "indoor": "no",
+    "emergency": "defibrillator",
+    "defibrillator:location": "Sportheim Schauren - Außenkasten"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.2348075,
+     49.8034259
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/13953717401",
+   "properties": {
+    "@id": "node/13953717401",
+    "access": "yes",
+    "indoor": "no",
+    "emergency": "defibrillator",
+    "defibrillator:location": "Sportheim Schauren - Außenkasten"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.2348075,
+     49.8034259
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/13958442601",
+   "properties": {
+    "@id": "node/13958442601",
+    "access": "yes",
+    "indoor": "yes",
+    "emergency": "defibrillator",
+    "defibrillator:location": "Gemeindehaus im Vorraum hinter der Tür - Grüner Kasten"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.2887813,
+     49.6719647
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/13961265101",
+   "properties": {
+    "@id": "node/13961265101",
+    "access": "yes",
+    "indoor": "no",
+    "emergency": "defibrillator",
+    "image:license": "CC0",
+    "defibrillator:location": "Am Gemeindehaus Außenkasten zur Straße hin"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.2747406,
+     49.8209705
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/13961757201",
+   "properties": {
+    "@id": "node/13961757201",
+    "access": "yes",
+    "indoor": "no",
+    "emergency": "defibrillator",
+    "defibrillator:location": "Kinderheim Leisel - bei der Garage an der Hausfront"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.207752,
+     49.7189419
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/13965751601",
+   "properties": {
+    "@id": "node/13965751601",
+    "access": "yes",
+    "indoor": "no",
+    "emergency": "defibrillator",
+    "check_date": "2026-06-25",
+    "defibrillator:location:de": "Gwetschestube Winnenberg Außenwandkasten"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.2752337,
+     49.6813591
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/13968932702",
+   "properties": {
+    "@id": "node/13968932702",
+    "access": "yes",
+    "indoor": "no",
+    "emergency": "defibrillator",
+    "defibrillator:location": "Gemeindehaus - hinter der roten Hütte an der Wand "
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.2047303,
+     49.6827074
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/13968951001",
+   "properties": {
+    "@id": "node/13968951001",
+    "access": "yes",
+    "indoor": "no",
+    "emergency": "defibrillator",
+    "defibrillator:location": "FW-Gerätehaus an der Garage Außenkasten. Direkt an der Straße - nicht hochfahren."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.2813926,
+     49.6724911
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/13968952801",
+   "properties": {
+    "@id": "node/13968952801",
+    "access": "yes",
+    "indoor": "no",
+    "emergency": "defibrillator",
+    "image:license": "CC0",
+    "defibrillator:location": "Gemeindehaus - Unter dem Vordach an der Wand"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.1607082,
+     49.686159
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/13968953101",
+   "properties": {
+    "@id": "node/13968953101",
+    "access": "yes",
+    "indoor": "yes",
+    "emergency": "defibrillator",
+    "defibrillator:location": "Clubhaus / Bücherei - in der Bücherei - Tür offen"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.1590665,
+     49.6722827
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/13968953901",
+   "properties": {
+    "@id": "node/13968953901",
+    "access": "yes",
+    "indoor": "no",
+    "emergency": "defibrillator",
+    "image:license": "CC0",
+    "defibrillator:location": "Holzhütte am Brunnen - in der hinteren Holzhütte an der Wand"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.1478482,
+     49.6594883
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/13993306570",
+   "properties": {
+    "@id": "node/13993306570",
+    "access": "yes",
+    "indoor": "no",
+    "emergency": "defibrillator",
+    "image:license": "CC0",
+    "defibrillator:location": "draußen angebracht, überdacht",
+    "defibrillator:location:de": "an der Wand des Waschhauses."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.7092904,
+     49.7364381
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/13993372332",
+   "properties": {
+    "@id": "node/13993372332",
+    "access": "yes",
+    "indoor": "no",
+    "emergency": "defibrillator",
+    "check_date": "2026-07-11",
+    "image:license": "CC0",
+    "defibrillator:location:de": "im Durchgang nach draussen, links an der Wand"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.6878124,
+     49.7432077
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/13995984101",
+   "properties": {
+    "@id": "node/13995984101",
+    "access": "yes",
+    "emergency": "defibrillator",
+    "check_date": "2026-07-07",
+    "defibrillator:location:de": "Gemeindehaus - vom Schulweg aus linke Tür dort etwas versteckt in der Nische rechts - Jugendraum"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.2612003,
+     49.6589481
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/13996031502",
+   "properties": {
+    "@id": "node/13996031502",
+    "access": "yes",
+    "indoor": "no",
+    "emergency": "defibrillator",
+    "image:license": "CC0",
+    "opening_hours": "24/7",
+    "defibrillator:location": "Gemeindehaus Kronweiler - von der Schulstrasse aus linke Tür - sehr versteckt in der Nische / Jugendraum"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.261202,
+     49.6589499
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/13997056002",
+   "properties": {
+    "@id": "node/13997056002",
+    "level": "0",
+    "access": "yes",
+    "indoor": "yes",
+    "emergency": "defibrillator",
+    "check_date": "2026-08-05",
+    "defibrillator:location:de": "Im Eingangsbereich des Gemeindehauses"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.166866,
+     49.7557579
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/13998224401",
+   "properties": {
+    "@id": "node/13998224401",
+    "access": "yes",
+    "indoor": "no",
+    "emergency": "defibrillator",
+    "check_date": "2026-07-08",
+    "defibrillator:location": "FW-Gerätehaus an der Toilettenanlage",
+    "defibrillator:location:de": "FW-Gerätehaus"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.0810084,
+     49.6907079
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/14024483001",
+   "properties": {
+    "@id": "node/14024483001",
+    "access": "yes",
+    "indoor": "no",
+    "emergency": "defibrillator",
+    "image:license": "CC0",
+    "opening_hours": "24/7",
+    "defibrillator:location": "FW-Gerätehaus - Straße unterhalb Gemeindehaus, gleiches Gebäude"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.1880906,
+     49.7825202
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/14024483002",
+   "properties": {
+    "@id": "node/14024483002",
+    "access": "yes",
+    "indoor": "yes",
+    "emergency": "defibrillator",
+    "image:license": "CC0",
+    "opening_hours": "24/7",
+    "defibrillator:location": "Grillhütte am Gemeindehaus - Rechte Tür"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.1736317,
+     49.7647046
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/14024484901",
+   "properties": {
+    "@id": "node/14024484901",
+    "access": "yes",
+    "indoor": "no",
+    "emergency": "defibrillator",
+    "image:license": "CC0",
+    "opening_hours": "24/7",
+    "defibrillator:location": "Gemeindehaus - am Haupteingang vorbeifahren, dann links an der Straße an der Wand zur Straße hin"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.1270954,
+     49.6754136
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/14024485401",
+   "properties": {
+    "@id": "node/14024485401",
+    "access": "yes",
+    "indoor": "no",
+    "emergency": "defibrillator",
+    "image:license": "CC0",
+    "opening_hours": "24/7",
+    "defibrillator:location": "Dorfplatz"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.1199883,
+     49.6554539
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/14045114368",
+   "properties": {
+    "@id": "node/14045114368",
+    "access": "yes",
+    "indoor": "no",
+    "emergency": "defibrillator",
+    "check_date": "2026-08-01",
+    "image:license": "CC0",
+    "defibrillator:location": "Außen am Feuerwehrhaus, links neben dem Tor"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.669406,
+     49.7640845
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/14069201101",
+   "properties": {
+    "@id": "node/14069201101",
+    "access": "customers",
+    "indoor": "yes",
+    "emergency": "defibrillator",
+    "defibrillator:location": "Hunsrückhaus"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.0834041,
+     49.7373658
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/14087221001",
+   "properties": {
+    "@id": "node/14087221001",
+    "access": "yes",
+    "indoor": "no",
+    "emergency": "defibrillator",
+    "opening_hours": "24/7",
+    "defibrillator:location": "Eingang Sportlerheim - Außenkasten"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.1137528,
+     49.6601966
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/14087221202",
+   "properties": {
+    "@id": "node/14087221202",
+    "access": "yes",
+    "indoor": "yes",
+    "emergency": "defibrillator",
+    "defibrillator:location": "Am Staff-Eingang links neben der Sicherheitskontrolle im linken Gebäudeabschnitt des Terminals. Vom Tower aus gesehen die erste oder zweite Schiebetür nehmen"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.269527,
+     49.9461297
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/14108138901",
+   "properties": {
+    "@id": "node/14108138901",
+    "access": "yes",
+    "indoor": "no",
+    "emergency": "defibrillator",
+    "check_date": "2026-08-20",
+    "image:license": "CC0",
+    "defibrillator:location:de": "Links neben der Garage"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.7248616,
+     49.8034756
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/14118478701",
+   "properties": {
+    "@id": "node/14118478701",
+    "access": "yes",
+    "indoor": "no",
+    "emergency": "defibrillator",
+    "check_date": "2026-08-24",
+    "image:license": "CC0",
+    "defibrillator:location:de": "Links neben der Schranke"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.7332927,
+     49.7619999
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/14118484101",
+   "properties": {
+    "@id": "node/14118484101",
+    "access": "yes",
+    "indoor": "no",
+    "emergency": "defibrillator",
+    "check_date": "2026-08-24",
+    "image:license": "CC0",
+    "defibrillator:location:de": "Am Garagentor"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.741626,
+     49.7648085
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/14118510401",
+   "properties": {
+    "@id": "node/14118510401",
+    "access": "yes",
+    "indoor": "no",
+    "emergency": "defibrillator",
+    "check_date": "2026-08-24",
+    "image:license": "CC0",
+    "defibrillator:location:de": "An der Garage auf der Seite zum Spielfeld."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.7217799,
+     49.7884121
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/14118525502",
+   "properties": {
+    "@id": "node/14118525502",
+    "access": "yes",
+    "indoor": "no",
+    "emergency": "defibrillator",
+    "check_date": "2026-08-24",
+    "image:license": "CC0",
+    "defibrillator:location:de": "An der Hausecke links"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.7477905,
+     49.8174184
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/14118526001",
+   "properties": {
+    "@id": "node/14118526001",
+    "access": "yes",
+    "indoor": "no",
+    "emergency": "defibrillator",
+    "check_date": "2026-08-24",
+    "image:license": "CC0",
+    "defibrillator:location:de": "Links neben dem Tor"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.7462051,
+     49.8175495
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/14118526901",
+   "properties": {
+    "@id": "node/14118526901",
+    "level": "1",
+    "access": "private",
+    "indoor": "yes",
+    "emergency": "defibrillator",
+    "check_date": "2026-08-24",
+    "defibrillator:location:de": "An der Kasse"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.749624,
+     49.8161296
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/14125415901",
+   "properties": {
+    "@id": "node/14125415901",
+    "emergency": "defibrillator"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.1306116,
+     50.0821779
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/14135211501",
+   "properties": {
+    "@id": "node/14135211501",
+    "access": "yes",
+    "indoor": "no",
+    "emergency": "defibrillator",
+    "check_date": "2026-08-30",
+    "image:license": "CC0",
+    "defibrillator:location:de": "Zwischen den Fahrzeugtoren"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.7641898,
+     49.7250833
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/14135233501",
+   "properties": {
+    "@id": "node/14135233501",
+    "access": "yes",
+    "indoor": "no",
+    "emergency": "defibrillator",
+    "check_date": "2026-08-30",
+    "image:license": "CC0",
+    "defibrillator:location:de": "An der Hauswand"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.7520271,
+     49.733079
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/14158296902",
+   "properties": {
+    "@id": "node/14158296902",
+    "access": "yes",
+    "indoor": "no",
+    "emergency": "defibrillator",
+    "check_date": "2026-09-06",
+    "image:license": "CC0",
+    "defibrillator:location:de": "Neben dem Eingang"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.7216304,
+     49.7996677
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/14158296904",
+   "properties": {
+    "@id": "node/14158296904",
+    "access": "yes",
+    "indoor": "no",
+    "emergency": "defibrillator",
+    "check_date": "2026-09-06",
+    "image:license": "CC0",
+    "defibrillator:location:de": "Rechts neben dem Eingang."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.7778747,
+     49.7753624
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/14183654931",
+   "properties": {
+    "@id": "node/14183654931",
+    "indoor": "no",
+    "emergency": "defibrillator"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.1182612,
+     50.1452763
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/14200579001",
+   "properties": {
+    "@id": "node/14200579001",
+    "access": "yes",
+    "indoor": "no",
+    "emergency": "defibrillator",
+    "check_date": "2026-09-20",
+    "image:license": "CC0",
+    "defibrillator:location:de": "An der Außenwand, zwischen den Türen"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.6892127,
+     49.6832845
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/14204628504",
+   "properties": {
+    "@id": "node/14204628504",
+    "access": "yes",
+    "indoor": "no",
+    "emergency": "defibrillator",
+    "check_date": "2026-09-21",
+    "image:license": "CC0",
+    "defibrillator:location:de": "In der Gebäudeecke, in der Mitte der Tore"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.6614131,
+     49.7443441
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/14232690701",
+   "properties": {
+    "@id": "node/14232690701",
+    "access": "yes",
+    "indoor": "no",
+    "emergency": "defibrillator",
+    "check_date": "2026-09-29",
+    "image:license": "CC0",
+    "defibrillator:location:de": "Links neben den Toren der Feuerwehr"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.6933498,
+     49.7809419
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/14247604001",
+   "properties": {
+    "@id": "node/14247604001",
+    "access": "yes",
+    "indoor": "no",
+    "emergency": "defibrillator",
+    "check_date": "2026-10-04",
+    "image:license": "CC0",
+    "defibrillator:location:de": "Neben dem Eingang"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.7704154,
+     49.8093272
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/14247638701",
+   "properties": {
+    "@id": "node/14247638701",
+    "access": "yes",
+    "indoor": "no",
+    "emergency": "defibrillator",
+    "check_date": "2026-10-04",
+    "image:license": "CC0",
+    "defibrillator:location:de": "Neben dem Eingang. Höhe ca. 1,8m."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.8281328,
+     49.7976632
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/14287704601",
+   "properties": {
+    "@id": "node/14287704601",
+    "access": "yes",
+    "indoor": "no",
+    "emergency": "defibrillator",
+    "check_date": "2026-10-17",
+    "image:license": "CC0",
+    "defibrillator:location:de": "Links neben den Fahrzeugtoren"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.7169165,
+     49.7752278
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/14305674851",
+   "properties": {
+    "@id": "node/14305674851",
+    "access": "yes",
+    "indoor": "no",
+    "emergency": "defibrillator"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.0881425,
+     49.9803426
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/14336851001",
+   "properties": {
+    "@id": "node/14336851001",
+    "access": "yes",
+    "indoor": "no",
+    "emergency": "defibrillator",
+    "check_date": "2026-10-31",
+    "defibrillator:location:de": "An der Hauswand"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.708333,
+     49.7865617
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/14341939300",
+   "properties": {
+    "@id": "node/14341939300",
+    "indoor": "no",
+    "emergency": "defibrillator",
+    "defibrillator:location": "Draußen, rechts vor der Tür"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.6946341,
+     49.7352194
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/14344904601",
+   "properties": {
+    "@id": "node/14344904601",
+    "access": "yes",
+    "indoor": "no",
+    "emergency": "defibrillator",
+    "check_date": "2026-11-03",
+    "defibrillator:location:de": "Links am Feuerwehrhaus Horath"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.9867549,
+     49.8126139
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/14363055475",
+   "properties": {
+    "@id": "node/14363055475",
+    "access": "yes",
+    "indoor": "no",
+    "emergency": "defibrillator",
+    "check_date": "2026-12-20",
+    "image:license": "CC0",
+    "defibrillator:location": "Draußen, überdacht, rechts am Eingang",
+    "defibrillator:location:de": "Rechts vom Hauseingang."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.7025071,
+     49.7405262
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/14415809760",
+   "properties": {
+    "@id": "node/14415809760",
+    "access": "no",
+    "indoor": "yes",
+    "operator": "Unilux GmbH",
+    "emergency": "defibrillator",
+    "defibrillator:location": "In der Verwaltung 1 (nicht öffentlich erreichbar)"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.854912,
+     49.9203479
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/14416023826",
+   "properties": {
+    "@id": "node/14416023826",
+    "access": "yes",
+    "indoor": "no",
+    "emergency": "defibrillator",
+    "defibrillator:location": "Nördliche Wand zum Parkplatz"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.8226024,
+     49.730557
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/14416052615",
+   "properties": {
+    "@id": "node/14416052615",
+    "access": "yes",
+    "indoor": "no",
+    "emergency": "defibrillator",
+    "defibrillator:location": "Rechts neben dem Eingang"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.7110378,
+     50.038898
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/14416052616",
+   "properties": {
+    "@id": "node/14416052616",
+    "access": "yes",
+    "indoor": "no",
+    "emergency": "defibrillator",
+    "defibrillator:location": "Wand zum Spielplatz"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.2201484,
+     49.9361163
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/14434190702",
+   "properties": {
+    "@id": "node/14434190702",
+    "access": "yes",
+    "indoor": "no",
+    "emergency": "defibrillator",
+    "check_date": "2026-11-30",
+    "image:license": "CC0",
+    "defibrillator:location:de": "An der Aussenwand zur Simone-Veil-Straße."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.6813425,
+     49.7512906
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/14442069587",
+   "properties": {
+    "@id": "node/14442069587",
+    "access": "yes",
+    "indoor": "no",
+    "emergency": "defibrillator"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.7457394,
+     49.9768527
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/14442069588",
+   "properties": {
+    "@id": "node/14442069588",
+    "access": "yes",
+    "indoor": "no",
+    "emergency": "defibrillator"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.7914362,
+     49.9943204
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/14442069589",
+   "properties": {
+    "@id": "node/14442069589",
+    "access": "yes",
+    "indoor": "no",
+    "emergency": "defibrillator"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.7710535,
+     49.9866435
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/14442704965",
+   "properties": {
+    "@id": "node/14442704965",
+    "emergency": "defibrillator",
+    "defibrillator:location": "Eingangsbereich vor Rezeption Mont Royal"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.1102181,
+     49.9860628
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/14443196638",
+   "properties": {
+    "@id": "node/14443196638",
+    "access": "yes",
+    "indoor": "no",
+    "emergency": "defibrillator"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.9908806,
+     50.0677759
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/14464720601",
+   "properties": {
+    "@id": "node/14464720601",
+    "access": "yes",
+    "indoor": "yes",
+    "operator": "Björn Steiger Stiftung",
+    "emergency": "defibrillator",
+    "defibrillator:location": "Am Pfosten bei der Information Globus Baumarkt"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.9530134,
+     49.6786135
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/14500086501",
+   "properties": {
+    "@id": "node/14500086501",
+    "level": "0",
+    "access": "permit",
+    "indoor": "yes",
+    "emergency": "defibrillator",
+    "check_date": "2026-12-17",
+    "image:license": "CC0",
+    "defibrillator:location:de": "Hinter dem Eingang Gebäude D an der Erste Hilfe Wand."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.6866776,
+     49.746985
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/14506758601",
+   "properties": {
+    "@id": "node/14506758601",
+    "access": "customers",
+    "indoor": "no",
+    "emergency": "defibrillator",
+    "check_date": "2026-12-20",
+    "image:license": "CC0",
+    "defibrillator:location:de": "Am Vereinshaus. Innerhalb des Zaunes."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.6954307,
+     49.7416357
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/1580377705",
+   "properties": {
+    "@id": "node/1580377705",
+    "access": "yes",
+    "indoor": "no",
+    "emergency": "defibrillator",
+    "wheelchair": "yes",
+    "image:license": "CC0",
+    "disused:amenity": "atm"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.7523336,
+     49.8190526
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/1580769229",
+   "properties": {
+    "@id": "node/1580769229",
+    "indoor": "yes",
+    "operator": "DRK-Ortsverein Schweich e.V.",
+    "emergency": "defibrillator",
+    "opening_hours": "Mo-We 07:30-17:00; Tu 07:30-18:00; Fr 07:30-12:30"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.7522554,
+     49.8195442
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/2147574726",
+   "properties": {
+    "@id": "node/2147574726",
+    "indoor": "yes",
+    "emergency": "defibrillator",
+    "defibrillator:location": "In der Rezeption nach der Tür rechts // In the building, right side"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.8914847,
+     49.8033986
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/2912725812",
+   "properties": {
+    "@id": "node/2912725812",
+    "access": "yes",
+    "indoor": "no",
+    "emergency": "defibrillator",
+    "check_date": "2026-07-27",
+    "image:license": "CC0",
+    "defibrillator:location:de": "An der Vorderseite, zur Maximinstraße"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.7721314,
+     49.8076365
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/3050807236",
+   "properties": {
+    "@id": "node/3050807236",
+    "level": "0",
+    "phone": "+49 6531 76250",
+    "access": "customers",
+    "indoor": "yes",
+    "emergency": "defibrillator",
+    "opening_hours": "24/7",
+    "defibrillator:location": "Im Vorraum",
+    "defibrillator:location:en": "In the lobby"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.074913,
+     49.8915164
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/3406307176",
+   "properties": {
+    "@id": "node/3406307176",
+    "indoor": "yes",
+    "emergency": "defibrillator",
+    "defibrillator:location": "Im Gebäude, Im Spieleparadies, rechts. // In the building, in the indoor playground, right hand side."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.8906336,
+     49.8029896
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/4231617350",
+   "properties": {
+    "@id": "node/4231617350",
+    "access": "yes",
+    "indoor": "no",
+    "operator": "Förderverein Freiwillige Feuerwehr Minheim",
+    "emergency": "defibrillator",
+    "check_date": "2025-04-04",
+    "wheelchair": "limited",
+    "opening_hours": "24/7",
+    "defibrillator:location": "Links neben dem Tor in einem grünen runden Kasten",
+    "defibrillator:location:de": "AED befindet sich am Feuerwehrhaus links neben dem Tor und der Feuermelder."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.9345033,
+     49.865482
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/4351779440",
+   "properties": {
+    "@id": "node/4351779440",
+    "emergency": "defibrillator"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.7439484,
+     49.9386582
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/4738385617",
+   "properties": {
+    "@id": "node/4738385617",
+    "indoor": "no",
+    "emergency": "defibrillator",
+    "opening_hours": "24/7"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.911387,
+     49.9572954
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/5387182752",
+   "properties": {
+    "@id": "node/5387182752",
+    "access": "yes",
+    "indoor": "no",
+    "emergency": "defibrillator",
+    "wheelchair": "no",
+    "opening_hours": "24/7",
+    "defibrillator:location": "Hängt rechtsseitig neben dem Feuerwehrhaus"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.8448559,
+     49.8762829
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/5693125221",
+   "properties": {
+    "@id": "node/5693125221",
+    "emergency": "defibrillator"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.8739419,
+     50.0281452
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/5777018853",
+   "properties": {
+    "@id": "node/5777018853",
+    "phone": "+49 6507 2027",
+    "access": "yes",
+    "indoor": "no",
+    "operator": "VG Bernkastel-Kues",
+    "emergency": "defibrillator",
+    "wheelchair": "yes",
+    "defibrillator:location": "An der Touristeninformation"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.9235865,
+     49.880169
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/5952073295",
+   "properties": {
+    "@id": "node/5952073295",
+    "level": "0",
+    "access": "yes",
+    "indoor": "yes",
+    "operator": "Stadt Cochem",
+    "emergency": "defibrillator",
+    "check_date": "2025-08-15",
+    "wheelchair": "yes",
+    "opening_hours": "24/7",
+    "defibrillator:location": "neben dem Geldautomat"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.1667545,
+     50.1475812
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/5952306765",
+   "properties": {
+    "@id": "node/5952306765",
+    "emergency": "defibrillator"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.9927791,
+     49.793455
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/658109661",
+   "properties": {
+    "@id": "node/658109661",
+    "access": "yes",
+    "emergency": "defibrillator",
+    "opening_hours": "24/7",
+    "defibrillator:location": "Außen am Gebäude"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.9549665,
+     49.8827081
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/6703089208",
+   "properties": {
+    "@id": "node/6703089208",
+    "indoor": "no",
+    "operator": "Ortsgemeinde Niederscheidweiler",
+    "emergency": "defibrillator",
+    "wheelchair": "yes",
+    "opening_hours": "24/7",
+    "defibrillator:location": "an der Hauswand des Feuerwehrhauses"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.9447898,
+     50.0638631
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/6703157723",
+   "properties": {
+    "@id": "node/6703157723",
+    "level": "1",
+    "access": "yes",
+    "indoor": "yes",
+    "operator": "Raiffeisenbank Moselkrampen e.G.",
+    "emergency": "defibrillator",
+    "wheelchair": "no",
+    "opening_hours": "24/7",
+    "defibrillator:location": "Der Defibrillator ist im Vorraum der Raiffeisenbank angebracht."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.2312319,
+     50.1295094
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/6703169798",
+   "properties": {
+    "@id": "node/6703169798",
+    "indoor": "yes",
+    "operator": "Raiffeisenbank Moselkrampen e.G.",
+    "emergency": "defibrillator",
+    "wheelchair": "yes",
+    "defibrillator:location": "Der Defibrillator ist im Vorraum der Raiffeisenbank angebracht."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.2244193,
+     50.1435649
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/6703174427",
+   "properties": {
+    "@id": "node/6703174427",
+    "access": "yes",
+    "indoor": "yes",
+    "operator": "Raiffeisenbank Moselkrampen e.G.",
+    "emergency": "defibrillator",
+    "check_date": "2025-10-26",
+    "wheelchair": "yes",
+    "defibrillator:location": "Der Defibrillator ist im Vorraum der Raiffeisenbank angebracht."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.1550747,
+     50.0957631
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/6938460316",
+   "properties": {
+    "@id": "node/6938460316",
+    "phone": "+49 6531 5001931",
+    "access": "yes",
+    "indoor": "no",
+    "operator": "VG Bernkastel-Kues",
+    "emergency": "defibrillator",
+    "check_date": "2026-08-27",
+    "wheelchair": "yes",
+    "opening_hours": "24/7",
+    "defibrillator:location": "Aussenwand links neben Eingangstür",
+    "defibrillator:location:en": "Outer wall to the left of the entrance door"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.1163337,
+     49.8909258
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/7964884173",
+   "properties": {
+    "@id": "node/7964884173",
+    "access": "yes",
+    "operator": "Freiwillige Feuerwehr Bremm",
+    "emergency": "defibrillator",
+    "wheelchair": "yes",
+    "opening_hours": "24/7"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.1177056,
+     50.0986792
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/8171342953",
+   "properties": {
+    "@id": "node/8171342953",
+    "access": "yes",
+    "operator": "privat",
+    "emergency": "defibrillator",
+    "defibrillator:location": "Rechts neben der Haustür an der Außenwand"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.1476392,
+     50.0982722
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/8391912439",
+   "properties": {
+    "@id": "node/8391912439",
+    "level": "1",
+    "phone": "+49 6531 2597",
+    "access": "yes",
+    "indoor": "yes",
+    "emergency": "defibrillator",
+    "wheelchair": "yes",
+    "opening_hours": "Tu-Th 16:00-22:30, Fr 16:00-00:30, Sa-Su 13:45-22:30",
+    "defibrillator:location": "Im Foyer",
+    "defibrillator:location:en": "In the lobby"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.0726864,
+     49.912129
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/8391974869",
+   "properties": {
+    "@id": "node/8391974869",
+    "note": "position estimated, add: must be Raiffeisenplatz 1",
+    "phone": "+49 6533 76440",
+    "access": "yes",
+    "operator": "Verbandsgemeinde Bernkastel-Kues",
+    "emergency": "defibrillator",
+    "opening_hours": "24/7"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.0239282,
+     49.8893948
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/8391996211",
+   "properties": {
+    "@id": "node/8391996211",
+    "note": "position estimated, add: must be Rathausplatz 7",
+    "phone": "+49 6532 2620",
+    "access": "yes",
+    "indoor": "yes",
+    "operator": "VG Bernkastel-Kues",
+    "emergency": "defibrillator",
+    "opening_hours": "24/7"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.0053506,
+     49.9783873
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/8392036166",
+   "properties": {
+    "@id": "node/8392036166",
+    "access": "yes",
+    "emergency": "defibrillator"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.9976889,
+     49.8774166
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/8392039890",
+   "properties": {
+    "@id": "node/8392039890",
+    "phone": "+49 6761 8330",
+    "access": "yes",
+    "emergency": "defibrillator"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.1868094,
+     49.8935411
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/8392125395",
+   "properties": {
+    "@id": "node/8392125395",
+    "note": "position estimated, addr: must be Hauptstrasse 20",
+    "access": "yes",
+    "emergency": "defibrillator",
+    "opening_hours": "24/7"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.2178325,
+     49.8747996
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/8392144252",
+   "properties": {
+    "@id": "node/8392144252",
+    "note": "position estimated, addr: must be Hauptstrasse 22",
+    "emergency": "defibrillator"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.1299191,
+     49.8789895
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/8524463727",
+   "properties": {
+    "@id": "node/8524463727",
+    "access": "yes",
+    "indoor": "no",
+    "emergency": "defibrillator",
+    "check_date": "2026-08-23",
+    "image:license": "CC0",
+    "opening_hours": "24/7",
+    "defibrillator:location:de": "neben dem Eingang des Bürgerhauses."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.7332844,
+     49.7729356
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/8808916478",
+   "properties": {
+    "@id": "node/8808916478",
+    "access": "yes",
+    "indoor": "no",
+    "emergency": "defibrillator",
+    "check_date": "2025-08-29",
+    "opening_hours": "24/7",
+    "defibrillator:location": "Links an der Hauswand"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.0217833,
+     49.9172403
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/9730790169",
+   "properties": {
+    "@id": "node/9730790169",
+    "level": "0",
+    "access": "yes",
+    "indoor": "no",
+    "emergency": "defibrillator",
+    "opening_hours": "24/7"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.8663419,
+     50.0656005
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/9788303543",
+   "properties": {
+    "@id": "node/9788303543",
+    "ref": "2849",
+    "indoor": "yes",
+    "operator": "Björn Steiger Stiftung",
+    "emergency": "defibrillator",
+    "opening_hours": "\"zu den Schulzeiten\"",
+    "operator:wikidata": "Q879521",
+    "operator:wikipedia": "de:Björn Steiger Stiftung",
+    "defibrillator:location": "Gymnasium Traben-Trarbach - Nähe Lehrerzimmer"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.1071488,
+     49.9419163
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/9807998350",
+   "properties": {
+    "@id": "node/9807998350",
+    "ref": "2391",
+    "indoor": "yes",
+    "operator": "Björn Steiger Stiftung",
+    "emergency": "defibrillator",
+    "opening_hours": "Mo-Sa 08:00-21:00",
+    "operator:wikidata": "Q879521",
+    "operator:wikipedia": "de:Björn Steiger Stiftung",
+    "defibrillator:location": "Edeka Convenda, links vom Eingang Marktleiter Büro"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.2805412,
+     49.92776
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/9893654926",
+   "properties": {
+    "@id": "node/9893654926",
+    "level": "0",
+    "access": "yes",
+    "indoor": "no",
+    "location": "outdoor",
+    "emergency": "defibrillator",
+    "wheelchair": "no",
+    "opening_hours": "24/7"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.7489458,
+     49.9307807
+    ]
+   }
+  }
+ ]
+}

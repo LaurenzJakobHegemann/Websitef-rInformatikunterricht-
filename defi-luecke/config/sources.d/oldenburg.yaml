@@ -11,4 +11,4 @@ oldenburg:
   license: "dl-de/by-2-0"
   attribution: "Stadt Oldenburg, dl-de/by-2-0"
   area: "Oldenburg"
-  count_in_coverage: false
+  count_in_coverage: true

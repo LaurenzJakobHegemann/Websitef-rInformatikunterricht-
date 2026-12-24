@@ -1,0 +1,111 @@
+{
+ "Finkenweg 7, 04626 Schmölln": [
+  {
+   "place_id": 132101436,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 157150257,
+   "lat": "50.8879336",
+   "lon": "12.3535239",
+   "category": "leisure",
+   "type": "sports_centre",
+   "place_rank": 30,
+   "importance": 5.371862363617941e-05,
+   "addresstype": "leisure",
+   "name": "Ostthüringenhalle",
+   "display_name": "Ostthüringenhalle, 7, Finkenweg, Sommeritz, Schmölln, Altenburger Land, Thüringen, 04626, Deutschland",
+   "address": {
+    "leisure": "Ostthüringenhalle",
+    "house_number": "7",
+    "road": "Finkenweg",
+    "village": "Sommeritz",
+    "town": "Schmölln",
+    "county": "Altenburger Land",
+    "state": "Thüringen",
+    "ISO3166-2-lvl4": "DE-TH",
+    "postcode": "04626",
+    "country": "Deutschland",
+    "country_code": "de"
+   },
+   "boundingbox": [
+    "50.8875638",
+    "50.8881673",
+    "12.3531522",
+    "12.3538956"
+   ]
+  }
+ ],
+ "Friedrich-Jahn-Turnhalle, Schmölln": [],
+ "Hüttenplatz 6, 98724 Lauscha": [
+  {
+   "place_id": 137152519,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 228147660,
+   "lat": "50.4764760",
+   "lon": "11.1607122",
+   "category": "amenity",
+   "type": "arts_centre",
+   "place_rank": 30,
+   "importance": 4.694209201185653e-05,
+   "addresstype": "amenity",
+   "name": "Kulturhaus Lauscha",
+   "display_name": "Kulturhaus Lauscha, 6, Hüttenplatz, Ernstthal, Lauscha, Landkreis Sonneberg, Thüringen, 98724, Deutschland",
+   "address": {
+    "amenity": "Kulturhaus Lauscha",
+    "house_number": "6",
+    "road": "Hüttenplatz",
+    "village": "Ernstthal",
+    "town": "Lauscha",
+    "county": "Landkreis Sonneberg",
+    "state": "Thüringen",
+    "ISO3166-2-lvl4": "DE-TH",
+    "postcode": "98724",
+    "country": "Deutschland",
+    "country_code": "de"
+   },
+   "boundingbox": [
+    "50.4762821",
+    "50.4766629",
+    "11.1603822",
+    "11.1610254"
+   ]
+  }
+ ],
+ "Max-Planck-Straße 49, 96515 Sonneberg": [
+  {
+   "place_id": 136331941,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 79143963,
+   "lat": "50.3514249",
+   "lon": "11.2150066",
+   "category": "amenity",
+   "type": "school",
+   "place_rank": 30,
+   "importance": 5.588845654988964e-05,
+   "addresstype": "amenity",
+   "name": "Staatliche Berufsbildende Schule Sonneberg",
+   "display_name": "Staatliche Berufsbildende Schule Sonneberg, 49, Max-Planck-Straße, Steinbach, Sonneberg, Landkreis Sonneberg, Thüringen, 96515, Deutschland",
+   "address": {
+    "amenity": "Staatliche Berufsbildende Schule Sonneberg",
+    "house_number": "49",
+    "road": "Max-Planck-Straße",
+    "suburb": "Steinbach",
+    "town": "Sonneberg",
+    "county": "Landkreis Sonneberg",
+    "state": "Thüringen",
+    "ISO3166-2-lvl4": "DE-TH",
+    "postcode": "96515",
+    "country": "Deutschland",
+    "country_code": "de"
+   },
+   "boundingbox": [
+    "50.3497921",
+    "50.3529428",
+    "11.2119256",
+    "11.2174169"
+   ]
+  }
+ ]
+}

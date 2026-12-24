@@ -1,0 +1,15 @@
+moers:
+  name: "Stadt Moers – Standorte der Defibrillatoren"
+  kind: official
+  # Lizenzangaben widersprüchlich (data.europa.eu): Eintrag ca0124f8-… (Geodatenkatalog
+  # Niederrhein) nennt dl-zero-de/2.0, Eintrag 816edee0-… (offenesdatenportal) other-closed.
+  convert: "scripts/convert_moers.py"
+  source_url_original: "https://geodatenkatalog-niederrhein.de/documents/geodatenkatalog_niederrhein/ca0124f8-480f-4835-ae62-800d14bf2faf/defi.json"
+  page: "https://data.europa.eu/data/datasets/ca0124f8-480f-4835-ae62-800d14bf2faf"
+  format: geojson
+  parser: geojson
+  fields: {location: location, description: description, id: id}
+  license: "Datenlizenz Deutschland – Zero – Version 2.0 (widersprüchlich: anderer Katalogeintrag nennt other-closed)"
+  attribution: "Stadt Moers"
+  area: "Moers"
+  count_in_coverage: true

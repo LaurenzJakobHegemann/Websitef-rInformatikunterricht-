@@ -1,0 +1,1055 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.633784,
+     53.0521705
+    ]
+   },
+   "properties": {
+    "verified": true,
+    "defibrillator_location": "Städtische Galerie Haus Coburg",
+    "address": "Fischstraße 30, Delmenhorst",
+    "municipality": "Delmenhorst",
+    "source_url": "https://www.delmenhorst.de/leben/soziales/defibrillatoren.php",
+    "access_note": "Kassenbereich; Quellseite selbst gelesen (2026-12-24)",
+    "source_date": null,
+    "geocoder": "Nominatim",
+    "geocode_type": "building"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.6308581,
+     53.0438249
+    ]
+   },
+   "properties": {
+    "verified": true,
+    "defibrillator_location": "Theater Kleines Haus",
+    "address": "Max-Planck-Straße 4, Delmenhorst",
+    "municipality": "Delmenhorst",
+    "source_url": "https://www.delmenhorst.de/leben/soziales/defibrillatoren.php",
+    "access_note": "Zugänglichkeit in der Quelle nicht angegeben; Quellseite selbst gelesen (2026-12-24)",
+    "source_date": null,
+    "geocoder": "Nominatim",
+    "geocode_type": "amenity"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.6199077,
+     53.0481028
+    ]
+   },
+   "properties": {
+    "verified": true,
+    "defibrillator_location": "Berufsfeuerwehr",
+    "address": "Rudolf-Königer-Straße 35, Delmenhorst",
+    "municipality": "Delmenhorst",
+    "source_url": "https://www.delmenhorst.de/leben/soziales/defibrillatoren.php",
+    "access_note": "Zugänglichkeit in der Quelle nicht angegeben; Quellseite selbst gelesen (2026-12-24)",
+    "source_date": null,
+    "geocoder": "Nominatim",
+    "geocode_type": "building"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.6257617,
+     53.0496417
+    ]
+   },
+   "properties": {
+    "verified": true,
+    "defibrillator_location": "City-Center",
+    "address": "Lange Straße 1a, Delmenhorst",
+    "municipality": "Delmenhorst",
+    "source_url": "https://www.delmenhorst.de/leben/soziales/defibrillatoren.php",
+    "access_note": "Bürgerbüro EG, Gewerbeservice 1. OG, Gesundheit 3. OG; Quellseite selbst gelesen (2026-12-24)",
+    "source_date": null,
+    "geocoder": "Nominatim",
+    "geocode_type": "amenity"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.6257617,
+     53.0496417
+    ]
+   },
+   "properties": {
+    "verified": true,
+    "defibrillator_location": "Stadtbücherei",
+    "address": "Lange Straße 1a, Delmenhorst",
+    "municipality": "Delmenhorst",
+    "source_url": "https://www.delmenhorst.de/leben/soziales/defibrillatoren.php",
+    "access_note": "Eingangsbereich; Quellseite selbst gelesen (2026-12-24)",
+    "source_date": null,
+    "geocoder": "Nominatim",
+    "geocode_type": "amenity"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.6282766,
+     53.0478062
+    ]
+   },
+   "properties": {
+    "verified": true,
+    "defibrillator_location": "Rathaus",
+    "address": "Rathausplatz 1, Delmenhorst",
+    "municipality": "Delmenhorst",
+    "source_url": "https://www.delmenhorst.de/leben/soziales/defibrillatoren.php",
+    "access_note": "Erdgeschoss; Quellseite selbst gelesen (2026-12-24)",
+    "source_date": null,
+    "geocoder": "Nominatim",
+    "geocode_type": "amenity"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.6387093,
+     53.054112
+    ]
+   },
+   "properties": {
+    "verified": true,
+    "defibrillator_location": "Volkshochschule",
+    "address": "Am Turbinenhaus 11, Delmenhorst",
+    "municipality": "Delmenhorst",
+    "source_url": "https://www.delmenhorst.de/leben/soziales/defibrillatoren.php",
+    "access_note": "Zugänglichkeit in der Quelle nicht angegeben; Quellseite selbst gelesen (2026-12-24)",
+    "source_date": null,
+    "geocoder": "Nominatim",
+    "geocode_type": "building"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.620902,
+     53.0454881
+    ]
+   },
+   "properties": {
+    "verified": true,
+    "defibrillator_location": "GraftTherme",
+    "address": "Am Stadtbad 2, Delmenhorst",
+    "municipality": "Delmenhorst",
+    "source_url": "https://www.delmenhorst.de/leben/soziales/defibrillatoren.php",
+    "access_note": "Sauna, Sportbereich, Kasse; Quellseite selbst gelesen (2026-12-24)",
+    "source_date": null,
+    "geocoder": "Nominatim",
+    "geocode_type": "leisure"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.6269035,
+     53.0483842
+    ]
+   },
+   "properties": {
+    "verified": true,
+    "defibrillator_location": "Stadthaus",
+    "address": "Am Stadtwall 1, Delmenhorst",
+    "municipality": "Delmenhorst",
+    "source_url": "https://www.delmenhorst.de/leben/soziales/defibrillatoren.php",
+    "access_note": "Eingangsbereich im Übergangsbereich; Quellseite selbst gelesen (2026-12-24)",
+    "source_date": null,
+    "geocoder": "Nominatim",
+    "geocode_type": "amenity"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.628497,
+     53.0483565
+    ]
+   },
+   "properties": {
+    "verified": true,
+    "defibrillator_location": "Markthalle",
+    "address": "Rathausplatz 2, Delmenhorst",
+    "municipality": "Delmenhorst",
+    "source_url": "https://www.delmenhorst.de/leben/soziales/defibrillatoren.php",
+    "access_note": "Aufgang zu den WCs; Quellseite selbst gelesen (2026-12-24)",
+    "source_date": null,
+    "geocoder": "Nominatim",
+    "geocode_type": "amenity"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.6308958,
+     53.0509879
+    ]
+   },
+   "properties": {
+    "verified": true,
+    "defibrillator_location": "Musikschule",
+    "address": "Schulstraße 19, Delmenhorst",
+    "municipality": "Delmenhorst",
+    "source_url": "https://www.delmenhorst.de/leben/soziales/defibrillatoren.php",
+    "access_note": "Eingangsbereich neben der Treppe; Quellseite selbst gelesen (2026-12-24)",
+    "source_date": null,
+    "geocoder": "Nominatim",
+    "geocode_type": "amenity"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.6390612,
+     53.0545684
+    ]
+   },
+   "properties": {
+    "verified": true,
+    "defibrillator_location": "Nordwestdeutsches Museum für IndustrieKultur",
+    "address": "Am Turbinenhaus 10, Delmenhorst",
+    "municipality": "Delmenhorst",
+    "source_url": "https://www.delmenhorst.de/leben/soziales/defibrillatoren.php",
+    "access_note": "Fabrikmuseum; Quellseite selbst gelesen (2026-12-24)",
+    "source_date": null,
+    "geocoder": "Nominatim",
+    "geocode_type": "tourism"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.6490894,
+     53.0507599
+    ]
+   },
+   "properties": {
+    "verified": true,
+    "defibrillator_location": "Integrierte Gesamtschule",
+    "address": "Pestalozziweg 88, Delmenhorst",
+    "municipality": "Delmenhorst",
+    "source_url": "https://www.delmenhorst.de/leben/soziales/defibrillatoren.php",
+    "access_note": "Verwaltungsbereich; Quellseite selbst gelesen (2026-12-24)",
+    "source_date": null,
+    "geocoder": "Nominatim",
+    "geocode_type": "amenity"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.6193554,
+     53.0462133
+    ]
+   },
+   "properties": {
+    "verified": true,
+    "defibrillator_location": "DLRG-Vereinsheim",
+    "address": "Am Stadtbad 4, Delmenhorst",
+    "municipality": "Delmenhorst",
+    "source_url": "https://www.delmenhorst.de/leben/soziales/defibrillatoren.php",
+    "access_note": "Zugänglichkeit in der Quelle nicht angegeben; Quellseite selbst gelesen (2026-12-24)",
+    "source_date": null,
+    "geocoder": "Nominatim",
+    "geocode_type": "building"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.6387045,
+     53.0371848
+    ]
+   },
+   "properties": {
+    "verified": true,
+    "defibrillator_location": "Familienzentrum",
+    "address": "Breslauer Straße 41, Delmenhorst",
+    "municipality": "Delmenhorst",
+    "source_url": "https://www.delmenhorst.de/leben/soziales/defibrillatoren.php",
+    "access_note": "Zugänglichkeit in der Quelle nicht angegeben; Quellseite selbst gelesen (2026-12-24)",
+    "source_date": null,
+    "geocoder": "Nominatim",
+    "geocode_type": "building"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.6361317,
+     53.0455746
+    ]
+   },
+   "properties": {
+    "verified": true,
+    "defibrillator_location": "Betriebsärztlicher Dienst",
+    "address": "Cramerstraße 177, Delmenhorst",
+    "municipality": "Delmenhorst",
+    "source_url": "https://www.delmenhorst.de/leben/soziales/defibrillatoren.php",
+    "access_note": "Zugänglichkeit in der Quelle nicht angegeben; Quellseite selbst gelesen (2026-12-24)",
+    "source_date": null,
+    "geocoder": "Nominatim",
+    "geocode_type": "building"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.6294451,
+     53.03063
+    ]
+   },
+   "properties": {
+    "verified": true,
+    "defibrillator_location": "Kita Moorkamp",
+    "address": "Moorkampstraße 30, Delmenhorst",
+    "municipality": "Delmenhorst",
+    "source_url": "https://www.delmenhorst.de/leben/soziales/defibrillatoren.php",
+    "access_note": "Zugänglichkeit in der Quelle nicht angegeben; Quellseite selbst gelesen (2026-12-24)",
+    "source_date": null,
+    "geocoder": "Nominatim",
+    "geocode_type": "building"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.6472303,
+     53.0185934
+    ]
+   },
+   "properties": {
+    "verified": true,
+    "defibrillator_location": "Kita Schreberstraße",
+    "address": "Schreberstraße 10, Delmenhorst",
+    "municipality": "Delmenhorst",
+    "source_url": "https://www.delmenhorst.de/leben/soziales/defibrillatoren.php",
+    "access_note": "Zugänglichkeit in der Quelle nicht angegeben; Quellseite selbst gelesen (2026-12-24)",
+    "source_date": null,
+    "geocoder": "Nominatim",
+    "geocode_type": "building"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.6250094,
+     53.0514543
+    ]
+   },
+   "properties": {
+    "verified": true,
+    "defibrillator_location": "Volksbank Delmenhorst-Schierbrok",
+    "address": "Mühlenstraße 146, Delmenhorst",
+    "municipality": "Delmenhorst",
+    "source_url": "https://www.delmenhorst.de/leben/soziales/defibrillatoren.php",
+    "access_note": "Zugänglichkeit in der Quelle nicht angegeben; Quellseite selbst gelesen (2026-12-24)",
+    "source_date": null,
+    "geocoder": "Nominatim",
+    "geocode_type": "amenity"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.6084347,
+     53.048945
+    ]
+   },
+   "properties": {
+    "verified": true,
+    "defibrillator_location": "Inkoop Verbrauchermarkt",
+    "address": "Oldenburger Straße 74, Delmenhorst",
+    "municipality": "Delmenhorst",
+    "source_url": "https://www.delmenhorst.de/leben/soziales/defibrillatoren.php",
+    "access_note": "Kassenbereich; Quellseite selbst gelesen (2026-12-24)",
+    "source_date": null,
+    "geocoder": "Nominatim",
+    "geocode_type": "shop"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.6477444,
+     53.0366422
+    ]
+   },
+   "properties": {
+    "verified": true,
+    "defibrillator_location": "Praxis für Ergotherapie (Neuberger)",
+    "address": "Hasporter Damm 127, Delmenhorst",
+    "municipality": "Delmenhorst",
+    "source_url": "https://www.delmenhorst.de/leben/soziales/defibrillatoren.php",
+    "access_note": "Praxisräume; Quellseite selbst gelesen (2026-12-24)",
+    "source_date": null,
+    "geocoder": "Nominatim",
+    "geocode_type": "place"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.6361406,
+     53.0513426
+    ]
+   },
+   "properties": {
+    "verified": true,
+    "defibrillator_location": "Schaar-Haus",
+    "address": "Bremer Straße 14, Delmenhorst",
+    "municipality": "Delmenhorst",
+    "source_url": "https://www.delmenhorst.de/leben/soziales/defibrillatoren.php",
+    "access_note": "Zugänglichkeit in der Quelle nicht angegeben; Quellseite selbst gelesen (2026-12-24)",
+    "source_date": null,
+    "geocoder": "Nominatim",
+    "geocode_type": "building"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.6254572,
+     53.0478353
+    ]
+   },
+   "properties": {
+    "verified": true,
+    "defibrillator_location": "Stadthaus II",
+    "address": "Hans-Böckler-Platz 16, Delmenhorst",
+    "municipality": "Delmenhorst",
+    "source_url": "https://www.delmenhorst.de/leben/soziales/defibrillatoren.php",
+    "access_note": "Eingangsbereich/Treppenhaus; Quellseite selbst gelesen (2026-12-24)",
+    "source_date": null,
+    "geocoder": "Nominatim",
+    "geocode_type": "office"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.6198841,
+     53.0581224
+    ]
+   },
+   "properties": {
+    "verified": true,
+    "defibrillator_location": "Sporthalle Uhlandstraße",
+    "address": "Uhlandstraße 2, Delmenhorst",
+    "municipality": "Delmenhorst",
+    "source_url": "https://www.delmenhorst.de/leben/soziales/defibrillatoren.php",
+    "access_note": "Sporthalle; Hausnummer aus Energiebericht 2022 der Stadt; Quellseite selbst gelesen (2026-12-24)",
+    "source_date": null,
+    "geocoder": "Nominatim",
+    "geocode_type": "amenity"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.6144224,
+     53.0477923
+    ]
+   },
+   "properties": {
+    "verified": true,
+    "defibrillator_location": "Sporthalle Stubbenweg",
+    "address": "Stubbenweg 3, Delmenhorst",
+    "municipality": "Delmenhorst",
+    "source_url": "https://www.delmenhorst.de/leben/soziales/defibrillatoren.php",
+    "access_note": "Sporthalle; Hausnummer aus Energiebericht 2022 der Stadt; Quellseite selbst gelesen (2026-12-24)",
+    "source_date": null,
+    "geocoder": "Nominatim",
+    "geocode_type": "amenity"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.6475921,
+     53.0200058
+    ]
+   },
+   "properties": {
+    "verified": true,
+    "defibrillator_location": "Sporthalle Annenweg",
+    "address": "Annenweg 24, Delmenhorst",
+    "municipality": "Delmenhorst",
+    "source_url": "https://www.delmenhorst.de/leben/soziales/defibrillatoren.php",
+    "access_note": "Sporthalle; Hausnummer aus Energiebericht 2022 der Stadt; Quellseite selbst gelesen (2026-12-24)",
+    "source_date": null,
+    "geocoder": "Nominatim",
+    "geocode_type": "amenity"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.6277952,
+     53.0546605
+    ]
+   },
+   "properties": {
+    "verified": true,
+    "defibrillator_location": "Sporthalle Am Wehrhahn",
+    "address": "Am Wehrhahn 6, Delmenhorst",
+    "municipality": "Delmenhorst",
+    "source_url": "https://www.delmenhorst.de/leben/soziales/defibrillatoren.php",
+    "access_note": "Sporthalle; Hausnummer aus Energiebericht 2022 der Stadt; Quellseite selbst gelesen (2026-12-24)",
+    "source_date": null,
+    "geocoder": "Nominatim",
+    "geocode_type": "leisure"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.6490894,
+     53.0507599
+    ]
+   },
+   "properties": {
+    "verified": true,
+    "defibrillator_location": "Sporthalle Pestalozziweg",
+    "address": "Pestalozziweg 88, Delmenhorst",
+    "municipality": "Delmenhorst",
+    "source_url": "https://www.delmenhorst.de/leben/soziales/defibrillatoren.php",
+    "access_note": "Sporthalle; Hausnummer aus Energiebericht 2022 der Stadt; Quellseite selbst gelesen (2026-12-24)",
+    "source_date": null,
+    "geocoder": "Nominatim",
+    "geocode_type": "amenity"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.6346282,
+     53.0522047
+    ]
+   },
+   "properties": {
+    "verified": true,
+    "defibrillator_location": "StadtWerke Verwaltungsgebäude Fischstraße",
+    "address": "Fischstraße 32-34, Delmenhorst",
+    "municipality": "Delmenhorst",
+    "source_url": "https://www.delmenhorst.de/leben/soziales/defibrillatoren.php",
+    "access_note": "Adresse nicht in der Quelle, über den Gebäudenamen geokodiert; Quellseite selbst gelesen (2026-12-24)",
+    "source_date": null,
+    "geocoder": "Nominatim",
+    "geocode_type": "building"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.2194907,
+     51.5379383
+    ]
+   },
+   "properties": {
+    "verified": false,
+    "defibrillator_location": "Rathaus Herne",
+    "address": "Friedrich-Ebert-Platz 2, Herne",
+    "municipality": "Herne",
+    "source_url": "https://www.radioherne.de/artikel/heute-ist-restart-a-heart-day-2783154",
+    "access_note": "Städtisches Gebäude, Zugänglichkeit in der Quelle nicht angegeben; Stand unsicher, teils abweichend: https://www.piraten-herne.de/piraten-wirken-herner-piraten-begruessen-schnelle-umsetzung-bei-defibrillatoren/; nur Suchauszug, Quellseite nicht gelesen",
+    "source_date": null,
+    "geocoder": "Nominatim",
+    "geocode_type": "amenity"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.1615495,
+     51.5326656
+    ]
+   },
+   "properties": {
+    "verified": false,
+    "defibrillator_location": "Rathaus Wanne (Gesundheitsamt)",
+    "address": "Rathausstraße 6, Herne",
+    "municipality": "Herne",
+    "source_url": "https://www.radioherne.de/artikel/heute-ist-restart-a-heart-day-2783154",
+    "access_note": "Städtisches Gebäude, Zugänglichkeit in der Quelle nicht angegeben; Stand unsicher, teils abweichend: https://www.piraten-herne.de/piraten-wirken-herner-piraten-begruessen-schnelle-umsetzung-bei-defibrillatoren/; nur Suchauszug, Quellseite nicht gelesen",
+    "source_date": null,
+    "geocoder": "Nominatim",
+    "geocode_type": "amenity"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.166773,
+     51.5258822
+    ]
+   },
+   "properties": {
+    "verified": false,
+    "defibrillator_location": "Technisches Rathaus",
+    "address": "Langekampstraße 36, Herne",
+    "municipality": "Herne",
+    "source_url": "https://www.radioherne.de/artikel/heute-ist-restart-a-heart-day-2783154",
+    "access_note": "Städtisches Gebäude, Zugänglichkeit in der Quelle nicht angegeben; Stand unsicher, teils abweichend: https://www.piraten-herne.de/piraten-wirken-herner-piraten-begruessen-schnelle-umsetzung-bei-defibrillatoren/; nur Suchauszug, Quellseite nicht gelesen",
+    "source_date": null,
+    "geocoder": "Nominatim",
+    "geocode_type": "office"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.1651837,
+     51.5398112
+    ]
+   },
+   "properties": {
+    "verified": false,
+    "defibrillator_location": "Verwaltungsgebäude Ludwigstraße",
+    "address": "Ludwigstraße 24, Herne",
+    "municipality": "Herne",
+    "source_url": "https://www.radioherne.de/artikel/heute-ist-restart-a-heart-day-2783154",
+    "access_note": "Städtisches Gebäude, Zugänglichkeit in der Quelle nicht angegeben; Stand unsicher, teils abweichend: https://www.piraten-herne.de/piraten-wirken-herner-piraten-begruessen-schnelle-umsetzung-bei-defibrillatoren/; nur Suchauszug, Quellseite nicht gelesen",
+    "source_date": null,
+    "geocoder": "Nominatim",
+    "geocode_type": "building"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.2203269,
+     51.5389397
+    ]
+   },
+   "properties": {
+    "verified": false,
+    "defibrillator_location": "Verwaltungsgebäude Freiligrathstraße",
+    "address": "Freiligrathstraße 12, Herne",
+    "municipality": "Herne",
+    "source_url": "https://www.radioherne.de/artikel/heute-ist-restart-a-heart-day-2783154",
+    "access_note": "Städtisches Gebäude, Zugänglichkeit in der Quelle nicht angegeben; Stand unsicher, teils abweichend: https://www.piraten-herne.de/piraten-wirken-herner-piraten-begruessen-schnelle-umsetzung-bei-defibrillatoren/; nur Suchauszug, Quellseite nicht gelesen",
+    "source_date": null,
+    "geocoder": "Nominatim",
+    "geocode_type": "building"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.1939464,
+     51.5231107
+    ]
+   },
+   "properties": {
+    "verified": false,
+    "defibrillator_location": "Straßenverkehrsamt",
+    "address": "Südstraße 8, Herne",
+    "municipality": "Herne",
+    "source_url": "https://www.radioherne.de/artikel/heute-ist-restart-a-heart-day-2783154",
+    "access_note": "Städtisches Gebäude, Zugänglichkeit in der Quelle nicht angegeben; Stand unsicher, teils abweichend: https://www.piraten-herne.de/piraten-wirken-herner-piraten-begruessen-schnelle-umsetzung-bei-defibrillatoren/; nur Suchauszug, Quellseite nicht gelesen",
+    "source_date": null,
+    "geocoder": "Nominatim",
+    "geocode_type": "building"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.2232464,
+     51.535625
+    ]
+   },
+   "properties": {
+    "verified": false,
+    "defibrillator_location": "Kulturzentrum",
+    "address": "Willi-Pohlmann-Platz 1, Herne",
+    "municipality": "Herne",
+    "source_url": "https://www.radioherne.de/artikel/heute-ist-restart-a-heart-day-2783154",
+    "access_note": "Städtisches Gebäude, Zugänglichkeit in der Quelle nicht angegeben; Stand unsicher, teils abweichend: https://www.piraten-herne.de/piraten-wirken-herner-piraten-begruessen-schnelle-umsetzung-bei-defibrillatoren/; nur Suchauszug, Quellseite nicht gelesen",
+    "source_date": null,
+    "geocoder": "Nominatim",
+    "geocode_type": "amenity"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.9224146,
+     51.5213925
+    ]
+   },
+   "properties": {
+    "verified": false,
+    "defibrillator_location": "Sparkasse Kunden-Center Stadtmitte",
+    "address": "Pferdemarkt 8, Bottrop",
+    "municipality": "Bottrop",
+    "source_url": "https://www.sparkasse-bottrop.de/de/home/toolbar/filialen/sparkasse-bottrop-kunden-center-stadtmitte-101611.html",
+    "access_note": "Zugänglichkeit in der Quelle nicht angegeben; nur Suchauszug, Quellseite nicht gelesen",
+    "source_date": null,
+    "geocoder": "Nominatim",
+    "geocode_type": "building"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.9295043,
+     51.5256714
+    ]
+   },
+   "properties": {
+    "verified": false,
+    "defibrillator_location": "Kreuzkampkapelle",
+    "address": "Gladbecker Straße 40, Bottrop",
+    "municipality": "Bottrop",
+    "source_url": "https://www.alt-katholisch.de/unsere-gemeinden/gemeinde-bottrop-startseite/aktuelles-neu/rueckblicke/rueckblick-2021/",
+    "access_note": "Notfallkoffer mit Defibrillator im Eingangsbereich (2021); Adresse nicht in der Quelle, über den Gebäudenamen geokodiert; nur Suchauszug, Quellseite nicht gelesen",
+    "source_date": null,
+    "geocoder": "Nominatim",
+    "geocode_type": "amenity"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.8185202,
+     51.6809401
+    ]
+   },
+   "properties": {
+    "verified": false,
+    "defibrillator_location": "Sparkasse Hauptstelle Mitte",
+    "address": "Weststraße 5, Hamm",
+    "municipality": "Hamm",
+    "source_url": "https://www.sparkasse-hamm.de/de/home/toolbar/filialen/sparkasse-hamm-hauptstelle-hamm-mitte-107432.html",
+    "access_note": "Zugänglichkeit in der Quelle nicht angegeben; nur Suchauszug, Quellseite nicht gelesen",
+    "source_date": null,
+    "geocoder": "Nominatim",
+    "geocode_type": "amenity"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.7635265,
+     51.6947056
+    ]
+   },
+   "properties": {
+    "verified": false,
+    "defibrillator_location": "Sparkasse Bockum-Hövel",
+    "address": "Hohenhöveler Straße 33, Hamm",
+    "municipality": "Hamm",
+    "source_url": "https://www.sparkasse-hamm.de/de/home/toolbar/filialen/sparkasse-hamm-geschaeftsstelle-bockum-hoevel-15971.html",
+    "access_note": "Zugänglichkeit in der Quelle nicht angegeben; nur Suchauszug, Quellseite nicht gelesen",
+    "source_date": null,
+    "geocoder": "Nominatim",
+    "geocode_type": "amenity"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.8135366,
+     51.6820194
+    ]
+   },
+   "properties": {
+    "verified": false,
+    "defibrillator_location": "Allee-Center",
+    "address": "Richard-Matthaei-Platz 1, Hamm",
+    "municipality": "Hamm",
+    "source_url": "https://www.allee-center-hamm.de/services/defibrillator-s10019/",
+    "access_note": "Center Mo-Sa 10:00-20:00 Uhr, sonntags geschlossen; nur Suchauszug, Quellseite nicht gelesen",
+    "source_date": null,
+    "geocoder": "Nominatim",
+    "geocode_type": "shop"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.8104726,
+     51.6799691
+    ]
+   },
+   "properties": {
+    "verified": false,
+    "defibrillator_location": "Technisches Rathaus",
+    "address": "Gustav-Heinemann-Straße 10, Hamm",
+    "municipality": "Hamm",
+    "source_url": "https://hammwiki.info/wiki/Technisches_Rathaus",
+    "access_note": "EG - Haupteingang; nur Suchauszug, Quellseite nicht gelesen",
+    "source_date": null,
+    "geocoder": "Nominatim",
+    "geocode_type": "place"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.8284967,
+     51.6811058
+    ]
+   },
+   "properties": {
+    "verified": false,
+    "defibrillator_location": "Friedensschule",
+    "address": "Marker Allee 20, Hamm",
+    "municipality": "Hamm",
+    "source_url": "https://hammwiki.info/wiki/Friedensschule",
+    "access_note": "Sporthalle; nur Suchauszug, Quellseite nicht gelesen",
+    "source_date": null,
+    "geocoder": "Nominatim",
+    "geocode_type": "amenity"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.8209275,
+     51.6757813
+    ]
+   },
+   "properties": {
+    "verified": false,
+    "defibrillator_location": "Polizeipräsidium",
+    "address": "Grünstraße 10, Hamm",
+    "municipality": "Hamm",
+    "source_url": "https://hammwiki.info/wiki/Kategorie:Defibrillatoren",
+    "access_note": "Zugänglichkeit in der Quelle nicht angegeben; nur Suchauszug, Quellseite nicht gelesen",
+    "source_date": null,
+    "geocoder": "Nominatim",
+    "geocode_type": "building"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.8447566,
+     51.6902551
+    ]
+   },
+   "properties": {
+    "verified": false,
+    "defibrillator_location": "Kurhaus Bad Hamm",
+    "address": "Ostenallee 87, Hamm",
+    "municipality": "Hamm",
+    "source_url": "https://hammwiki.info/wiki/Kurhaus_Bad_Hamm",
+    "access_note": "Foyer; Adresse nicht in der Quelle, über den Gebäudenamen geokodiert; nur Suchauszug, Quellseite nicht gelesen",
+    "source_date": null,
+    "geocoder": "Nominatim",
+    "geocode_type": "amenity"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.8137304,
+     51.6786653
+    ]
+   },
+   "properties": {
+    "verified": false,
+    "defibrillator_location": "Mercure Hotel",
+    "address": "Neue Bahnhofstraße 3, Hamm",
+    "municipality": "Hamm",
+    "source_url": "https://hammwiki.info/wiki/Kategorie:Defibrillatoren",
+    "access_note": "Rezeption; Adresse nicht in der Quelle, über den Gebäudenamen geokodiert; nur Suchauszug, Quellseite nicht gelesen",
+    "source_date": null,
+    "geocoder": "Nominatim",
+    "geocode_type": "tourism"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.758778,
+     51.6956941
+    ]
+   },
+   "properties": {
+    "verified": false,
+    "defibrillator_location": "Polizeiwache Bockum-Hövel",
+    "address": "Friedrich-Ebert-Straße 16, Hamm",
+    "municipality": "Hamm",
+    "source_url": "https://hammwiki.info/wiki/Kategorie:Defibrillatoren",
+    "access_note": "bei den Wachbeamten; Adresse nicht in der Quelle, über den Gebäudenamen geokodiert; nur Suchauszug, Quellseite nicht gelesen",
+    "source_date": null,
+    "geocoder": "Nominatim",
+    "geocode_type": "amenity"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.8112348,
+     51.6787292
+    ]
+   },
+   "properties": {
+    "verified": false,
+    "defibrillator_location": "Heinrich-von-Kleist-Forum",
+    "address": "Platz der Deutschen Einheit 1, Hamm",
+    "municipality": "Hamm",
+    "source_url": "https://hammwiki.info/wiki/Kategorie:Defibrillatoren",
+    "access_note": "Zugänglichkeit in der Quelle nicht angegeben; Adresse nicht in der Quelle, über den Gebäudenamen geokodiert; nur Suchauszug, Quellseite nicht gelesen",
+    "source_date": null,
+    "geocoder": "Nominatim",
+    "geocode_type": "building"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.807713,
+     51.6785747
+    ]
+   },
+   "properties": {
+    "verified": false,
+    "defibrillator_location": "Hauptbahnhof",
+    "address": "Willy-Brandt-Platz 1, Hamm",
+    "municipality": "Hamm",
+    "source_url": "https://hammwiki.info/wiki/Kategorie:Defibrillatoren",
+    "access_note": "Zugänglichkeit in der Quelle nicht angegeben; Adresse nicht in der Quelle, über den Gebäudenamen geokodiert; nur Suchauszug, Quellseite nicht gelesen",
+    "source_date": null,
+    "geocoder": "Nominatim",
+    "geocode_type": "railway"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.472631,
+     51.3979533
+    ]
+   },
+   "properties": {
+    "verified": false,
+    "defibrillator_location": "Amtshaus Boele",
+    "address": "Schwerter Straße 168, Hagen",
+    "municipality": "Hagen",
+    "source_url": "https://www.laienreanimationkannjeder.de/2025/10/16/amtshaus-in-hagen-boele-ist-herzsicher/",
+    "access_note": "Zugänglichkeit in der Quelle nicht angegeben; nur Suchauszug, Quellseite nicht gelesen",
+    "source_date": "2025-10-16",
+    "geocoder": "Nominatim",
+    "geocode_type": "amenity"
+   }
+  }
+ ]
+}

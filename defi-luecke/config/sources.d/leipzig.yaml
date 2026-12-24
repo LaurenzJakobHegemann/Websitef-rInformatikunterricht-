@@ -1,0 +1,14 @@
+leipzig:
+  name: "Stadt Leipzig – Defibrillatoren in Verwaltungsobjekten"
+  kind: official
+  # Datensatz ohne Koordinaten: Adressen hausgenau über Nominatim geokodiert
+  convert: "scripts/convert_leipzig.py"
+  source_url_original: "https://opendata.leipzig.de/dataset/072848bf-7537-4efd-9009-2f535bdc9ebf/resource/b2811c57-c3e1-4a83-922f-89d738f0dc11/download/defibrill_vwu1.csv"
+  page: "https://data.europa.eu/data/datasets/072848bf-7537-4efd-9009-2f535bdc9ebf"
+  format: geojson
+  parser: geojson
+  fields: {location: [location, address], description: description, id: id}
+  license: "Datenlizenz Deutschland – Namensnennung – Version 2.0"
+  attribution: "Stadt Leipzig, dl-de/by-2-0 (verändert: geokodiert)"
+  area: "Leipzig"
+  count_in_coverage: true

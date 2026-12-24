@@ -1,0 +1,68 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     12.3535239,
+     50.8879336
+    ]
+   },
+   "properties": {
+    "defibrillator_location": "Ostthüringenhalle, Außenbereich",
+    "address": "Finkenweg 7, 04626 Schmölln",
+    "municipality": "Schmölln",
+    "access_note": "Außenbereich der Sporthalle, auch außerhalb der regulären Öffnungszeiten öffentlich zugänglich (Installation laut Meldung vom 11.08.2026 angekündigt)",
+    "source_url": "https://www.schmoelln.de/stadt-und-rathaus/weitere-seiten/presseberichte/2026/08/zwei-neue-defibrillatoren-fuer-schmoellner-sportstaetten",
+    "source_date": "2026-08-11",
+    "verified": true,
+    "geocoder": "Nominatim",
+    "geocode_type": "leisure"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.1607122,
+     50.476476
+    ]
+   },
+   "properties": {
+    "defibrillator_location": "Lauscha, Hüttenplatz (Sparkassen-SB-Bereich / Kulturhaus)",
+    "address": "Hüttenplatz 6, 98724 Lauscha",
+    "municipality": "Lauscha",
+    "access_note": "Zeiten auf der geprüften Seite nicht genannt; 24 Stunden nur laut savinglivesfoundation.com (ungeprüft)",
+    "source_url": "https://www.insuedthueringen.de/inhalt.herzstillstand-in-lauscha-gibt-es-jetzt-schnelle-hilfe.dd910023-bcb9-4cda-879c-0738733f096d.html",
+    "source_date": "2026-07-16",
+    "verified": true,
+    "geocoder": "Nominatim",
+    "geocode_type": "amenity"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.2150066,
+     50.3514249
+    ]
+   },
+   "properties": {
+    "defibrillator_location": "SBBS Sonneberg, Dreifelderturnhalle",
+    "address": "Max-Planck-Straße 49, 96515 Sonneberg",
+    "municipality": "Sonneberg",
+    "access_note": "In der Dreifelderturnhalle; Halle wird auch von Vereinen genutzt; Zugangszeiten nicht angegeben",
+    "source_url": "https://sbbs-son.de/defibrillator-spende-staerkt-sicherheit-an-der-sbbs-sonneberg/",
+    "source_date": null,
+    "verified": true,
+    "geocoder": "Nominatim",
+    "geocode_type": "amenity"
+   }
+  }
+ ]
+}

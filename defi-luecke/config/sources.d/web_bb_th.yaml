@@ -1,0 +1,10 @@
+web_bb_th:
+  name: "Webrecherche Brandenburg/Thüringen"
+  kind: web
+  file: "data/raw/sources/web_bb_th/web_bb_th_2026-12-24.geojson"
+  format: geojson
+  parser: geojson
+  fields: {location: defibrillator_location, description: [address, access_note], url: source_url}
+  license: "Angaben öffentlicher Webseiten, Nutzung nicht geklärt (Quelle je Standort)"
+  area: "Frankfurt (Oder), Spree-Neiße, Suhl, Altenburger Land, Sonneberg"
+  count_in_coverage: verified

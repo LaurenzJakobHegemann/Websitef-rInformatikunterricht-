@@ -1,0 +1,217 @@
+{
+ "Martin-Luther-Ring 4, Leipzig": [
+  {
+   "place_id": 135685277,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "node",
+   "osm_id": 7924994574,
+   "lat": "51.3357575",
+   "lon": "12.3720833",
+   "category": "place",
+   "type": "house",
+   "place_rank": 30,
+   "importance": 7.936293583576742e-05,
+   "addresstype": "place",
+   "name": "",
+   "display_name": "4, Martin-Luther-Ring, Zentrum, Mitte, Leipzig, Sachsen, 04109, Deutschland",
+   "address": {
+    "house_number": "4",
+    "road": "Martin-Luther-Ring",
+    "suburb": "Zentrum",
+    "city_district": "Mitte",
+    "city": "Leipzig",
+    "state": "Sachsen",
+    "ISO3166-2-lvl4": "DE-SN",
+    "postcode": "04109",
+    "country": "Deutschland",
+    "country_code": "de"
+   },
+   "boundingbox": [
+    "51.3357075",
+    "51.3358075",
+    "12.3720333",
+    "12.3721333"
+   ]
+  }
+ ],
+ "Prager Straße 118, Leipzig": [
+  {
+   "place_id": 134686492,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "node",
+   "osm_id": 311473931,
+   "lat": "51.3267436",
+   "lon": "12.3997944",
+   "category": "place",
+   "type": "house",
+   "place_rank": 30,
+   "importance": 7.936293583576742e-05,
+   "addresstype": "place",
+   "name": "",
+   "display_name": "118, Prager Straße, Reudnitz-Thonberg, Südost, Leipzig, Sachsen, 04317, Deutschland",
+   "address": {
+    "house_number": "118",
+    "road": "Prager Straße",
+    "suburb": "Reudnitz-Thonberg",
+    "city_district": "Südost",
+    "city": "Leipzig",
+    "state": "Sachsen",
+    "ISO3166-2-lvl4": "DE-SN",
+    "postcode": "04317",
+    "country": "Deutschland",
+    "country_code": "de"
+   },
+   "boundingbox": [
+    "51.3266936",
+    "51.3267936",
+    "12.3997444",
+    "12.3998444"
+   ]
+  }
+ ],
+ "Prager Straße 21, Leipzig": [
+  {
+   "place_id": 135826367,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "node",
+   "osm_id": 332095000,
+   "lat": "51.3334420",
+   "lon": "12.3938769",
+   "category": "place",
+   "type": "house",
+   "place_rank": 30,
+   "importance": 7.936293583576742e-05,
+   "addresstype": "place",
+   "name": "",
+   "display_name": "21, Prager Straße, Reudnitz, Reudnitz-Thonberg, Südost, Leipzig, Sachsen, 04103, Deutschland",
+   "address": {
+    "house_number": "21",
+    "road": "Prager Straße",
+    "neighbourhood": "Reudnitz",
+    "suburb": "Reudnitz-Thonberg",
+    "city_district": "Südost",
+    "city": "Leipzig",
+    "state": "Sachsen",
+    "ISO3166-2-lvl4": "DE-SN",
+    "postcode": "04103",
+    "country": "Deutschland",
+    "country_code": "de"
+   },
+   "boundingbox": [
+    "51.3333920",
+    "51.3334920",
+    "12.3938269",
+    "12.3939269"
+   ]
+  }
+ ],
+ "Thomasiusstraße 1, Leipzig": [
+  {
+   "place_id": 424096871,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 96879148,
+   "lat": "51.3428662",
+   "lon": "12.3652873",
+   "category": "building",
+   "type": "civic",
+   "place_rank": 30,
+   "importance": 7.936293583576742e-05,
+   "addresstype": "building",
+   "name": "Gewerkschaftshaus",
+   "display_name": "Gewerkschaftshaus, 1, Thomasiusstraße, Zentrum-West, Mitte, Leipzig, Sachsen, 04109, Deutschland",
+   "address": {
+    "building": "Gewerkschaftshaus",
+    "house_number": "1",
+    "road": "Thomasiusstraße",
+    "suburb": "Zentrum-West",
+    "city_district": "Mitte",
+    "city": "Leipzig",
+    "state": "Sachsen",
+    "ISO3166-2-lvl4": "DE-SN",
+    "postcode": "04109",
+    "country": "Deutschland",
+    "country_code": "de"
+   },
+   "boundingbox": [
+    "51.3426427",
+    "51.3430933",
+    "12.3649522",
+    "12.3656130"
+   ]
+  }
+ ],
+ "Straße des 18. Oktober 42, Leipzig": [
+  {
+   "place_id": 135980187,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "way",
+   "osm_id": 865889976,
+   "lat": "51.3195102",
+   "lon": "12.3981972",
+   "category": "amenity",
+   "type": "library",
+   "place_rank": 30,
+   "importance": 7.936293583576742e-05,
+   "addresstype": "amenity",
+   "name": "Stadtarchiv Leipzig",
+   "display_name": "Stadtarchiv Leipzig, 42, Straße des 18. Oktober, Thonberg, Zentrum-Südost, Mitte, Leipzig, Sachsen, 04103, Deutschland",
+   "address": {
+    "amenity": "Stadtarchiv Leipzig",
+    "house_number": "42",
+    "road": "Straße des 18. Oktober",
+    "neighbourhood": "Thonberg",
+    "suburb": "Zentrum-Südost",
+    "city_district": "Mitte",
+    "city": "Leipzig",
+    "state": "Sachsen",
+    "ISO3166-2-lvl4": "DE-SN",
+    "postcode": "04103",
+    "country": "Deutschland",
+    "country_code": "de"
+   },
+   "boundingbox": [
+    "51.3190645",
+    "51.3199374",
+    "12.3975138",
+    "12.3989622"
+   ]
+  }
+ ],
+ "Perlickstraße 6, Leipzig": [
+  {
+   "place_id": 134789240,
+   "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+   "osm_type": "node",
+   "osm_id": 8030851918,
+   "lat": "51.3194452",
+   "lon": "12.3974546",
+   "category": "place",
+   "type": "house",
+   "place_rank": 30,
+   "importance": 7.936293583576742e-05,
+   "addresstype": "place",
+   "name": "",
+   "display_name": "6, Perlickstraße, Thonberg, Zentrum-Südost, Mitte, Leipzig, Sachsen, 04103, Deutschland",
+   "address": {
+    "house_number": "6",
+    "road": "Perlickstraße",
+    "neighbourhood": "Thonberg",
+    "suburb": "Zentrum-Südost",
+    "city_district": "Mitte",
+    "city": "Leipzig",
+    "state": "Sachsen",
+    "ISO3166-2-lvl4": "DE-SN",
+    "postcode": "04103",
+    "country": "Deutschland",
+    "country_code": "de"
+   },
+   "boundingbox": [
+    "51.3193952",
+    "51.3194952",
+    "12.3974046",
+    "12.3975046"
+   ]
+  }
+ ]
+}

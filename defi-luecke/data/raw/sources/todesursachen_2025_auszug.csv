@@ -1,0 +1,64 @@
+ursache;altersgruppe;sterbefaelle_2025
+I21: Akuter Myokardinfarkt;unter 1 Jahr;0
+I21: Akuter Myokardinfarkt;von 1 bis unter 5 Jahren;0
+I21: Akuter Myokardinfarkt;von 5 bis unter 10 Jahren;0
+I21: Akuter Myokardinfarkt;von 10 bis unter 15 Jahren;1
+I21: Akuter Myokardinfarkt;von 15 bis unter 20 Jahren;2
+I21: Akuter Myokardinfarkt;von 20 bis unter 25 Jahren;4
+I21: Akuter Myokardinfarkt;von 25 bis unter 30 Jahren;15
+I21: Akuter Myokardinfarkt;von 30 bis unter 35 Jahren;20
+I21: Akuter Myokardinfarkt;von 35 bis unter 40 Jahren;77
+I21: Akuter Myokardinfarkt;von 40 bis unter 45 Jahren;204
+I21: Akuter Myokardinfarkt;von 45 bis unter 50 Jahren;419
+I21: Akuter Myokardinfarkt;von 50 bis unter 55 Jahren;794
+I21: Akuter Myokardinfarkt;von 55 bis unter 60 Jahren;1694
+I21: Akuter Myokardinfarkt;von 60 bis unter 65 Jahren;2895
+I21: Akuter Myokardinfarkt;von 65 bis unter 70 Jahren;3729
+I21: Akuter Myokardinfarkt;von 70 bis unter 75 Jahren;4306
+I21: Akuter Myokardinfarkt;von 75 bis unter 80 Jahren;4644
+I21: Akuter Myokardinfarkt;von 80 bis unter 85 Jahren;6189
+I21: Akuter Myokardinfarkt;von 85 bis unter 90 Jahren;8079
+I21: Akuter Myokardinfarkt;über 90 Jahre;6464
+I21: Akuter Myokardinfarkt;Insgesamt;39535
+I20-I25: Ischämische Herzkrankheiten;unter 1 Jahr;0
+I20-I25: Ischämische Herzkrankheiten;von 1 bis unter 5 Jahren;0
+I20-I25: Ischämische Herzkrankheiten;von 5 bis unter 10 Jahren;0
+I20-I25: Ischämische Herzkrankheiten;von 10 bis unter 15 Jahren;1
+I20-I25: Ischämische Herzkrankheiten;von 15 bis unter 20 Jahren;2
+I20-I25: Ischämische Herzkrankheiten;von 20 bis unter 25 Jahren;5
+I20-I25: Ischämische Herzkrankheiten;von 25 bis unter 30 Jahren;19
+I20-I25: Ischämische Herzkrankheiten;von 30 bis unter 35 Jahren;32
+I20-I25: Ischämische Herzkrankheiten;von 35 bis unter 40 Jahren;102
+I20-I25: Ischämische Herzkrankheiten;von 40 bis unter 45 Jahren;272
+I20-I25: Ischämische Herzkrankheiten;von 45 bis unter 50 Jahren;597
+I20-I25: Ischämische Herzkrankheiten;von 50 bis unter 55 Jahren;1169
+I20-I25: Ischämische Herzkrankheiten;von 55 bis unter 60 Jahren;2674
+I20-I25: Ischämische Herzkrankheiten;von 60 bis unter 65 Jahren;4952
+I20-I25: Ischämische Herzkrankheiten;von 65 bis unter 70 Jahren;7015
+I20-I25: Ischämische Herzkrankheiten;von 70 bis unter 75 Jahren;9082
+I20-I25: Ischämische Herzkrankheiten;von 75 bis unter 80 Jahren;10949
+I20-I25: Ischämische Herzkrankheiten;von 80 bis unter 85 Jahren;17862
+I20-I25: Ischämische Herzkrankheiten;von 85 bis unter 90 Jahren;27492
+I20-I25: Ischämische Herzkrankheiten;über 90 Jahre;26912
+I20-I25: Ischämische Herzkrankheiten;Insgesamt;109141
+I46: Herzstillstand;unter 1 Jahr;0
+I46: Herzstillstand;von 1 bis unter 5 Jahren;0
+I46: Herzstillstand;von 5 bis unter 10 Jahren;0
+I46: Herzstillstand;von 10 bis unter 15 Jahren;0
+I46: Herzstillstand;von 15 bis unter 20 Jahren;0
+I46: Herzstillstand;von 20 bis unter 25 Jahren;3
+I46: Herzstillstand;von 25 bis unter 30 Jahren;0
+I46: Herzstillstand;von 30 bis unter 35 Jahren;2
+I46: Herzstillstand;von 35 bis unter 40 Jahren;7
+I46: Herzstillstand;von 40 bis unter 45 Jahren;11
+I46: Herzstillstand;von 45 bis unter 50 Jahren;20
+I46: Herzstillstand;von 50 bis unter 55 Jahren;23
+I46: Herzstillstand;von 55 bis unter 60 Jahren;66
+I46: Herzstillstand;von 60 bis unter 65 Jahren;100
+I46: Herzstillstand;von 65 bis unter 70 Jahren;107
+I46: Herzstillstand;von 70 bis unter 75 Jahren;89
+I46: Herzstillstand;von 75 bis unter 80 Jahren;87
+I46: Herzstillstand;von 80 bis unter 85 Jahren;117
+I46: Herzstillstand;von 85 bis unter 90 Jahren;145
+I46: Herzstillstand;über 90 Jahre;151
+I46: Herzstillstand;Insgesamt;927

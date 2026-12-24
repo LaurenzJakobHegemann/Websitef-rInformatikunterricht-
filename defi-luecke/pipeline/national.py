@@ -9,10 +9,16 @@ Commands::
 
     python -m pipeline.national update-sources   # new snapshots of all downloadable sources
     python -m pipeline.national prepare          # cells + municipality (cached, slow, once)
+    python -m pipeline.national prepare-age      # age classes per cell (cached, once)
     python -m pipeline.national build            # distances, metrics, grid, export
 
-Scenarios: ``all`` / ``night_strict`` / ``night_optimistic`` as in the district analysis (only
-sources with ``count_in_coverage``), plus ``all_sources``: every public site of every source.
+Scenarios: ``all`` / ``night_strict`` / ``night_optimistic`` as in the district analysis (sources
+with ``count_in_coverage``), ``all_sources``: every public site of every source (also unchecked web
+finds), ``risk``: AEDs as in ``all``, but every cell weighted by its expected heart attacks
+(``config/risk_weights.yaml``) instead of its inhabitants.
+
+``build`` also keeps all distances in ``data/interim/de/result.npz`` and the merged AEDs in
+``aeds.csv`` for the evaluation (pipeline/auswertung.py).
 """
 
 from __future__ import annotations
@@ -21,7 +27,6 @@ import argparse
 import datetime as dt
 import json
 import logging
-import math
 import time
 import zipfile
 from pathlib import Path
@@ -32,12 +37,14 @@ import numpy as np
 import pandas as pd
 import pyogrio
 import shapely
+import yaml
 from scipy.spatial import cKDTree
 
 from pipeline import aed_sources
 from pipeline.config import PROJECT_ROOT, RAW_DIR, load_config
 from pipeline.coverage import filter_scenario
 from pipeline.load_census import X_COL, Y_COL, parse_population
+from pipeline.national_cells import CELL_SCENARIOS, STEP_M, encode_cells
 from pipeline.optimize import build_cover_matrix, greedy
 
 log = logging.getLogger(__name__)
@@ -52,6 +59,12 @@ VG250_MEMBER = "vg250-ew_ebenen_1231/DE_VG250.gpkg"
 CENSUS_ZIP = RAW_DIR / "zensus2022" / "Zensus2022_Bevoelkerungszahl.zip"
 CENSUS_CSV = "Zensus2022_Bevoelkerungszahl_100m-Gitter.csv"
 CHUNK = 1_000_000
+AGE_ZIP = RAW_DIR / "zensus_alter" / "Alter_in_5_Altersklassen.zip"
+AGE_CSV = "Alter_in_5_Altersklassen/Zensus2022_Alter_in_5_Altersklassen_100m-Gitter.csv"
+AGE_COLS = ("Unter18", "a18bis29", "a30bis49", "a50bis64", "a65undaelter")
+RISK_WEIGHTS = PROJECT_ROOT / "config" / "risk_weights.yaml"
+HINTS = PROJECT_ROOT / "config" / "hinweise.yaml"
+HINT_STATUS = ("vorhanden", "angekündigt", "geplant")
 DIST_CAP_M = 20_000
 REC_RADIUS_M = 300
 REC_K = 10
@@ -145,6 +158,96 @@ def prepare() -> Path:
     return path
 
 
+def prepare_age() -> Path:
+    """Age-class shares per populated cell (aligned with ``cells.npz``) -> ``age.npz``.
+
+    The census perturbs small counts (cell-key method, small values set to 0). Where a cell
+    has no usable age counts, the population-weighted shares of its municipality are used.
+    """
+    cache = INTERIM / "cells.npz"
+    if not cache.is_file():
+        prepare()
+    c = np.load(cache)
+    t0 = time.time()
+    parts = []
+    with zipfile.ZipFile(AGE_ZIP) as zf, zf.open(AGE_CSV) as fh:
+        for chunk in pd.read_csv(fh, sep=";", dtype=str, chunksize=CHUNK):
+            part = {
+                "x": pd.to_numeric(chunk["x_mp_100m"]).to_numpy(np.int32),
+                "y": pd.to_numeric(chunk["y_mp_100m"]).to_numpy(np.int32),
+            }
+            for col in AGE_COLS:
+                part[col] = parse_population(chunk[col]).to_numpy(np.float32)
+            parts.append(pd.DataFrame(part))
+    age = pd.concat(parts, ignore_index=True)
+    log.info("Zensus Alter: %d Zellen gelesen", len(age))
+    cells = pd.DataFrame({"x": c["x"], "y": c["y"]})
+    joined = cells.merge(age, on=["x", "y"], how="left")
+    counts = joined[list(AGE_COLS)].to_numpy(np.float64)
+    counts = np.nan_to_num(counts, nan=0.0)
+    tot = counts.sum(axis=1)
+    shares = np.divide(counts, tot[:, None], out=np.zeros_like(counts), where=tot[:, None] > 0)
+    known = tot > 0
+    # municipality fallback: population-weighted mean shares of cells with known ages
+    gem_i, pop = c["gem"], c["pop"].astype(float)
+    n = int(gem_i.max()) + 1
+    w = np.where(known, pop, 0.0)
+    gem_shares = np.vstack(
+        [np.bincount(gem_i, weights=w * shares[:, k], minlength=n) for k in range(len(AGE_COLS))]
+    ).T
+    gem_w = np.bincount(gem_i, weights=w, minlength=n)
+    de_shares = (w[:, None] * shares).sum(axis=0) / w.sum()
+    gem_shares = np.where(gem_w[:, None] > 0, gem_shares / np.maximum(gem_w, 1)[:, None], de_shares)
+    shares[~known] = gem_shares[gem_i[~known]]
+    path = INTERIM / "age.npz"
+    np.savez_compressed(
+        path, shares=shares.astype(np.float32), known=known, cols=np.array(AGE_COLS)
+    )
+    log.info(
+        "Altersanteile: %.1f %% der Einwohner mit Zellwerten, Rest über Gemeindeschnitt (%.0f s)",
+        100 * pop[known].sum() / pop.sum(),
+        time.time() - t0,
+    )
+    return path
+
+
+def load_hints(path: Path = HINTS) -> list[dict[str, Any]]:
+    """Known AEDs without a usable location (config/hinweise.yaml); shown, never counted."""
+    if not path.is_file():
+        return []
+    items = (yaml.safe_load(path.read_text(encoding="utf-8")) or {}).get("hinweise") or []
+    out = []
+    for n, h in enumerate(items, 1):
+        ags = str(h.get("ags") or "")
+        if len(ags) != 5 or not ags.isdigit():
+            raise SystemExit(f"hinweise.yaml, Eintrag {n}: 'ags' muss 5 Ziffern haben ({ags!r})")
+        if not str(h.get("quelle") or "").startswith("https://"):
+            raise SystemExit(f"hinweise.yaml, Eintrag {n}: 'quelle' (https-Adresse) fehlt")
+        if h.get("status") not in HINT_STATUS:
+            raise SystemExit(f"hinweise.yaml, Eintrag {n}: 'status' unbekannt ({h.get('status')})")
+        keys = ("ort", "was", "anzahl", "status", "grund", "quelle")
+        out.append({"ags": ags} | {k: h.get(k) for k in keys} | {"geprueft": bool(h["geprueft"])})
+    return out
+
+
+def load_risk_weights() -> dict[str, Any] | None:
+    """Age weights per census class (config/risk_weights.yaml, per 100,000/year), if present."""
+    if not RISK_WEIGHTS.is_file():
+        return None
+    cfg = yaml.safe_load(RISK_WEIGHTS.read_text(encoding="utf-8")) or {}
+    klassen = cfg.get("klassen") or {}
+    missing = [col for col in AGE_COLS if col not in klassen]
+    if missing:
+        raise SystemExit(f"risk_weights.yaml: Altersklassen fehlen: {', '.join(missing)}")
+    cfg["weights"] = np.array([float(klassen[col]) for col in AGE_COLS])
+    return cfg
+
+
+def risk_population(pop: np.ndarray, shares: np.ndarray, weights: np.ndarray) -> np.ndarray:
+    """Expected cases per year per cell (weights = cases per 100,000 inhabitants and year)."""
+    return pop.astype(float) * (shares @ weights) / 100_000
+
+
 # ------------------------------------------------------------------------ metrics
 
 
@@ -190,14 +293,26 @@ def area_metrics(
     dist: dict[str, np.ndarray],
     aed_group: dict[str, np.ndarray],
     radii: list[int],
+    weights: dict[str, np.ndarray] | None = None,
 ) -> dict[str, Any]:
-    """Per area: population, coverage per scenario and radius, median distance, AED count."""
+    """Per area: population, coverage per scenario and radius, median distance, AED count.
+
+    ``weights`` replaces the population as weight for single scenarios (e.g. "risk").
+    """
     ok = group >= 0
-    g, p = group[ok], pop[ok].astype(float)
-    population = np.bincount(g, weights=p, minlength=n)
-    res: dict[str, Any] = {"population": population, "cov": {}, "median": {}, "aeds": {}}
+    g, people = group[ok], pop[ok].astype(float)
+    population = np.bincount(g, weights=people, minlength=n)
+    res: dict[str, Any] = {
+        "population": population,
+        "base": {},
+        "cov": {},
+        "median": {},
+        "aeds": {},
+    }
     for s, d in dist.items():
         dd = d[ok]
+        p = weights[s][ok].astype(float) if weights and s in weights else people
+        res["base"][s] = np.bincount(g, weights=p, minlength=n)
         res["cov"][s] = {r: np.bincount(g, weights=p * (dd <= r), minlength=n) for r in radii}
         res["median"][s] = group_weighted_median(g, dd, p, n)
         ag = aed_group[s]
@@ -211,14 +326,22 @@ def _rate(num: float, den: float) -> float | None:
 
 def _metrics_record(m: dict[str, Any], i: int, radii: list[int]) -> dict[str, Any]:
     pop = float(m["population"][i])
-    cov = {s: [_rate(float(m["cov"][s][r][i]), pop) for r in radii] for s in m["cov"]}
+    cov = {
+        s: [_rate(float(m["cov"][s][r][i]), float(m["base"][s][i])) for r in radii]
+        for s in m["cov"]
+    }
     med = {
         s: (None if not np.isfinite(m["median"][s][i]) else int(round(m["median"][s][i])))
         for s in m["median"]
     }
-    aeds = {s: int(m["aeds"][s][i]) for s in m["aeds"]}
+    aeds = {s: int(m["aeds"][s][i]) for s in m["aeds"] if s != "risk"}
     per10k = round(aeds["all"] / pop * 10_000, 2) if pop > 0 else None
-    return {"pop": int(pop), "cov": cov, "med": med, "aeds": aeds, "per10k": per10k}
+    rec = {"pop": int(pop), "cov": cov, "med": med, "aeds": aeds, "per10k": per10k}
+    if "osm" in m:
+        rec["osm"] = int(m["osm"][i])  # AEDs counted in "all" that come from OpenStreetMap
+    if "risk" in m["base"]:
+        rec["cases"] = round(float(m["base"]["risk"][i]), 1)  # expected cases per year
+    return rec
 
 
 # --------------------------------------------------------------------------- export
@@ -340,8 +463,13 @@ def recommendations(
     gem_names: np.ndarray,
     n_krs: int,
     detour: float,
+    weight: np.ndarray | None = None,
 ) -> list[list[dict[str, Any]]]:
-    """Greedy top-k new sites per district (variant A: populated cell centres)."""
+    """Greedy top-k new sites per district (variant A: populated cell centres).
+
+    With ``weight`` (expected cases) the sites maximise the weight; ``added`` stays people.
+    """
+    w = pop.astype(float) if weight is None else weight
     from pyproj import Transformer
 
     tf = Transformer.from_crs(CRS, "EPSG:4326", always_xy=True)
@@ -356,12 +484,17 @@ def recommendations(
         xy = np.column_stack([x[sel], y[sel]]).astype(float)
         unc = dist[sel] > REC_RADIUS_M
         cover = build_cover_matrix(xy, xy[unc], REC_RADIUS_M, detour)
-        picks = greedy(cover, pop[sel][unc].astype(float), REC_K)
-        total = float(pop[sel].sum())
-        base = float(pop[sel][~unc].sum())
+        picks = greedy(cover, w[sel][unc], REC_K)
+        total = float(w[sel].sum())
+        base = float(w[sel][~unc].sum())
+        left = pop[sel][unc].astype(float)  # people not yet reached
         items, cum = [], base
         for rank, (i, gain) in enumerate(picks, 1):
             cum += gain
+            hit = cover[i]
+            hit = hit.indices if hasattr(hit, "indices") else np.flatnonzero(hit)
+            people = float(left[hit].sum())
+            left[hit] = 0.0
             lon, lat = tf.transform(xy[i, 0], xy[i, 1])
             items.append(
                 {
@@ -369,7 +502,7 @@ def recommendations(
                     "lon": round(lon, 5),
                     "lat": round(lat, 5),
                     "label": str(gem_names[gem_idx[sel[i]]]),
-                    "added": int(gain),
+                    "added": int(people),
                     "rate": round(cum / total, 4),
                 }
             )
@@ -416,13 +549,34 @@ def build() -> Path:
         dist[s] = nearest(cell_xy, np.column_stack([sa.geometry.x, sa.geometry.y]), detour)
         aed_groups[s] = aeds.loc[sa.index, "gem"].to_numpy()
         log.info("Szenario %s: %d AEDs", s, len(sa))
+    # OpenStreetMap alone: only for the evaluation (effect of the official lists)
+    osm = scenario_aeds(aeds[aeds["source_kind"] == "osm"], "all")
+    osm_gem = aeds.loc[osm.index, "gem"].to_numpy()
+    d_osm = nearest(cell_xy, np.column_stack([osm.geometry.x, osm.geometry.y]), detour)
+
+    # age-weighted view: same AEDs as "all", cells weighted by expected cardiac arrests
+    risk_cfg = load_risk_weights()
+    weights: dict[str, np.ndarray] = {}
+    if risk_cfg:
+        if not (INTERIM / "age.npz").is_file():
+            prepare_age()
+        a = np.load(INTERIM / "age.npz")
+        if len(a["shares"]) != len(pop):
+            raise SystemExit("age.npz passt nicht zu cells.npz – bitte 'prepare-age' ausführen.")
+        weights["risk"] = risk_population(pop, a["shares"], risk_cfg["weights"])
+        dist["risk"], aed_groups["risk"] = dist["all"], aed_groups["all"]
+        log.info("Risikogewichtung: %.0f erwartete Fälle/Jahr", weights["risk"].sum())
 
     def lift(groups: dict[str, np.ndarray], mapping: np.ndarray) -> dict[str, np.ndarray]:
         return {s: np.where(g >= 0, mapping[np.maximum(g, 0)], -1) for s, g in groups.items()}
 
-    m_gem = area_metrics(gem_i, len(gem), pop, dist, aed_groups, radii)
-    m_krs = area_metrics(krs_i, len(krs), pop, dist, lift(aed_groups, krs_of_gem), radii)
-    m_lan = area_metrics(lan_i, len(lan), pop, dist, lift(aed_groups, lan_of_gem), radii)
+    m_gem = area_metrics(gem_i, len(gem), pop, dist, aed_groups, radii, weights)
+    m_krs = area_metrics(krs_i, len(krs), pop, dist, lift(aed_groups, krs_of_gem), radii, weights)
+    m_lan = area_metrics(lan_i, len(lan), pop, dist, lift(aed_groups, lan_of_gem), radii, weights)
+    osm_in = osm_gem[osm_gem >= 0]
+    m_gem["osm"] = np.bincount(osm_in, minlength=len(gem))
+    m_krs["osm"] = np.bincount(krs_of_gem[osm_in], minlength=len(krs))
+    m_lan["osm"] = np.bincount(lan_of_gem[osm_in], minlength=len(lan))
     zeros = np.zeros(len(x), dtype=int)
     m_de = area_metrics(
         zeros,
@@ -431,12 +585,24 @@ def build() -> Path:
         dist,
         {s: np.zeros(int((g >= 0).sum()), int) for s, g in aed_groups.items()},
         radii,
+        weights,
     )
+    m_de["osm"] = np.array([len(osm_in)])
 
     OUT.mkdir(parents=True, exist_ok=True)
-    recs = recommendations(
-        x, y, pop, dist["all"], krs_i, gem_i, gem["name"].to_numpy(), len(krs), detour
-    )
+    rec_args = (x, y, pop, dist["all"], krs_i, gem_i, gem["name"].to_numpy(), len(krs), detour)
+    recs = recommendations(*rec_args)
+    recs_risk = recommendations(*rec_args, weight=weights["risk"]) if weights else None
+
+    hints = load_hints()
+    unknown = {h["ags"] for h in hints} - set(krs["ags"])
+    if unknown:
+        raise SystemExit(f"hinweise.yaml: unbekannte Kreisschlüssel {sorted(unknown)}")
+    n_hints = pd.Series([h["ags"] for h in hints], dtype=str).value_counts()
+
+    def krs_extra(i: int) -> dict[str, Any]:
+        out = {"recs": recs[i], "hints": int(n_hints.get(krs["ags"].iloc[i], 0))}
+        return out | ({"recs_risk": recs_risk[i]} if recs_risk else {})
 
     def props(df: gpd.GeoDataFrame, m: dict[str, Any], extra=None) -> list[dict[str, Any]]:
         out = []
@@ -451,7 +617,7 @@ def build() -> Path:
     _write(OUT / "laender.geojson", _geojson(lan, SIMPLIFY["lan"], props(lan, m_lan)))
     _write(
         OUT / "kreise.geojson",
-        _geojson(krs, SIMPLIFY["krs"], props(krs, m_krs, lambda i: {"recs": recs[i]})),
+        _geojson(krs, SIMPLIFY["krs"], props(krs, m_krs, krs_extra)),
     )
     gem_props = props(gem, m_gem)
     for li, la in enumerate(lan["ags"]):
@@ -466,20 +632,48 @@ def build() -> Path:
         if la:
             _write(OUT / "grid" / f"{la}.json", data)
 
+    # 100 m cells, one file per district (web map at high zoom)
+    order = np.argsort(krs_i, kind="stable")
+    bounds = np.searchsorted(krs_i[order], np.arange(len(krs) + 1))
+    for k, ags in enumerate(krs["ags"]):
+        sel = order[bounds[k] : bounds[k + 1]]
+        cells = encode_cells(ags, x[sel], y[sel], pop[sel], {s: dist[s][sel] for s in dist})
+        _write(OUT / "zellen" / f"{ags}.json", cells)
+    names = krs.set_index("ags")["name"]
+    _write(OUT / "hinweise.json", [h | {"kreis": names[h["ags"]]} for h in hints])
+
     source_keys = [r.key for r in results]
     _write(OUT / "aeds.json", _aed_json(aeds, source_keys))
+
+    np.savez_compressed(
+        INTERIM / "result.npz",
+        krs=krs_i.astype(np.int16),
+        lan=lan_i.astype(np.int8),
+        krs_ags=krs["ags"].to_numpy().astype("U5"),
+        lan_ags=lan["ags"].to_numpy().astype("U2"),
+        d_osm_only=d_osm.astype(np.float32),
+        **{f"d_{s}": dist[s].astype(np.float32) for s in SCENARIOS},
+        **({"risk": weights["risk"].astype(np.float32)} if weights else {}),
+    )
+    table = pd.DataFrame(aeds.drop(columns="geometry"))
+    table["x"], table["y"] = aeds.geometry.x.round(1), aeds.geometry.y.round(1)
+    table["gem_ags"] = np.where(aed_gem >= 0, gem_ags[np.maximum(aed_gem, 0)], "")
+    table.drop(columns="gem").to_csv(INTERIM / "aeds.csv", index=False)
 
     per_source_in_de = aeds["source_key"].value_counts().to_dict()
     meta = {
         "generated_at": dt.datetime.now(dt.UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "radii_m": radii,
-        "scenarios": list(SCENARIOS),
+        "scenarios": list(SCENARIOS) + (["risk"] if weights else []),
+        "risk": {k: v for k, v in risk_cfg.items() if k != "weights"} if risk_cfg else None,
         "grid_scenarios": list(GRID_SCENARIOS),
         "detour_factor": detour,
         "census_date": "15.05.2022",
         "boundaries": "VG250-EW, Stand 31.12.2025 (© GeoBasis-DE / BKG)",
         "census_attribution": "Zensus 2022, © Statistisches Bundesamt (Destatis), dl-de/by-2-0",
         "recommendation": {"radius_m": REC_RADIUS_M, "k": REC_K, "scenario": "all"},
+        "cells": {"path": "zellen/{ags}.json", "step_m": STEP_M, "scenarios": list(CELL_SCENARIOS)},
+        "hints": {"n": len(hints), "districts": int((n_hints > 0).sum())},
         "totals": _metrics_record(m_de, 0, radii) | {"cells": int(len(x))},
         "laender": [{"ags": a, "name": nm} for a, nm in zip(lan["ags"], lan["name"], strict=True)],
         "sources": [
@@ -509,8 +703,9 @@ def write_sources_doc(meta: dict[str, Any], path: Path | None = None) -> Path:
         "`config/sources.yaml` und `config/sources.d/*.yaml` gepflegt.",
         "",
         f"Deutschland: {t['pop']:,} Einwohner in {t['cells']:,} bewohnten 100-m-Zellen; "
-        f"{t['aeds']['all']:,} öffentliche AEDs aus OpenStreetMap zählen im Szenario „Tag“, "
-        f"{t['aeds']['all_sources']:,} mit allen Quellen.".replace(",", "."),
+        f"{t['aeds']['all']:,} öffentliche AEDs zählen im Szenario „Tag“, davon {t['osm']:,} aus "
+        "OpenStreetMap und der Rest aus amtlichen Listen und geprüften Webfunden. Mit ungeprüften "
+        f"Webfunden wären es {t['aeds']['all_sources']:,}.".replace(",", "."),
         "",
         "| Quelle | Gebiet | Art | Stand | Einträge | schon in OSM (≤ 50 m) | neu "
         "| zählt in Tag/Nacht | Lizenz |",
@@ -525,10 +720,10 @@ def write_sources_doc(meta: dict[str, Any], path: Path | None = None) -> Path:
             )
             continue
         known = "–" if s["kind"] == "osm" else str(s["n_already_known"])
+        counts = {"verified": "nur geprüfte", True: "ja", False: "nein"}[s["count_in_coverage"]]
         lines.append(
             f"| {name} | {s.get('area') or ''} | {s['kind']} | {s['snapshot']} | {s['n_raw']} | "
-            f"{known} | {s['n_after_dedupe']} | {'ja' if s['count_in_coverage'] else 'nein'} | "
-            f"{s.get('license') or 'unbekannt'} |"
+            f"{known} | {s['n_after_dedupe']} | {counts} | {s.get('license') or 'unbekannt'} |"
         )
     lines += [
         "",
@@ -542,7 +737,7 @@ def write_sources_doc(meta: dict[str, Any], path: Path | None = None) -> Path:
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="python -m pipeline.national")
-    ap.add_argument("command", choices=["update-sources", "prepare", "build", "all"])
+    ap.add_argument("command", choices=["update-sources", "prepare", "prepare-age", "build", "all"])
     args = ap.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s", datefmt="%H:%M:%S")
     if args.command in ("update-sources", "all"):
@@ -551,6 +746,8 @@ def main(argv: list[str] | None = None) -> int:
             return rc
     if args.command == "prepare":
         prepare()
+    if args.command == "prepare-age":
+        prepare_age()
     if args.command in ("build", "all"):
         build()
     return 0
@@ -560,4 +757,4 @@ if __name__ == "__main__":
     raise SystemExit(main())
 
 
-__all__ = ["build", "prepare", "main", "math"]
+__all__ = ["build", "prepare", "main"]

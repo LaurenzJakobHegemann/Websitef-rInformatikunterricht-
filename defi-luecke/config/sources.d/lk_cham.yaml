@@ -9,4 +9,4 @@ lk_cham:
   license: "CC BY 4.0"
   attribution: "Landkreis Cham, CC BY 4.0"
   area: "Landkreis Cham"
-  count_in_coverage: false
+  count_in_coverage: true

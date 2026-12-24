@@ -11,4 +11,4 @@ schwerin:
   license: "Datenlizenz Deutschland - Namensnennung - 2.0"
   attribution: "Landeshauptstadt Schwerin, dl-de/by-2-0"
   area: "Schwerin"
-  count_in_coverage: false
+  count_in_coverage: true

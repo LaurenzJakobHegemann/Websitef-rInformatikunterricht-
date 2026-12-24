@@ -12,4 +12,4 @@ duesseldorf_herzsicher:
   license: "other-closed (Angabe auf data.europa.eu; keine offene Lizenz bestätigt)"
   attribution: "Landeshauptstadt Düsseldorf - Feuerwehr"
   area: "Düsseldorf"
-  count_in_coverage: false
+  count_in_coverage: true

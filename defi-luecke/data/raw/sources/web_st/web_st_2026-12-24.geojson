@@ -1,0 +1,341 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.4080906,
+     52.2887613
+    ]
+   },
+   "properties": {
+    "defibrillator_location": "Kreissparkasse Börde, Geschäftsstelle Haldensleben",
+    "address": "Hagenstraße 39, 39340 Haldensleben",
+    "municipality": "Haldensleben",
+    "access_note": "Ausstattungsmerkmal der Filiale laut Sparkassenseite",
+    "source_url": "https://www.ksk-boerde.de/de/home/toolbar/filialen/kreissparkasse-boerde-geschaeftsstelle-haldensleben-110114.html",
+    "source_date": null,
+    "verified": true,
+    "geocoder": "Nominatim",
+    "geocode_type": "amenity/bank"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.2246522,
+     52.0302561
+    ]
+   },
+   "properties": {
+    "defibrillator_location": "Kreissparkasse Börde, Hauptgeschäftsstelle Oschersleben",
+    "address": "Lindenstraße 17, 39387 Oschersleben",
+    "municipality": "Oschersleben (Bode)",
+    "access_note": "Ausstattungsmerkmal der Filiale laut Sparkassenseite",
+    "source_url": "https://www.ksk-boerde.de/de/home/toolbar/filialen/kreissparkasse-boerde-hauptgeschaeftsstelle-oschersleben-21462.html",
+    "source_date": null,
+    "verified": true,
+    "geocoder": "Nominatim",
+    "geocode_type": "amenity/bank"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.4400411,
+     52.061595
+    ]
+   },
+   "properties": {
+    "defibrillator_location": "Kreissparkasse Börde, Geschäftsstelle Wanzleben",
+    "address": "Markt 14, 39164 Wanzleben-Börde",
+    "municipality": "Wanzleben-Börde",
+    "access_note": "Ausstattungsmerkmal der Filiale laut Sparkassenseite",
+    "source_url": "https://www.ksk-boerde.de/de/home/toolbar/filialen/kreissparkasse-boerde-geschaeftsstelle-wanzleben-5485.html",
+    "source_date": null,
+    "verified": true,
+    "geocoder": "Nominatim",
+    "geocode_type": "building/yes"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.0889683,
+     52.2431662
+    ]
+   },
+   "properties": {
+    "defibrillator_location": "Kreissparkasse Börde, Geschäftsstelle Beendorf",
+    "address": "Schulstraße 3, 39343 Beendorf",
+    "municipality": "Beendorf",
+    "access_note": "Ausstattungsmerkmal der Filiale laut Sparkassenseite",
+    "source_url": "https://www.ksk-boerde.de/de/home/toolbar/filialen/kreissparkasse-boerde-geschaeftsstelle-beendorf-35437.html",
+    "source_date": null,
+    "verified": true,
+    "geocoder": "Nominatim",
+    "geocode_type": "amenity/bank"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.6295289,
+     52.2499213
+    ]
+   },
+   "properties": {
+    "defibrillator_location": "Kreissparkasse Börde, Geschäftsstelle Wolmirstedt",
+    "address": "Bahnhofstraße 39, 39326 Wolmirstedt",
+    "municipality": "Wolmirstedt",
+    "access_note": "Ausstattungsmerkmal der Filiale laut Sparkassenseite",
+    "source_url": "https://www.ksk-boerde.de/de/home/toolbar/filialen/kreissparkasse-boerde-geschaeftsstelle-wolmirstedt-110133.html",
+    "source_date": null,
+    "verified": true,
+    "geocoder": "Nominatim",
+    "geocode_type": "amenity/bank"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.406654,
+     52.285047
+    ]
+   },
+   "properties": {
+    "defibrillator_location": "Wobau, Bahnhofsgebäude Haldensleben",
+    "address": "Bahnhofsplatz 2, 39340 Haldensleben",
+    "municipality": "Haldensleben",
+    "access_note": "in den Räumlichkeiten der Wobau",
+    "source_url": "https://www.drk-wanzleben.de/aktuell/presse-service/meldung/defis-gehen-ins-ganze-land.html",
+    "source_date": "2026-09-22",
+    "verified": true,
+    "geocoder": "Nominatim",
+    "geocode_type": "building/train_station"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.6186573,
+     52.2047551
+    ]
+   },
+   "properties": {
+    "defibrillator_location": "Reha- und Gesundheitssportverein Barleben",
+    "address": "Breiteweg 156, 39179 Barleben",
+    "municipality": "Barleben",
+    "access_note": "im Vereinsgebäude; Standort laut DRK KV Wanzleben; Zugänglichkeit nicht angegeben; der Artikel nennt Definetz als Webseite für Defi-Standorte",
+    "source_url": "https://www.drk-wanzleben.de/aktuell/presse-service/meldung/lebensretter-hier-finden-buerger-defibrillatoren.html",
+    "source_date": "2026-03-31",
+    "verified": true,
+    "geocoder": "Nominatim",
+    "geocode_type": "building/house"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.4409638,
+     52.0631507
+    ]
+   },
+   "properties": {
+    "defibrillator_location": "DRK-Begegnungsstätte Wanzleben",
+    "address": "Lindenpromenade 14, 39164 Wanzleben-Börde",
+    "municipality": "Wanzleben-Börde",
+    "access_note": "Standort laut DRK KV Wanzleben; Zugänglichkeit nicht angegeben; der Artikel nennt Definetz als Webseite für Defi-Standorte",
+    "source_url": "https://www.drk-wanzleben.de/aktuell/presse-service/meldung/lebensretter-hier-finden-buerger-defibrillatoren.html",
+    "source_date": "2026-03-31",
+    "verified": true,
+    "geocoder": "Nominatim",
+    "geocode_type": "office/association"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.413921,
+     52.2933678
+    ]
+   },
+   "properties": {
+    "defibrillator_location": "Landratsamt Börde, Haldensleben",
+    "address": "Bornsche Straße 2, 39340 Haldensleben",
+    "municipality": "Haldensleben",
+    "access_note": "Gebäude des Landkreises, laut Landkreis-Sprecherin mit Defibrillator; Zugänglichkeit nicht angegeben",
+    "source_url": "https://www.drk-wanzleben.de/aktuell/presse-service/meldung/lebensretter-hier-finden-buerger-defibrillatoren.html",
+    "source_date": "2026-03-31",
+    "verified": true,
+    "geocoder": "Nominatim",
+    "geocode_type": "office/government"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.2328002,
+     52.027278
+    ]
+   },
+   "properties": {
+    "defibrillator_location": "Landratsamt Börde, Oschersleben",
+    "address": "Triftstraße 9-10, 39387 Oschersleben",
+    "municipality": "Oschersleben (Bode)",
+    "access_note": "Gebäude des Landkreises, laut Landkreis-Sprecherin mit Defibrillator; Zugänglichkeit nicht angegeben",
+    "source_url": "https://www.drk-wanzleben.de/aktuell/presse-service/meldung/lebensretter-hier-finden-buerger-defibrillatoren.html",
+    "source_date": "2026-03-31",
+    "verified": true,
+    "geocoder": "Nominatim",
+    "geocode_type": "office/government"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.4009141,
+     52.279793
+    ]
+   },
+   "properties": {
+    "defibrillator_location": "Landkreis Börde, Verwaltungsgebäude Kronesruhe",
+    "address": "Kronesruhe 8, 39340 Haldensleben",
+    "municipality": "Haldensleben",
+    "access_note": "Gebäude des Landkreises, laut Landkreis-Sprecherin mit Defibrillator; Zugänglichkeit nicht angegeben",
+    "source_url": "https://www.drk-wanzleben.de/aktuell/presse-service/meldung/lebensretter-hier-finden-buerger-defibrillatoren.html",
+    "source_date": "2026-03-31",
+    "verified": true,
+    "geocoder": "Nominatim",
+    "geocode_type": "amenity/fire_station"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.2465508,
+     52.0355596
+    ]
+   },
+   "properties": {
+    "defibrillator_location": "Feuerwehrtechnische Zentrale Oschersleben",
+    "address": "Schermcker Winkel 3, 39387 Oschersleben (Bode)",
+    "municipality": "Oschersleben (Bode)",
+    "access_note": "Gebäude des Landkreises, laut Landkreis-Sprecherin mit Defibrillator; Zugänglichkeit nicht angegeben",
+    "source_url": "https://www.drk-wanzleben.de/aktuell/presse-service/meldung/lebensretter-hier-finden-buerger-defibrillatoren.html",
+    "source_date": "2026-03-31",
+    "verified": true,
+    "geocoder": "Nominatim",
+    "geocode_type": "emergency/disaster_response"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.7383763,
+     52.0205493
+    ]
+   },
+   "properties": {
+    "defibrillator_location": "Rathaus Schönebeck",
+    "address": "Markt 1, 39218 Schönebeck (Elbe)",
+    "municipality": "Schönebeck (Elbe)",
+    "access_note": "Eingangsbereich links neben der Rathaustür, alarmgesicherter Wandschrank; nur während der Öffnungszeiten (freitags bis 14 Uhr)",
+    "source_url": "https://www.radiosaw.de/artikel/schoenebeck-leben-retten-mit-einschraenkungen",
+    "source_date": "2024-12-17",
+    "verified": true,
+    "geocoder": "Nominatim",
+    "geocode_type": "amenity/townhall"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.7814996,
+     51.9067883
+    ]
+   },
+   "properties": {
+    "defibrillator_location": "Hegersporthalle Calbe",
+    "address": "Große Angergasse 5, 39240 Calbe (Saale)",
+    "municipality": "Calbe (Saale)",
+    "access_note": "steht in der Calbenser Sporthalle",
+    "source_url": "https://www.handball-calbe.de/aktuell/8907/",
+    "source_date": "2021",
+    "verified": false,
+    "geocoder": "Nominatim",
+    "geocode_type": "leisure/sports_centre"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.9744494,
+     51.7516822
+    ]
+   },
+   "properties": {
+    "defibrillator_location": "Rathaus Köthen",
+    "address": "Marktstraße 1-3, 06366 Köthen (Anhalt)",
+    "municipality": "Köthen (Anhalt)",
+    "access_note": "öffentlicher, ausgeschilderter Defibrillator der Stadt",
+    "source_url": "https://www.radiosaw.de/artikel/koethen-stadt-installiert-defibrillatoren",
+    "source_date": "2026-03-03",
+    "verified": true,
+    "geocoder": "Nominatim",
+    "geocode_type": "amenity/townhall"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.9728053,
+     51.7496496
+    ]
+   },
+   "properties": {
+    "defibrillator_location": "Einwohnermeldeamt Köthen",
+    "address": "Wallstraße 1-5, 06366 Köthen (Anhalt)",
+    "municipality": "Köthen (Anhalt)",
+    "access_note": "öffentlicher, ausgeschilderter Defibrillator der Stadt",
+    "source_url": "https://www.radiosaw.de/artikel/koethen-stadt-installiert-defibrillatoren",
+    "source_date": "2026-03-03",
+    "verified": true,
+    "geocoder": "Nominatim",
+    "geocode_type": "building/yes"
+   }
+  }
+ ]
+}

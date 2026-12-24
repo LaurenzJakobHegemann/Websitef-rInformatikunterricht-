@@ -12,4 +12,4 @@ bochum:
   license: "Datenlizenz Deutschland Namensnennung 2.0"
   attribution: "Stadt Bochum, dl-de/by-2-0"
   area: "Bochum"
-  count_in_coverage: false
+  count_in_coverage: true

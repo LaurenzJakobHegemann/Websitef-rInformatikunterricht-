@@ -22,7 +22,7 @@ GML = "{http://www.opengis.net/gml}"
 
 
 def main() -> None:
-    r = requests.get(URL, headers={"User-Agent": "defi-luecke/0.2 (Schulprojekt)"}, timeout=120)
+    r = requests.get(URL, headers={"User-Agent": "open-data-client/1.0"}, timeout=120)
     r.raise_for_status()
     to_wgs = Transformer.from_crs(25833, 4326, always_xy=True)
     features = []

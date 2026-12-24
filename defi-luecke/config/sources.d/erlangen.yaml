@@ -12,4 +12,4 @@ erlangen:
   license: "CC BY 4.0"
   attribution: "Stadt Erlangen"
   area: "Erlangen"
-  count_in_coverage: false
+  count_in_coverage: true
