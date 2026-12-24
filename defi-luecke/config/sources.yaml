@@ -12,8 +12,13 @@
 #   Sites that do not count here only appear in the extra scenario "all_sources". Decision
 #   2026-12-24: official lists and verified web finds count (docs/entscheidungen.md).
 # parser: openaedmap | geojson | csv  (csv/geojson fields are mapped below; nothing is guessed)
+# fields.hours_text: column(s) of an official list that state the access in plain German.
+#   "ohne Einschränkung" → 24/7, stated times → restricted, "Außenwand" → outside; anything else
+#   stays unknown. If the list entry lies within fill_access_distance_m of a known device without
+#   opening hours, the device gets them.
 
 dedupe_distance_m: 50
+fill_access_distance_m: 25
 
 sources:
   osm_de:
@@ -39,3 +44,15 @@ sources:
     license: "nicht eindeutig ausgewiesen (Prüfung offen)"
     area: "VG Traben-Trarbach"
     count_in_coverage: true
+
+# Checked and deliberately not used (listed in docs/quellen_deutschland.md).
+excluded:
+  - name: "Landeshauptstadt Dresden – „Defibrillatoren“ (WFS)"
+    url: "https://data.europa.eu/data/datasets/7d1d3b3f-8c4d-4d42-8d2d-676dfa7d049b"
+    reason: "Der Dienst heißt „Defibrillatoren“, liefert am 24.12.2026 aber 44 kühle Orte für Hitzetage (Museen, Kirchen, Einkaufszentren, Felder wie „klimatisiert“) und keinen einzigen Defi."
+  - name: "Definetz e. V."
+    reason: "Schnittstelle nur gegen Gebühr."
+  - name: "DEFI-Map / Region der Lebensretter"
+    reason: "Nur über eine Kooperation nutzbar."
+  - name: "Volksstimme.de (Zeitungsberichte)"
+    reason: "Die Seite schließt automatischen Zugriff aus."

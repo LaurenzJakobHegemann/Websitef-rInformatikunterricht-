@@ -7,7 +7,7 @@ amberg:
   parser: csv
   sep: ","
   encoding: "utf-8-sig"
-  fields: {lat: Latitude, lon: Longitude, location: name, description: description}
+  fields: {lat: Latitude, lon: Longitude, location: name, description: description, hours_text: description}
   license: "CC BY 3.0 DE"
   attribution: "Stadt Amberg, CC BY 3.0 DE"
   area: "Amberg / Amberg-Sulzbach"

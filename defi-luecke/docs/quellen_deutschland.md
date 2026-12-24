@@ -2,13 +2,12 @@
 
 Automatisch erzeugt von `python -m pipeline.national build` am 2026-12-24. Nicht von Hand bearbeiten; Quellen werden in `config/sources.yaml` und `config/sources.d/*.yaml` gepflegt.
 
-Deutschland: 82.570.995 Einwohner in 3.088.037 bewohnten 100-m-Zellen; 21.793 öffentliche AEDs zählen im Szenario „Tag“. davon 21.051 aus OpenStreetMap und der Rest aus amtlichen Listen und geprüften Webfunden. Mit ungeprüften Webfunden wären es 21.815.
+Deutschland: 82.570.995 Einwohner in 3.088.037 bewohnten 100-m-Zellen; 21.755 öffentliche AEDs zählen im Szenario „Tag“, davon 21.051 aus OpenStreetMap und der Rest aus amtlichen Listen und geprüften Webfunden. Mit ungeprüften Webfunden wären es 21.777.
 
 | Quelle | Gebiet | Art | Stand | Einträge | schon in OSM (≤ 50 m) | neu | zählt in Tag/Nacht | Lizenz |
 |---|---|---|---|---:|---:|---:|---|---|
 | [OpenStreetMap (über OpenAEDMap)](https://openaedmap.org/api/v1/countries/DE.geojson) | Deutschland | osm | 2026-12-24 | 22197 | – | 21990 | ja | ODbL 1.0, © OpenStreetMap-Mitwirkende |
 | [Kreis Kleve – AED (alle behördlich gemeldeten)](https://geodatenkatalog-niederrhein.de/trefferanzeige?docuuid=686e3af9-6093-4aef-aca2-0bb3beb14e32) | Kreis Kleve | official | 2026-12-24 | 411 | 410 | 1 | ja | Datenlizenz Deutschland – Zero – Version 2.0 |
-| [Landeshauptstadt Dresden – Defibrillatoren](https://data.europa.eu/data/datasets/7d1d3b3f-8c4d-4d42-8d2d-676dfa7d049b) | Dresden | official | 2026-12-24 | 44 | 6 | 38 | ja | Datenlizenz Deutschland – Namensnennung – Version 2.0 |
 | [Landeshauptstadt Schwerin – AED (Feuerwehr)](https://data.europa.eu/data/datasets/f7b52468-5e74-4bce-88ae-c0da7d0f136d) | Schwerin | official | 2026-12-24 | 25 | 3 | 22 | ja | Datenlizenz Deutschland - Namensnennung - 2.0 |
 | [Landkreis Cham – Defibrillatoren](https://data-lra-cha.opendata.arcgis.com/datasets/ab5170ff44874f2b9305021ef9afa4b3_10) | Landkreis Cham | official | 2026-12-24 | 84 | 7 | 77 | ja | CC BY 4.0 |
 | [Regionalverband Ruhr – POI Rettungswesen (Defibrillatoren)](https://data.europa.eu/data/datasets/80991159-e49d-4453-b5b8-1bb126b54ff7) | Ruhrgebiet | official | 2026-12-24 | 48 | 48 | 0 | ja | Datenlizenz Deutschland - Namensnennung - Version 2.0 |
@@ -31,3 +30,10 @@ Deutschland: 82.570.995 Einwohner in 3.088.037 bewohnten 100-m-Zellen; 21.793 ö
 | Webrecherche Sachsen-Anhalt (Jerichower Land, Salzlandkreis, Anhalt-Bitterfeld, Börde, Saalekreis) | Sachsen-Anhalt (5 Kreise) | web | 2026-12-24 | 16 | 2 | 14 | nur geprüfte | Angaben öffentlicher Webseiten, Nutzung nicht geklärt (Quelle je Standort) |
 
 „neu“ = nach Abgleich mit OpenStreetMap und den vorher geladenen Quellen. Bei OpenStreetMap: nach Entfernen von Doppeleinträgen (≤ 5 m).
+
+## Geprüft und nicht verwendet
+
+- [Landeshauptstadt Dresden – „Defibrillatoren“ (WFS)](https://data.europa.eu/data/datasets/7d1d3b3f-8c4d-4d42-8d2d-676dfa7d049b): Der Dienst heißt „Defibrillatoren“, liefert am 24.12.2026 aber 44 kühle Orte für Hitzetage (Museen, Kirchen, Einkaufszentren, Felder wie „klimatisiert“) und keinen einzigen Defi.
+- Definetz e. V.: Schnittstelle nur gegen Gebühr.
+- DEFI-Map / Region der Lebensretter: Nur über eine Kooperation nutzbar.
+- Volksstimme.de (Zeitungsberichte): Die Seite schließt automatischen Zugriff aus.

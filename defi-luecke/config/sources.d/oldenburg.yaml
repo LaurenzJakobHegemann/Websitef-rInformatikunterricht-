@@ -7,7 +7,7 @@ oldenburg:
   page: "https://opendata.oldenburg.de/dataset/standorte-der-defibrillatoren"
   format: geojson
   parser: geojson
-  fields: {location: [name, adresse], description: bemerkung, id: lfd}
+  fields: {location: [name, adresse], description: bemerkung, hours_text: bemerkung, id: lfd}
   license: "dl-de/by-2-0"
   attribution: "Stadt Oldenburg, dl-de/by-2-0"
   area: "Oldenburg"

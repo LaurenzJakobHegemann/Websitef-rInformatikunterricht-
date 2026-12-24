@@ -7,7 +7,7 @@ schwerin:
   page: "https://data.europa.eu/data/datasets/f7b52468-5e74-4bce-88ae-c0da7d0f136d"
   format: geojson
   parser: geojson
-  fields: {location: [Anbieter, Strasse], description: Standort, id: lfd}
+  fields: {location: [Anbieter, Strasse], description: Standort, hours_text: Standort, id: lfd}
   license: "Datenlizenz Deutschland - Namensnennung - 2.0"
   attribution: "Landeshauptstadt Schwerin, dl-de/by-2-0"
   area: "Schwerin"

@@ -29,7 +29,7 @@ Die Rohdaten und ihr Ablageort sind in `data/raw/SOURCES.md` beschrieben.
 | Quelle | Inhalt und Datenstand | Lizenz und Quellenvermerk |
 |---|---|---|
 | OpenStreetMap, Export von OpenAEDMap | Alle AED-Knoten in Deutschland (`emergency=defibrillator`) mit allen Tags, Stand 24.12.2026: 22.197 Einträge, 21.990 nach Entfernen von Doppeleinträgen (höchstens 5 m Abstand). Die Kreisanalyse nutzt einen Ausschnitt daraus (`scripts/osm_kreis_schnitt.py`). Der erste Snapshot vom 15.11.2026 (overpass-turbo) bleibt zum Vergleich im Repository. | ODbL, „© OpenStreetMap-Mitwirkende“ |
-| Amtliche und kommunale AED-Listen | 19 Listen von Städten, Kreisen und Verbänden, je Liste ein datierter Snapshot. Übersicht mit Anzahl und Lizenz: [`quellen_deutschland.md`](quellen_deutschland.md) | je Quelle verschieden, drei noch ungeklärt (Traben-Trarbach, Moers, Düsseldorf „HERZSICHER“) |
+| Amtliche und kommunale AED-Listen | 18 Listen von Städten, Kreisen und Verbänden, je Liste ein datierter Snapshot. Übersicht mit Anzahl und Lizenz: [`quellen_deutschland.md`](quellen_deutschland.md) | je Quelle verschieden, drei noch ungeklärt (Traben-Trarbach, Moers, Düsseldorf „HERZSICHER“) |
 | Web-Recherche | 69 Standorte aus Meldungen von Städten, DRK und Medien, jeweils mit Quellen-URL; mitgezählt werden nur die, deren Quellseite wir gelesen haben | Angaben öffentlicher Webseiten, Nutzung nicht geklärt (Quelle je Standort) |
 | Zensus 2022, Alter in 5 Klassen | Einwohner je 100-m-Zelle unter 18, 18–29, 30–49, 50–64, ab 65 | dl-de/by-2-0, „© Statistisches Bundesamt (Destatis)“ |
 | Todesursachen 2025 | Sterbefälle an akutem Herzinfarkt (I21) nach Altersgruppe, Statistischer Bericht, Tabelle 23211-b11 | © Statistisches Bundesamt (Destatis), 2026, Verbreitung mit Quellenangabe gestattet |
@@ -42,6 +42,10 @@ Die Rohdaten und ihr Ablageort sind in `data/raw/SOURCES.md` beschrieben.
 **Datenstand und Reproduzierbarkeit:** Die OSM-Snapshots liegen im Repository, weil sie eingefrorene Eingangsdaten sind und sich nicht identisch neu abrufen lassen. Zensus und VG250 liegen nicht im Repository und lassen sich neu laden. Welcher Snapshot verwendet wird, legt `osm.snapshot_date` fest; er ist auf den 24.12.2026 fixiert.
 
 **Abgleich mehrerer Quellen:** OpenStreetMap ist der Grundbestand. Jede weitere Liste wird mit allem verglichen, was schon geladen ist. Ein Eintrag, der höchstens 50 m neben einem vorhandenen Gerät liegt, gilt als dasselbe Gerät und wird nicht doppelt gezählt. Jeder AED behält seine Quelle.
+
+**Zugang aus amtlichen Listen:** Einige Listen nennen den Zugang nur als Text. Gelesen werden nur eindeutige Angaben: „ohne Einschränkung“ oder „durchgehend erreichbar“ gilt als 24/7, genannte Zeiten gelten als eingeschränkt, „Außenwand“ als außen. Alles andere bleibt „unbekannt“. Liegt der Listeneintrag höchstens 25 m neben einem OSM-Gerät ohne Zeitangabe, bekommt dieses die Angabe der Liste (23 Fälle, Spalte `hours_source` in `aeds.csv`).
+
+**Inhaltsprüfung:** Der Titel eines Datensatzes reicht nicht. Der Dresdner Dienst „Defibrillatoren“ lieferte am 24.12.2026 kühle Orte für Hitzetage statt Defis und wird nicht verwendet. Alle übrigen Listen haben wir auf Felder und Beispiele geprüft.
 
 **Was mitzählt (Entscheidung vom 24.12.2026):** OpenStreetMap, amtliche und kommunale Listen und geprüfte Webfunde. Ungeprüfte Webfunde stehen nur im Szenario `all_sources`. Hinweise auf Geräte ohne genauen Standort (`config/hinweise.yaml`) zählen nirgends; die Karte schraffiert die betroffenen Kreise und nennt die Quelle.
 

@@ -39,6 +39,18 @@ log = logging.getLogger(__name__)
 SOURCES_DIR = RAW_DIR / "sources"
 # Neutral client name: never send the project or team name to outside services.
 USER_AGENT = "open-data-client/1.0"
+# Access stated in plain German by official lists (field ``hours_text`` in the source config).
+ALWAYS_RE = re.compile(
+    r"ohne einschränkung|\b24 ?(?:stunden|std\.?|h)\b|24/7|rund um die uhr"
+    r"|durchg(?:ehend|ängig) erreichbar|jederzeit (?:erreichbar|zugänglich)",
+    re.IGNORECASE,
+)
+LIMITED_RE = re.compile(
+    r"öffnungszeit|geschäftszeit|dienstzeit|bürozeit|schulzeit|\bwährend de[rs]\b"
+    r"|\b\d{1,2}[:.]\d{2}\b|\b\d{1,2} ?(?:-|–|bis) ?\d{1,2} ?uhr|nicht öffentlich|nur erreichbar",
+    re.IGNORECASE,
+)
+OUTSIDE_RE = re.compile(r"\bau(?:ß|ss)en(?:wand|bereich|seite|fassade)?\b", re.IGNORECASE)
 DATE_RE = re.compile(r"_(\d{4}-\d{2}-\d{2})\.(?:json|geojson|csv)(?:\.gz)?$")
 TIMEOUT_S = (20, 600)
 
@@ -63,6 +75,7 @@ STD_COLUMNS = [
     "access_class",
     "is_public",
     "in_coverage",
+    "hours_source",
 ]
 TEXT_FIELDS = (
     "defibrillator_location",
@@ -92,6 +105,7 @@ class SourceResult:
     n_skipped: int = 0
     n_after_dedupe: int = 0
     n_already_known: int = 0
+    n_hours_filled: int = 0
     license: str | None = None
     attribution: str | None = None
     url: str | None = None
@@ -214,6 +228,28 @@ def _text(v: Any) -> str | None:
     return s or None
 
 
+def access_from_text(text: str | None) -> tuple[str | None, str | None]:
+    """(opening_hours, indoor) from the free text of an official list.
+
+    Only explicit statements count: "24/7" if the list says the device is always accessible, the
+    shortened text itself if it names times or restrictions, otherwise None (unknown).
+    ``indoor`` is "no" if the text says the device hangs outside.
+    """
+    text = " ".join((text or "").split())
+    if not text:
+        return None, None
+    indoor = "no" if OUTSIDE_RE.search(text) else None
+    if ALWAYS_RE.search(text):
+        return "24/7", indoor
+    if not LIMITED_RE.search(text):
+        return None, indoor
+    short = re.sub(r"^.*?erreichbar(?: von| am| ist)?\s*:\s*", "", text)
+    short = re.split(r"\s*\b(?:Standort|Eigentümer|Anzahl der AEDs)\s*:", short)[0]
+    short = re.sub(r"^Der AED ist (?:in der Regel )?|keine Informationen,\s*", "", short)
+    short = re.sub(r"\s*für Externe erreichbar\.?$", "", short).strip(" ,;")
+    return short or text, indoor
+
+
 def _row(**kw: Any) -> dict[str, Any]:
     row = {c: None for c in STD_COLUMNS}
     row.update(kw)
@@ -282,13 +318,18 @@ def _mapped(props: dict[str, Any], fields: dict[str, str]) -> dict[str, Any]:
         out[std] = _text(props.get(std))
     # per-site flag for sources with ``count_in_coverage: verified`` (web research)
     out["in_coverage"] = props.get("verified") is True
+
+    def read(columns: str | list[str]) -> str | None:
+        columns = columns if isinstance(columns, list) else [columns]
+        return ", ".join(p for p in (_text(props.get(c)) for c in columns) if p) or None
+
     for ours, theirs in (fields or {}).items():
-        target = names.get(ours, ours)
-        if isinstance(theirs, list):
-            parts = [_text(props.get(t)) for t in theirs]
-            out[target] = ", ".join(p for p in parts if p) or None
-        else:
-            out[target] = _text(props.get(theirs))
+        if ours != "hours_text":
+            out[names.get(ours, ours)] = read(theirs)
+    if "hours_text" in (fields or {}):
+        hours, indoor = access_from_text(read(fields["hours_text"]))
+        out["opening_hours"] = out["opening_hours"] or hours
+        out["indoor"] = out["indoor"] or indoor
     return out
 
 
@@ -372,6 +413,25 @@ def parse_bytes(key: str, cfg: dict[str, Any], content: bytes) -> tuple[gpd.GeoD
     return gdf, skipped
 
 
+def fill_access(merged: gpd.GeoDataFrame, listed: gpd.GeoDataFrame, pairs: pd.DataFrame) -> int:
+    """Copy opening hours and "outside" from a list to the same device if it has none yet.
+
+    ``pairs`` has the columns ``merged``, ``listed`` (row positions) and ``distance_m``; the
+    closest list entry wins. Returns how many devices got opening hours.
+    """
+    filled = 0
+    for pair in pairs.sort_values("distance_m").itertuples():
+        device, entry = merged.index[pair.merged], listed.iloc[pair.listed]
+        if not _text(merged.at[device, "opening_hours"]) and _text(entry["opening_hours"]):
+            merged.at[device, "opening_hours"] = entry["opening_hours"]
+            merged.at[device, "access_class"] = entry["access_class"]
+            merged.at[device, "hours_source"] = entry["source_key"]
+            filled += 1
+        if not _text(merged.at[device, "indoor"]) and entry["indoor"] == "no":
+            merged.at[device, "indoor"] = "no"
+    return filled
+
+
 def _coverage_flag(cfg: dict[str, Any]) -> bool | str:
     """``count_in_coverage``: true/false, or "verified" (only sites checked at the source)."""
     flag = cfg.get("count_in_coverage", cfg.get("kind") == "osm")
@@ -390,6 +450,7 @@ def load_all(
     """Read the chosen snapshot of every source and merge them (OSM first)."""
     config = config or load_sources_config()
     dedupe_m = float(config.get("dedupe_distance_m", 50))
+    fill_m = float(config.get("fill_access_distance_m", 25))
     sources = config["sources"]
     order = sorted(sources, key=lambda k: (sources[k].get("kind") != "osm", k))
     merged: gpd.GeoDataFrame | None = None
@@ -442,6 +503,13 @@ def load_all(
                     }
                 )
             res.n_already_known = int((~keep).sum())
+            if res.kind == "official":
+                near = np.flatnonzero(dist <= fill_m)
+                res.n_hours_filled = fill_access(
+                    merged,
+                    gdf,
+                    pd.DataFrame({"merged": idx[near], "listed": near, "distance_m": dist[near]}),
+                )
             gdf = gdf[keep]
         res.n_after_dedupe = len(gdf)
         merged = gdf if merged is None else pd.concat([merged, gdf], ignore_index=True)

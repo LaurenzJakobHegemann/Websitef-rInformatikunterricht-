@@ -25,10 +25,16 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import functools
 import json
 import logging
+import multiprocessing
+import os
+import sys
 import time
 import zipfile
+from collections.abc import Callable
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any
 
@@ -36,6 +42,7 @@ import geopandas as gpd
 import numpy as np
 import pandas as pd
 import pyogrio
+import pyproj
 import shapely
 import yaml
 from scipy.spatial import cKDTree
@@ -349,7 +356,9 @@ def _metrics_record(m: dict[str, Any], i: int, radii: list[int]) -> dict[str, An
 
 def _write(path: Path, data: Any) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), "utf-8")
+    part = path.with_name(path.name + ".part")
+    part.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    part.replace(path)  # readers never see a half-written file
 
 
 def _geojson(gdf: gpd.GeoDataFrame, tol: float, props: list[dict[str, Any]]) -> dict[str, Any]:
@@ -426,7 +435,7 @@ def _aed_json(aeds: gpd.GeoDataFrame, source_keys: list[str]) -> dict[str, Any]:
                 int(bits[i]),
                 {"24/7": 2, "restricted": 1}.get(r.access_class, 0),
                 short(r.defibrillator_location),
-                short(r.opening_hours, 60),
+                short(r.opening_hours, 90),
                 short(r.access, 20),
                 r.source_id if r.source_kind == "osm" else short(r.source_id, 30),
                 short(r.operator, 50),
@@ -470,44 +479,86 @@ def recommendations(
     With ``weight`` (expected cases) the sites maximise the weight; ``added`` stays people.
     """
     w = pop.astype(float) if weight is None else weight
-    from pyproj import Transformer
-
-    tf = Transformer.from_crs(CRS, "EPSG:4326", always_xy=True)
     order = np.argsort(krs_idx, kind="stable")
     bounds = np.searchsorted(krs_idx[order], np.arange(n_krs + 1))
-    out: list[list[dict[str, Any]]] = []
-    for k in range(n_krs):
-        sel = order[bounds[k] : bounds[k + 1]]
-        if len(sel) == 0:
-            out.append([])
-            continue
-        xy = np.column_stack([x[sel], y[sel]]).astype(float)
-        unc = dist[sel] > REC_RADIUS_M
-        cover = build_cover_matrix(xy, xy[unc], REC_RADIUS_M, detour)
-        picks = greedy(cover, w[sel][unc], REC_K)
-        total = float(w[sel].sum())
-        base = float(w[sel][~unc].sum())
-        left = pop[sel][unc].astype(float)  # people not yet reached
-        items, cum = [], base
-        for rank, (i, gain) in enumerate(picks, 1):
-            cum += gain
-            hit = cover[i]
-            hit = hit.indices if hasattr(hit, "indices") else np.flatnonzero(hit)
-            people = float(left[hit].sum())
-            left[hit] = 0.0
-            lon, lat = tf.transform(xy[i, 0], xy[i, 1])
-            items.append(
-                {
-                    "rank": rank,
-                    "lon": round(lon, 5),
-                    "lat": round(lat, 5),
-                    "label": str(gem_names[gem_idx[sel[i]]]),
-                    "added": int(people),
-                    "rate": round(cum / total, 4),
-                }
-            )
-        out.append(items)
-    return out
+    jobs = [order[bounds[k] : bounds[k + 1]] for k in range(n_krs)]
+
+    def district(sel: np.ndarray) -> list[dict[str, Any]]:
+        return _district_sites(sel, x, y, pop, dist, gem_idx, gem_names, detour, w)
+
+    return _parallel(district, jobs)
+
+
+def _district_sites(
+    sel: np.ndarray,
+    x: np.ndarray,
+    y: np.ndarray,
+    pop: np.ndarray,
+    dist: np.ndarray,
+    gem_idx: np.ndarray,
+    gem_names: np.ndarray,
+    detour: float,
+    w: np.ndarray,
+) -> list[dict[str, Any]]:
+    """Best new sites within the cells ``sel`` of one district."""
+    if len(sel) == 0:
+        return []
+    xy = np.column_stack([x[sel], y[sel]]).astype(float)
+    unc = dist[sel] > REC_RADIUS_M
+    cover = build_cover_matrix(xy, xy[unc], REC_RADIUS_M, detour)
+    picks = greedy(cover, w[sel][unc], REC_K)
+    total = float(w[sel].sum())
+    cum = float(w[sel][~unc].sum())
+    left = pop[sel][unc].astype(float)  # people not yet reached
+    lons, lats = _to_wgs84(xy[[i for i, _ in picks]])
+    items = []
+    for rank, (i, gain) in enumerate(picks, 1):
+        cum += gain
+        hit = cover[i].indices
+        people = float(left[hit].sum())
+        left[hit] = 0.0
+        items.append(
+            {
+                "rank": rank,
+                "lon": round(float(lons[rank - 1]), 5),
+                "lat": round(float(lats[rank - 1]), 5),
+                "label": str(gem_names[gem_idx[sel[i]]]),
+                "added": int(people),
+                "rate": round(cum / total, 4),
+            }
+        )
+    return items
+
+
+@functools.cache
+def _wgs84_transformer() -> pyproj.Transformer:
+    return pyproj.Transformer.from_crs(CRS, "EPSG:4326", always_xy=True)
+
+
+def _to_wgs84(xy: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    return _wgs84_transformer().transform(xy[:, 0], xy[:, 1])
+
+
+_WORK: Callable[[Any], Any] | None = None  # inherited by forked workers, never pickled
+
+
+def _run_work(job: Any) -> Any:
+    assert _WORK is not None
+    return _WORK(job)
+
+
+def _parallel(work: Callable[[Any], Any], jobs: list[Any]) -> list[Any]:
+    """``[work(j) for j in jobs]``, on all cores where cheap forking is available (Linux)."""
+    global _WORK
+    workers = min(os.cpu_count() or 1, 8)
+    if sys.platform != "linux" or workers < 2 or len(jobs) < 50:
+        return [work(j) for j in jobs]
+    _WORK = work
+    try:
+        with multiprocessing.get_context("fork").Pool(workers) as pool:
+            return pool.map(_run_work, jobs, chunksize=4)
+    finally:
+        _WORK = None
 
 
 def build() -> Path:
@@ -570,23 +621,22 @@ def build() -> Path:
     def lift(groups: dict[str, np.ndarray], mapping: np.ndarray) -> dict[str, np.ndarray]:
         return {s: np.where(g >= 0, mapping[np.maximum(g, 0)], -1) for s, g in groups.items()}
 
-    m_gem = area_metrics(gem_i, len(gem), pop, dist, aed_groups, radii, weights)
-    m_krs = area_metrics(krs_i, len(krs), pop, dist, lift(aed_groups, krs_of_gem), radii, weights)
-    m_lan = area_metrics(lan_i, len(lan), pop, dist, lift(aed_groups, lan_of_gem), radii, weights)
+    in_germany = {s: np.zeros(int((g >= 0).sum()), int) for s, g in aed_groups.items()}
+    levels = [
+        (gem_i, len(gem), aed_groups),
+        (krs_i, len(krs), lift(aed_groups, krs_of_gem)),
+        (lan_i, len(lan), lift(aed_groups, lan_of_gem)),
+        (np.zeros(len(x), dtype=int), 1, in_germany),
+    ]
+    with ThreadPoolExecutor(4) as pool:  # sorting releases the GIL
+        m_gem, m_krs, m_lan, m_de = pool.map(
+            lambda level: area_metrics(level[0], level[1], pop, dist, level[2], radii, weights),
+            levels,
+        )
     osm_in = osm_gem[osm_gem >= 0]
     m_gem["osm"] = np.bincount(osm_in, minlength=len(gem))
     m_krs["osm"] = np.bincount(krs_of_gem[osm_in], minlength=len(krs))
     m_lan["osm"] = np.bincount(lan_of_gem[osm_in], minlength=len(lan))
-    zeros = np.zeros(len(x), dtype=int)
-    m_de = area_metrics(
-        zeros,
-        1,
-        pop,
-        dist,
-        {s: np.zeros(int((g >= 0).sum()), int) for s, g in aed_groups.items()},
-        radii,
-        weights,
-    )
     m_de["osm"] = np.array([len(osm_in)])
 
     OUT.mkdir(parents=True, exist_ok=True)
@@ -645,8 +695,9 @@ def build() -> Path:
     source_keys = [r.key for r in results]
     _write(OUT / "aeds.json", _aed_json(aeds, source_keys))
 
+    part = INTERIM / "result.part.npz"
     np.savez_compressed(
-        INTERIM / "result.npz",
+        part,
         krs=krs_i.astype(np.int16),
         lan=lan_i.astype(np.int8),
         krs_ags=krs["ags"].to_numpy().astype("U5"),
@@ -655,10 +706,12 @@ def build() -> Path:
         **{f"d_{s}": dist[s].astype(np.float32) for s in SCENARIOS},
         **({"risk": weights["risk"].astype(np.float32)} if weights else {}),
     )
+    part.replace(INTERIM / "result.npz")
     table = pd.DataFrame(aeds.drop(columns="geometry"))
     table["x"], table["y"] = aeds.geometry.x.round(1), aeds.geometry.y.round(1)
     table["gem_ags"] = np.where(aed_gem >= 0, gem_ags[np.maximum(aed_gem, 0)], "")
-    table.drop(columns="gem").to_csv(INTERIM / "aeds.csv", index=False)
+    table.drop(columns="gem").to_csv(INTERIM / "aeds.part.csv", index=False)
+    (INTERIM / "aeds.part.csv").replace(INTERIM / "aeds.csv")
 
     per_source_in_de = aeds["source_key"].value_counts().to_dict()
     meta = {
@@ -695,6 +748,10 @@ def write_sources_doc(meta: dict[str, Any], path: Path | None = None) -> Path:
     """Generated overview of all sources (docs/quellen_deutschland.md)."""
     path = path or PROJECT_ROOT / "docs" / "quellen_deutschland.md"
     t = meta["totals"]
+
+    def num(n: int) -> str:
+        return f"{n:,}".replace(",", ".")
+
     lines = [
         "# AED-Datenquellen der Deutschlandkarte",
         "",
@@ -702,10 +759,10 @@ def write_sources_doc(meta: dict[str, Any], path: Path | None = None) -> Path:
         f"{meta['generated_at'][:10]}. Nicht von Hand bearbeiten; Quellen werden in "
         "`config/sources.yaml` und `config/sources.d/*.yaml` gepflegt.",
         "",
-        f"Deutschland: {t['pop']:,} Einwohner in {t['cells']:,} bewohnten 100-m-Zellen; "
-        f"{t['aeds']['all']:,} öffentliche AEDs zählen im Szenario „Tag“, davon {t['osm']:,} aus "
-        "OpenStreetMap und der Rest aus amtlichen Listen und geprüften Webfunden. Mit ungeprüften "
-        f"Webfunden wären es {t['aeds']['all_sources']:,}.".replace(",", "."),
+        f"Deutschland: {num(t['pop'])} Einwohner in {num(t['cells'])} bewohnten 100-m-Zellen; "
+        f"{num(t['aeds']['all'])} öffentliche AEDs zählen im Szenario „Tag“, davon "
+        f"{num(t['osm'])} aus OpenStreetMap und der Rest aus amtlichen Listen und geprüften "
+        f"Webfunden. Mit ungeprüften Webfunden wären es {num(t['aeds']['all_sources'])}.",
         "",
         "| Quelle | Gebiet | Art | Stand | Einträge | schon in OSM (≤ 50 m) | neu "
         "| zählt in Tag/Nacht | Lizenz |",
@@ -731,6 +788,13 @@ def write_sources_doc(meta: dict[str, Any], path: Path | None = None) -> Path:
         "OpenStreetMap: nach Entfernen von Doppeleinträgen (≤ 5 m).",
         "",
     ]
+    excluded = aed_sources.load_sources_config().get("excluded") or []
+    if excluded:
+        lines += ["## Geprüft und nicht verwendet", ""]
+        for e in excluded:
+            name = f"[{e['name']}]({e['url']})" if e.get("url") else e["name"]
+            lines.append(f"- {name}: {e['reason']}")
+        lines.append("")
     path.write_text("\n".join(lines), encoding="utf-8")
     return path
 

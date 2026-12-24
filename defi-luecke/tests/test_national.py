@@ -5,8 +5,11 @@ from __future__ import annotations
 import gzip
 import json
 
+import geopandas as gpd
 import numpy as np
+import pandas as pd
 import pytest
+from shapely.geometry import Point
 
 from pipeline import aed_sources as A
 from pipeline import national as N
@@ -248,3 +251,44 @@ def test_cells_round_trip():
     assert np.array_equal(pop[a], got["pop"][b])
     for r in (100, 200, 300, 500):  # classes stay exact at every radius
         assert np.array_equal(d[a] <= r, got["d_all"][b] <= r)
+
+
+@pytest.mark.parametrize(
+    ("text", "hours", "indoor"),
+    [
+        ("Außenwand Gebäude, ohne Einschränkung", "24/7", "no"),
+        ("Rezeption, 24h besetzt", "24/7", None),
+        ("Der AED ist in der Regel durchgängig erreichbar. Standort: Rettungswache", "24/7", None),
+        (
+            "Der AED ist in der Regel erreichbar von: Mo. - Fr.: 8 - 16 Uhr Standort: Foyer",
+            "Mo. - Fr.: 8 - 16 Uhr",
+            None,
+        ),
+        ("keine Informationen, während der Öffnungszeiten", "während der Öffnungszeiten", None),
+        ("aussen am Gebäude neben der Infotafel", None, "no"),
+        ("EG Zimmer 0.076/0.081", None, None),
+        ("Hauptstraße 24, 2. OG", None, None),
+        (None, None, None),
+    ],
+)
+def test_access_from_text(text, hours, indoor):
+    assert A.access_from_text(text) == (hours, indoor)
+
+
+def test_fill_access_only_fills_gaps_and_prefers_closest():
+    def frame(hours, key):
+        g = gpd.GeoDataFrame(
+            {"opening_hours": hours, "indoor": None, "source_key": key, "hours_source": None},
+            geometry=[Point(i, 0) for i in range(len(hours))],
+            crs=3035,
+        )
+        g["access_class"] = [A.access_class({"opening_hours": h or ""}) for h in hours]
+        return g
+
+    merged = frame([None, "Mo-Fr 08:00-12:00"], "osm_de")
+    listed = frame(["Mo-Fr 09:00-17:00", "24/7", "24/7"], "stadt")
+    pairs = pd.DataFrame({"merged": [0, 0, 1], "listed": [0, 1, 2], "distance_m": [20.0, 3.0, 1.0]})
+    assert A.fill_access(merged, listed, pairs) == 1
+    assert merged["opening_hours"].tolist() == ["24/7", "Mo-Fr 08:00-12:00"]
+    assert merged["access_class"].tolist() == ["24/7", "restricted"]
+    assert merged["hours_source"].tolist() == ["stadt", None]
