@@ -16,6 +16,8 @@ html {
   print-color-adjust: exact;
 }
 body {
+  /* A long web address must not be wider than the page: Chromium would shrink the whole text */
+  overflow-wrap: break-word;
   margin: 0;
   color: var(--navy);
   font-family: 'Source Sans 3', sans-serif;

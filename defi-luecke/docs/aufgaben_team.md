@@ -9,10 +9,17 @@ für die Bearbeitung. Abhaken: `[ ]` durch `[x]` ersetzen.
 - [ ] Fachgebiet festlegen: Mathematik/Informatik oder Geo- und Raumwissenschaften. Es muss zur Anmeldung
       passen.
 - [ ] Genauen Abgabetag für die schriftliche Arbeit bei der Wettbewerbsleitung erfragen (Januar 2027).
-- [ ] Formale Vorgaben auf jugend-forscht.de im Original lesen. Wir kennen sie nur aus der Suche: höchstens
-      15 Seiten, Arial oder Times New Roman ab 10 pt, 1,5 Zeilen, PDF bis 30 MB, keine Anlagen.
-- [ ] Klären, wer euch betreut und wie KI-Hilfe angegeben werden muss.
+- [ ] Klären, wer euch betreut. Bis zur Abgabe könnt ihr höchstens zwei Betreuende angeben, sie müssen sich
+      dafür selbst registrieren.
+- [ ] Beim Hochladen alle Hilfen in der Liste angeben, auch die KI: welches Programm, wofür. **Euer
+      Eigenanteil muss klar erkennbar sein, sonst kann die Arbeit ausgeschlossen werden.** Er ist auch das
+      wichtigste Thema im Gespräch mit der Jury.
 - [ ] Größe der Stellwand am Stand erfragen, bevor ihr die Plakate drucken lasst.
+
+Die Formvorgaben sind am 24.12.2026 auf jugend-forscht.de geprüft, die Langfassung hält sie ein: höchstens
+15 Seiten (Titelblatt, Projektüberblick, Inhaltsverzeichnis, Quellen und Unterstützungsleistungen zählen
+nicht), Arial ab 10 pt, 1,5 Zeilen, PDF bis 30 MB, kein Anhang, keine Weblinks im Text. Erlaubt sind Links im
+Quellenverzeichnis und zu eurer eigenen Karte.
 
 ## 2. Langfassung fertig schreiben
 
@@ -29,19 +36,18 @@ Word-Datei die gültige Fassung. Wer weiter mit dem PDF-Skript arbeiten will, ä
 - [ ] 6 „Was wir gelernt haben“ in euren Worten.
 - [ ] Unterstützungsleistungen: Betreuung, Schule, wer womit geholfen hat, wer das Design gemacht hat und
       womit, welche Teile des Textes von euch sind.
-- [ ] Den ganzen Text in eure Sprache umschreiben und den Kasten „Entwurf 2“ löschen. Jeder von euch muss
+- [ ] Den ganzen Text in eure Sprache umschreiben und den Kasten „Entwurf 3“ löschen. Jeder von euch muss
       jeden Satz erklären können.
 - [ ] Danach Seitenzahl und Inhaltsverzeichnis prüfen (in Word: Rechtsklick, „Felder aktualisieren“).
 
 ## 3. Quellen im Original lesen
 
-Diese Angaben stammen aus Suchergebnissen oder Zusammenfassungen. Erst nach dem Lesen darf der Hinweis im
-Text weg.
+Im Original geprüft und mit Seitenzahl eingetragen sind: Reanimationsregister 2025, Leitlinien 2025 (Fassung
+für Laien), Notfallreform im Bundesgesetzblatt, Bundestagsdrucksache 21/6808, Entwurf des
+Gesundheitsministeriums und die Schweizer Studie. Lest sie trotzdem selbst an, die Jury kann danach fragen.
+Diese Angaben kennen wir nur aus Zusammenfassungen. Erst nach dem Lesen darf der Hinweis im Text weg:
 
-- [ ] ERC-Leitlinien 2025: „etwa 10 % je Minute“ (Abschnitt 1.1), mit Seitenzahl.
-- [ ] Bundesgesetzblatt 2026 I Nr. 383, § 133h SGB V: AED-Kataster bis 1. Juli 2028 (1.1).
-- [ ] Entwurf der Medizinprodukte-Betreiberverordnung: 34.000 Geräte (2.2), mit Seitenzahl.
-- [ ] Studien in 2.4: Chan 2013, Sun 2016, Jerjen und Gemperli 2026, ERC 2021, Stieglis 2020, AED-Netz.
+- [ ] Studien in 2.4: Chan 2013, Sun 2016, ERC 2021, Stieglis 2020, AED-Netz.
 - [ ] Preise in 4.6: Vorlage der Stadt Sulzburg lesen und mindestens zwei weitere Preise suchen.
 
 ## 4. Eigene Zählung vor Ort (euer stärkster eigener Beitrag)
@@ -88,6 +94,7 @@ Die KI hat Vorschläge gemacht, entscheiden müsst ihr. Alle Begründungen stehe
 - [ ] Texte durchsehen. Die Druckdateien mit eurer Schule habt ihr als PDF bekommen. Im öffentlichen Code
       steht nur `[Schule]`. Neu erzeugen: `python scripts/build_plakate.py --schule "Name der Schule"`.
 - [ ] In A1 drucken lassen und vorher eine Probe in A4 ansehen.
+- [ ] Laptop mit Karte und Quellcode an den Stand mitnehmen. Die Jury soll den Code ansehen können.
 - [ ] Kurzvortrag üben. Jeder sollte erklären können: Wie rechnet das Programm die Entfernung aus? Warum
       300 m? Wie wählt es neue Orte? Woher wissen wir, dass Daten fehlen? Was hat die KI gemacht und was ihr?
 

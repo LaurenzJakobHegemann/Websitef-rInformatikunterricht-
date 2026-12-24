@@ -1,8 +1,12 @@
-"""Tests for the text handling of scripts/build_druck.py (no browser needed)."""
+"""Tests for scripts/build_druck.py and the finished paper (no browser needed)."""
 
 from __future__ import annotations
 
 import importlib.util
+import re
+import shutil
+import subprocess
+from collections import Counter
 
 import pytest
 
@@ -46,3 +50,16 @@ def test_committed_paper_has_all_sources(druck, capsys):
     _, body = druck.split_front_matter(text)
     druck.number_citations(body)
     assert "Quelle fehlt im Verzeichnis" not in capsys.readouterr().out
+
+
+@pytest.mark.skipif(shutil.which("pdftohtml") is None, reason="braucht poppler")
+def test_paper_keeps_the_prescribed_font_size():
+    """Jugend forscht asks for at least 10 pt; Chromium shrinks pages if something is too wide."""
+    pdf = PROJECT_ROOT / "docs" / "druck" / "langfassung.pdf"
+    command = ["pdftohtml", "-xml", "-zoom", "1", "-i", "-stdout", str(pdf)]
+    xml = subprocess.run(command, capture_output=True, text=True, check=True).stdout
+    size = {k: int(v) for k, v in re.findall(r'<fontspec id="(\d+)" size="(\d+)"', xml)}
+    letters = Counter()
+    for font, text in re.findall(r'<text [^>]*font="(\d+)"[^>]*>(.*?)</text>', xml):
+        letters[size[font]] += len(re.sub(r"<[^>]+>", "", text))
+    assert letters.most_common(1)[0][0] >= 10

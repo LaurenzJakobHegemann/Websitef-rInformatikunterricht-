@@ -10,7 +10,7 @@ cover_foot:
 lang: de
 ---
 
-> **Entwurf 2 vom 24.12.2026, erstellt mit KI-Unterstützung (Claude Code).** Stellen in eckigen
+> **Entwurf 3 vom 24.12.2026, erstellt mit KI-Unterstützung (Claude Code).** Stellen in eckigen
 > Klammern muss das Team ausfüllen oder prüfen, den Text selbst überarbeiten und diesen Kasten vor
 > der Abgabe löschen. Alle Zahlen beruhen auf dem Datenstand 24.12.2026.
 
@@ -68,15 +68,15 @@ In Deutschland werden jedes Jahr mindestens 59.800 Menschen außerhalb eines Kra
 wiederbelebt. Von den genauer ausgewerteten Fällen verließen 10,9 % das Krankenhaus lebend [@register].
 Zwischen Alarm und Eintreffen des ersten Rettungsfahrzeugs vergehen im Mittel 6 Minuten und 40
 Sekunden [@register], und jede Minute ohne Defibrillation senkt die Überlebenswahrscheinlichkeit um etwa
-10 % [@erc25] [Zahl im Original prüfen]. Diese Zeit können nur Menschen in der Nähe überbrücken: mit
+10 % [@erc25]. Diese Zeit können nur Menschen in der Nähe überbrücken: mit
 Herzdruckmassage und mit einem AED, umgangssprachlich Defi.
 
 Ein AED nützt aber nur, wenn er nah genug hängt, wenn jemand weiß, wo er hängt, und wenn er gerade
 zugänglich ist. Ein Gerät in einer Bank, die nachts schließt, hilft um 2 Uhr niemandem. Wie gut
 Deutschland in diesem Sinn versorgt ist, weiß bisher niemand genau, denn ein vollständiges
 Verzeichnis fehlt. Erst die Notfallreform vom Dezember 2026 schreibt ein bundesweites AED-Kataster
-vor, das bis zum 1. Juli 2028 entstehen soll [@gesetz] [im Bundesgesetzblatt prüfen]. Bis dahin muss man
-mit verstreuten und lückenhaften Daten arbeiten. Genau das tun wir, und wir messen dabei auch, wie
+vor. Es soll bis zum 1. Juli 2028 entstehen, vorhandene Geräte müssen bis zum 1. August 2028 gemeldet
+werden [@gesetz]. Bis dahin muss man mit verstreuten und lückenhaften Daten arbeiten. Genau das tun wir, und wir messen dabei auch, wie
 lückenhaft sie sind.
 
 ### 1.2 Fragestellung
@@ -126,9 +126,10 @@ Die größte freie Sammlung ist **OpenStreetMap** (OSM): Freiwillige tragen Defi
 ein, oft mit Öffnungszeiten, Lage und Zugang. Daneben veröffentlichen einzelne Städte und Kreise
 eigene Listen. Andere Verzeichnisse sind nur gegen Gebühr oder über eine Kooperation nutzbar
 (Definetz, DEFI-Map). Wie viele Geräte es wirklich gibt, weiß niemand genau; das
-Bundesgesundheitsministerium ging 2024 von mindestens rund 34.000 im öffentlichen und nicht
-öffentlichen Raum aus [@bmg] [im Original prüfen]. Das ist für unsere Arbeit entscheidend: Wir messen
-die Versorgung mit **bekannten** Geräten, nicht mit allen vorhandenen.
+Bundesgesundheitsministerium ging 2024 von mindestens rund 34.000 aus, davon etwa 60 % im nicht
+öffentlichen Raum [@bmg]. Der Entwurf der Notfallreform rechnete 2026 nur mit 20.000 meldepflichtigen
+Geräten [@bundestag], obwohl allein in OSM schon über 22.000 stehen. Das ist für unsere Arbeit
+entscheidend: Wir messen die Versorgung mit **bekannten** Geräten, nicht mit allen vorhandenen.
 
 ### 2.3 Neue Standorte als Überdeckungsproblem
 
@@ -145,16 +146,17 @@ verringern kann (Submodularität), erreicht es immer mindestens 1 − 1/e ≈ 63
   Sun u. a. berücksichtigten zusätzlich, zu welchen Zeiten die Geräte erreichbar sind [@sun]. Für
   Deutschland sind Orte früherer Herzstillstände nicht frei verfügbar. Wir nutzen stattdessen, wo die
   Menschen wohnen und wie alt sie sind.
-- **Schweiz:** Jerjen und Gemperli werteten ein freiwillig gepflegtes Verzeichnis mit 14.446 Geräten
-  aus. 28,9 % der Bevölkerung wohnen dort höchstens 300 m Luftlinie von einem AED entfernt, der rund um
+- **Schweiz:** Jerjen und Gemperli werteten ein freiwillig gepflegtes Verzeichnis auf Grundlage von
+  OSM mit 14.446 Geräten aus. 28,9 % der Bevölkerung wohnen dort höchstens 300 m Luftlinie von einem AED entfernt, der rund um
   die Uhr zugänglich ist; wären alle Geräte immer zugänglich, wären es 51,6 % [@jerjen].
 - **Leitlinien:** Der Europäische Rat für Wiederbelebung (ERC) empfahl 2021 zwei AED je
   Quadratkilometer [@erc21]. Grundlage ist eine niederländische Studie, nach der eine höhere Dichte die
-  Zeit bis zum ersten Schock nicht weiter verkürzte [@stieglis].
+  Zeit bis zum ersten Schock nicht weiter verkürzte [@stieglis]. Die Leitlinien 2025 empfehlen, AED gut
+  sichtbar, in unverschlossenen Kästen und rund um die Uhr zugänglich aufzuhängen [@erc25].
 - **Düsseldorf:** Das offene Projekt „AED-Netz“ untersucht mit einem ähnlichen Zellenansatz, wo ein AED
   vor dem Rettungsdienst beim Patienten sein kann [@aednetz].
 
-[Alle Angaben in 2.4 stammen aus Suchergebnissen und Zusammenfassungen: im Original lesen.] Eine
+[Im Original lesen: Chan, Sun, ERC 2021, Stieglis und AED-Netz; bisher nur Zusammenfassungen.] Eine
 Auswertung für ganz Deutschland, die auch misst, wie unvollständig die Daten sind, haben wir nicht
 gefunden. Genau dort setzt unsere Arbeit an.
 
@@ -239,10 +241,10 @@ ein bestimmter Anteil aller Geräte eingetragen ist.
 ### 3.8 Umsetzung und Kontrolle
 
 Die Berechnung ist in Python geschrieben (GeoPandas, SciPy), die Karte in TypeScript mit Leaflet. Der
-Code ist öffentlich, die Rechnung für ganz Deutschland dauert etwa eine Minute. Kontrolliert haben
-wir auf vier Wegen:
+Code ist öffentlich, die Rechnung für ganz Deutschland dauert etwa eine Minute. Die Karte läuft unter
+https://defi-luecke01.netlify.app. Kontrolliert haben wir auf vier Wegen:
 
-- Über 160 automatische Tests; das Greedy-Verfahren wird dabei an kleinen Beispielen mit der
+- Über 180 automatische Tests; das Greedy-Verfahren wird dabei an kleinen Beispielen mit der
   vollständigen Suche verglichen.
 - Die Auswertung für den Landkreis und die für Deutschland sind getrennt programmiert und liefern
   für Bernkastel-Wittlich dieselben Werte.
@@ -501,8 +503,9 @@ Als Nächstes wollen wir
    sind (das Auswertungsprogramm dafür ist fertig und getestet),
 2. echte Fußwege statt Luftlinie mal 1,3 berechnen,
 3. die Vorschläge mit Gemeinden, Feuerwehr und Rettungsdienst besprechen und
-4. das geplante AED-Kataster einlesen, sobald es veröffentlicht ist. Dann lässt sich prüfen, wie gut
-   unsere Schätzung der Datenlücke war.
+4. das geplante AED-Kataster einlesen. Laut Gesetz muss es Adresse, Koordinaten und Zugänglichkeit
+   jedes Geräts öffentlich bereitstellen [@gesetz]. Dann lässt sich prüfen, wie gut unsere Schätzung der
+   Datenlücke war.
 
 [**Was wir gelernt haben:** vom Team in eigenen Worten schreiben, konkret und ehrlich.]
 
@@ -513,15 +516,22 @@ Ramshorn-Zimmer, A., Bohn, A. & die teilnehmenden Rettungsdienste (2026): *Öffe
 2025 des Deutschen Reanimationsregisters: Außerklinische Reanimation 2025.*
 www.reanimationsregister.de/berichte.html, gelesen am 24.12.2026. Verwendet: S. 6, 7, 9 bis 15.
 
-[@erc25] European Resuscitation Council (2025): *Leitlinien Reanimation 2025.* [Fassung und Seite
-ergänzen; Aussage „etwa 10 % je Minute“ im Original prüfen.]
+[@erc25] European Resuscitation Council (2025): *The ERC Guidelines 2025 on Resuscitation for
+Everyone* (Fassung der Leitlinien 2025 für Laien), S. 24 und 25.
+https://www.erc.edu/media/p5ymaeej/gl2025_layperson_book_ipdf-v11-e.pdf, gelesen am 24.12.2026.
 
-[@gesetz] Gesetz zur Reform der Notfallversorgung (2026): § 133h SGB V, bundesweites AED-Kataster.
-Bundesgesetzblatt 2026 I Nr. 383. [Fundstelle und Fristen im Original prüfen.]
+[@gesetz] Gesetz zur Reform der Notfallversorgung vom 14. Dezember 2026. *Bundesgesetzblatt* 2026 I
+Nr. 383, S. 26 und 27 (§ 133h SGB V: AED-Kataster) und S. 43 (§ 17a Medizinprodukte-Betreiberverordnung:
+Meldepflicht). https://www.recht.bund.de/bgbl/1/2026/383/regelungstext.pdf, gelesen am 24.12.2026.
 
 [@bmg] Bundesministerium für Gesundheit (2024): *Referentenentwurf zur Neufassung der
-Medizinprodukte-Betreiberverordnung*, Bearbeitungsstand 27.11.2024. [Seite ergänzen, im Original
-prüfen.]
+Medizinprodukte-Betreiberverordnung*, Bearbeitungsstand 27.11.2024, S. 28 und 29.
+https://www.bundesgesundheitsministerium.de/fileadmin/Dateien/3_Downloads/Gesetze_und_Verordnungen/GuV/M/RefE_Neufassung_MPBetreibV_MPAV.pdf,
+gelesen am 24.12.2026.
+
+[@bundestag] Deutscher Bundestag (2026): *Entwurf eines Gesetzes zur Reform der Notfallversorgung*,
+Gesetzentwurf der Bundesregierung, Drucksache 21/6808 vom 01.07.2026, S. 106.
+https://dserver.bundestag.de/btd/21/068/2106808.pdf, gelesen am 24.12.2026.
 
 [@church] Church, R. & ReVelle, C. (1974): The maximal covering location problem. *Papers of the
 Regional Science Association* 32, S. 101–118.
@@ -538,7 +548,7 @@ doi:10.1016/j.jacc.2016.03.609
 
 [@jerjen] Jerjen, S. M. E. & Gemperli, A. (2026): Automated external defibrillator accessibility and
 overcoverage across the urban-rural gradient: a national cross-sectional geospatial analysis. *Swiss
-Medical Weekly* 156:4928. https://smw.ch/index.php/smw/article/view/4928
+Medical Weekly* 156:4928. https://doi.org/10.57187/4928, gelesen am 24.12.2026.
 
 [@erc21] European Resuscitation Council (2021): European Resuscitation Council Guidelines 2021:
 Systems saving lives. *Resuscitation* 161, S. 80–97.
@@ -575,6 +585,8 @@ Zeile „A00–U85: Insgesamt“, erschienen am 09.10.2026.
 
 **Software:** Python mit pandas, GeoPandas, Shapely, SciPy und Matplotlib; TypeScript mit Vite und
 Leaflet; Schriften Barlow und Source Sans 3 (SIL Open Font License).
+
+**Abbildungen:** alle mit unserem Programm aus den genannten Daten erzeugt.
 
 ## Unterstützungsleistungen {.new-page}
 
