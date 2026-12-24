@@ -169,7 +169,7 @@ const tiles = L.tileLayer(TILE_URL, { attribution: TILE_ATTRIBUTION, maxZoom: TI
 // Some hosts (e.g. sandboxed previews) block the basemap: say so instead of a silent grey map.
 tiles.once('tileerror', () => {
   const note = L.DomUtil.create('div', 'de-tilenote');
-  note.textContent = 'Hintergrundkarte hier nicht verfügbar – Flächen, Defis und Raster werden trotzdem angezeigt.';
+  note.textContent = 'Ohne Hintergrundkarte (hier gesperrt)';
   map.getContainer().appendChild(note);
 });
 map.attributionControl.addAttribution('Defis: © OpenStreetMap-Mitwirkende (ODbL) + amtliche Quellen · Zensus 2022 © Destatis · VG250 © GeoBasis-DE/BKG');
@@ -475,6 +475,7 @@ function renderSelected(extra = '') {
 }
 
 function select(p: AreaProps, level: 'land' | 'kreis' | 'gemeinde', fly = true) {
+  if (near.active) closeNear();
   state.selected = p;
   state.selectedLevel = level;
   restyle();
@@ -545,73 +546,294 @@ function renderAbout() {
 
 // ---------------------------------------------------------------- my location
 
-function nearestAeds(lat: number, lon: number, n = 3) {
-  const bit = ['all', 'night_strict', 'night_optimistic', 'all_sources'].indexOf(state.scenario);
-  const cand: { r: AedRow; d: number }[] = [];
-  const dLat = 0.05;
-  for (const r of aedRows) {
-    if (!((r[3] >> 3) & 1)) continue; // public sites only
-    if (Math.abs(r[1] - lat) > dLat * 4) continue;
-    cand.push({ r, d: haversineM(lat, lon, r[1], r[0]) });
-  }
-  cand.sort((a, b) => a.d - b.d);
-  return cand.slice(0, n).map((c) => ({ ...c, counts: !!((c.r[3] >> bit) & 1) }));
+const N_NEAR = 10;
+const ARRIVED_M = 20;
+
+interface Near {
+  r: AedRow;
+  d: number;
+  counts: boolean;
 }
 
-async function locate(lat: number, lon: number, label: string) {
-  youLayer.clearLayers();
-  L.circleMarker([lat, lon], { pane: 'points', radius: 9, color: '#fff', weight: 3, fillColor: '#1565c0', fillOpacity: 1 })
-    .bindTooltip(label)
-    .addTo(youLayer);
-  const kreis = findArea(kreise, lat, lon);
-  if (!kreis) {
-    $('info').innerHTML = `<p>Dieser Ort liegt außerhalb Deutschlands bzw. außerhalb der ausgewerteten Daten.</p>`;
-    return;
+function nearestAeds(lat: number, lon: number, n = N_NEAR): Near[] {
+  const bit = ['all', 'night_strict', 'night_optimistic', 'all_sources'].indexOf(state.scenario);
+  const cosLat = Math.cos((lat * Math.PI) / 180);
+  // cheap planar pre-sort over all sites, exact distance for the closest ones
+  const rough: { r: AedRow; q: number }[] = [];
+  for (const r of aedRows) {
+    if (!((r[3] >> 3) & 1)) continue; // public sites only
+    const dy = r[1] - lat;
+    const dx = (r[0] - lon) * cosLat;
+    rough.push({ r, q: dx * dx + dy * dy });
   }
-  const geo = await ensureGemeinden(kreis.properties.ags.slice(0, 2));
-  const gem = findArea(geo, lat, lon);
-  const near = nearestAeds(lat, lon);
-  const detour = meta.detour_factor;
-  near.forEach((n) =>
+  rough.sort((a, b) => a.q - b.q);
+  return rough
+    .slice(0, n * 3)
+    .map(({ r }) => ({ r, d: haversineM(lat, lon, r[1], r[0]), counts: !!((r[3] >> bit) & 1) }))
+    .sort((a, b) => a.d - b.d)
+    .slice(0, n);
+}
+
+function bearingDeg(lat1: number, lon1: number, lat2: number, lon2: number): number {
+  const rad = Math.PI / 180;
+  const y = Math.sin((lon2 - lon1) * rad) * Math.cos(lat2 * rad);
+  const x =
+    Math.cos(lat1 * rad) * Math.sin(lat2 * rad) -
+    Math.sin(lat1 * rad) * Math.cos(lat2 * rad) * Math.cos((lon2 - lon1) * rad);
+  return ((Math.atan2(y, x) / rad) + 360) % 360;
+}
+const COMPASS = ['Norden', 'Nordosten', 'Osten', 'Südosten', 'Süden', 'Südwesten', 'Westen', 'Nordwesten'];
+const compassWord = (b: number) => COMPASS[Math.round(b / 45) % 8];
+const walkMin = (straight: number) => Math.max(1, Math.round((straight * meta.detour_factor) / WALK_M_PER_MIN));
+
+function navLinks(fromLat: number, fromLon: number, r: AedRow) {
+  const to = `${r[1].toFixed(6)},${r[0].toFixed(6)}`;
+  const from = `${fromLat.toFixed(6)},${fromLon.toFixed(6)}`;
+  return {
+    google: `https://www.google.com/maps/dir/?api=1&origin=${from}&destination=${to}&travelmode=walking`,
+    apple: `https://maps.apple.com/?saddr=${from}&daddr=${to}&dirflg=w`,
+    osm: `https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=${encodeURIComponent(`${from};${to}`)}`,
+  };
+}
+const isApple = () => /iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent) && 'ontouchend' in document;
+
+const near = {
+  active: false,
+  lat: 0,
+  lon: 0,
+  fromGps: false,
+  list: [] as Near[],
+  sel: -1,
+  area: null as { p: AreaProps; level: 'kreis' | 'gemeinde' } | null,
+  watch: null as number | null,
+  heading: null as number | null,
+};
+const nearLayer = L.layerGroup().addTo(map);
+
+function drawNearMarkers() {
+  nearLayer.clearLayers();
+  youLayer.clearLayers();
+  L.circleMarker([near.lat, near.lon], { pane: 'points', radius: 9, color: '#fff', weight: 3, fillColor: '#1565c0', fillOpacity: 1 })
+    .bindTooltip(near.fromGps ? 'Dein Standort' : 'Gewählter Ort')
+    .addTo(youLayer);
+  if (near.sel >= 0) {
+    const t = near.list[near.sel].r;
     L.polyline(
       [
-        [lat, lon],
-        [n.r[1], n.r[0]],
+        [near.lat, near.lon],
+        [t[1], t[0]],
       ],
-      { pane: 'points', color: '#1565c0', weight: 2, dashArray: '4 6' },
-    ).addTo(youLayer),
+      { pane: 'points', color: '#1565c0', weight: 3, dashArray: '6 8' },
+    ).addTo(youLayer);
+  }
+  near.list.forEach((n, i) => {
+    const m = L.marker([n.r[1], n.r[0]], {
+      pane: 'points',
+      zIndexOffset: i === near.sel ? 1000 : 0,
+      icon: L.divIcon({
+        className: 'nb-pin' + (i === near.sel ? ' sel' : ''),
+        html: `<span style="--c:${AVAIL_COLOR[n.r[4]]}">${i + 1}</span>`,
+        iconSize: [30, 30],
+      }),
+      title: `${i + 1}: ${n.r[5] || 'Defibrillator'}`,
+    });
+    m.on('click', () => selectNear(i, true));
+    m.addTo(nearLayer);
+  });
+}
+
+function nearItem(n: Near, i: number): string {
+  const sel = i === near.sel;
+  const head = `<button type="button" class="nb-item${sel ? ' sel' : ''}" data-i="${i}" aria-expanded="${sel}">
+      <span class="nb-num" style="--c:${AVAIL_COLOR[n.r[4]]}">${i + 1}</span>
+      <span class="nb-main"><b>${esc(n.r[5] || 'Defibrillator')}</b>
+        <span class="nb-chip" style="--c:${AVAIL_COLOR[n.r[4]]}">${AVAIL[n.r[4]]}</span></span>
+      <span class="nb-dist"><b>${fmtM(n.d)}</b><small>ca. ${walkMin(n.d)} min</small></span>
+    </button>`;
+  if (!sel) return `<li>${head}</li>`;
+  const l = navLinks(near.lat, near.lon, n.r);
+  const primary = isApple() ? l.apple : l.google;
+  const s = meta.sources[n.r[2]];
+  const details = [
+    n.r[6] ? `Öffnungszeiten: ${esc(n.r[6])}` : 'Öffnungszeiten: nicht angegeben',
+    n.r[7] ? `Zugang: ${esc(n.r[7])}` : '',
+    n.r[10] === 'no' ? 'draußen' : n.r[10] === 'yes' ? 'innen' : '',
+    n.r[9] ? `Betreiber: ${esc(n.r[9])}` : '',
+    `Quelle: ${esc(s?.name ?? '')}`,
+  ].filter(Boolean);
+  const warn =
+    n.r[4] === 2 ? '' : `<p class="nb-warn">${n.r[4] === 1 ? 'Nur zu bestimmten Zeiten zugänglich.' : 'Ob und wann er zugänglich ist, ist nicht bekannt.'}</p>`;
+  return `<li>${head}
+    <div class="nb-detail">
+      ${warn}
+      <a class="nb-go" href="${esc(primary)}" target="_blank" rel="noopener noreferrer">Navigation starten <small>(${isApple() ? 'Apple Karten' : 'Google Maps'}, zu Fuß)</small></a>
+      <div class="nb-actions">
+        <button type="button" class="nb-btn" id="btn-live">${near.watch != null ? 'Live-Richtung beenden' : 'Live-Richtung (Kompass)'}</button>
+        <button type="button" class="nb-btn" id="btn-show">Auf Karte zeigen</button>
+      </div>
+      <div id="live" class="nb-live" ${near.watch != null ? '' : 'hidden'}></div>
+      <p class="nb-alt">Andere App: <a href="${esc(l.google)}" target="_blank" rel="noopener noreferrer">Google Maps</a> · <a href="${esc(l.apple)}" target="_blank" rel="noopener noreferrer">Apple Karten</a> · <a href="${esc(l.osm)}" target="_blank" rel="noopener noreferrer">OpenStreetMap</a></p>
+      <p class="nb-meta">${details.join(' · ')}</p>
+    </div></li>`;
+}
+
+function renderNear() {
+  const a = near.area;
+  $('info').innerHTML = `
+    <div class="nb">
+      <div class="nb-112"><a href="tel:112">Notruf 112</a><span>Im Notfall zuerst anrufen und mit der Herzdruckmassage beginnen. Eine zweite Person holt den Defi.</span></div>
+      <div class="nb-head">
+        <h2>Defis in deiner Nähe</h2>
+        <button type="button" class="nb-close" id="btn-near-close" aria-label="Liste schließen">✕</button>
+      </div>
+      <p class="de-hint">${near.fromGps ? 'Ab deinem Standort' : 'Ab dem gewählten Ort'} · Luftlinie, Fußweg geschätzt (× ${String(meta.detour_factor).replace('.', ',')}, 5 km/h) · Daten unvollständig</p>
+      ${near.list.length ? `<ol class="nb-list">${near.list.map(nearItem).join('')}</ol>` : '<p>Keine öffentlichen Defis in den Daten gefunden.</p>'}
+      ${a ? `<button type="button" class="nb-area" id="btn-near-area">Wie gut ist ${esc(a.p.name)} versorgt? <b>${fmtPct(rateOf(a.p))}</b> in ${meta.radii_m[state.radiusIdx]} m →</button>` : ''}
+      <p class="de-hint">Fehlt ein Defi? Eintragen in <a href="https://www.openstreetmap.org" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> – dann erscheint er beim nächsten Update.</p>
+    </div>`;
+  $('info').querySelectorAll<HTMLButtonElement>('.nb-item').forEach((b) =>
+    b.addEventListener('click', () => selectNear(+b.dataset.i!, false)),
   );
-  const list = near.length
-    ? `<ol class="de-near">${near
-        .map((n) => {
-          const walk = n.d * detour;
-          const route = `https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=${encodeURIComponent(`${lat.toFixed(5)},${lon.toFixed(5)};${n.r[1].toFixed(5)},${n.r[0].toFixed(5)}`)}`;
-          return `<li><b>${esc(n.r[5] || 'Defibrillator')}</b><br>
-            ${fmtM(n.d)} Luftlinie · ca. ${Math.max(1, Math.round(walk / WALK_M_PER_MIN))} min zu Fuß
-            <span class="de-pop-av" style="--c:${AVAIL_COLOR[n.r[4]]}">${AVAIL[n.r[4]]}</span>
-            ${n.r[6] ? `<br><small>${esc(n.r[6])}</small>` : ''}
-            <br><button type="button" class="de-link" data-goto data-lat="${n.r[1]}" data-lon="${n.r[0]}">auf Karte zeigen</button> ·
-            <a href="${esc(route)}" target="_blank" rel="noopener noreferrer">Fußweg (OSM)</a></li>`;
-        })
-        .join('')}</ol>`
-    : '<p>Kein öffentlicher Defi in der Nähe in den Daten.</p>';
-  const extra = `<div class="de-you"><div class="de-112">Notfall? Zuerst <a href="tel:112">112</a> anrufen.</div>
-    <h3>Nächste Defis bei dir</h3>${list}
-    <p class="de-hint">Nur Hinweis, kein Notfall-Routing. Zugang und Öffnungszeiten können abweichen.</p></div>`;
-  state.selected = (gem ?? kreis).properties;
-  state.selectedLevel = gem ? 'gemeinde' : 'kreis';
-  restyle();
-  buildRecs();
-  renderSelected(extra);
-  openPanel();
-  // show the position and the nearest sites in the part of the map the panel does not cover
-  const pts: L.LatLngExpression[] = [[lat, lon], ...near.slice(0, 2).map((n) => [n.r[1], n.r[0]] as L.LatLngExpression)];
-  map.flyToBounds(L.latLngBounds(pts).pad(0.15), {
+  $('btn-near-close').addEventListener('click', closeNear);
+  if (a) $('btn-near-area').addEventListener('click', () => {
+    const area = a;
+    closeNear();
+    select(area.p, area.level);
+  });
+  document.getElementById('btn-show')?.addEventListener('click', () => {
+    const t = near.list[near.sel].r;
+    if (window.innerWidth < 900) $('panel').classList.add('collapsed');
+    setTimeout(() => map.flyTo([t[1], t[0]], 18), 220);
+  });
+  document.getElementById('btn-live')?.addEventListener('click', toggleLive);
+  if (near.watch != null) updateLive();
+}
+
+function frameNear(indices: number[]) {
+  const pts: L.LatLngExpression[] = [[near.lat, near.lon], ...indices.map((i) => [near.list[i].r[1], near.list[i].r[0]] as L.LatLngExpression)];
+  map.flyToBounds(L.latLngBounds(pts).pad(0.2), {
     paddingTopLeft: [24, 70],
     paddingBottomRight: [24, coveredBottom() + 24],
-    maxZoom: 16,
+    maxZoom: 17,
   });
-  document.querySelector('.de-you')?.scrollIntoView({ block: 'start', behavior: 'smooth' });
+}
+
+function selectNear(i: number, fromMap: boolean) {
+  near.sel = near.sel === i && !fromMap ? -1 : i;
+  if (near.sel < 0) stopLive();
+  drawNearMarkers();
+  renderNear();
+  openPanel();
+  if (near.sel >= 0) {
+    frameNear([near.sel]);
+    document.querySelector('.nb-item.sel')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+}
+
+async function locate(lat: number, lon: number, fromGps: boolean) {
+  stopLive();
+  Object.assign(near, { active: true, lat, lon, fromGps, sel: -1, area: null });
+  near.list = nearestAeds(lat, lon);
+  document.body.classList.add('near-mode');
+  $('handle-label').textContent = 'Defis in deiner Nähe';
+  recLayer.clearLayers();
+  drawNearMarkers();
+  renderNear();
+  openPanel();
+  frameNear(near.list.slice(0, 3).map((_, i) => i));
+  $('panel-body').scrollTop = 0;
+  // municipality for the "how well supplied" link (needs the state file, loaded lazily)
+  const kreis = findArea(kreise, lat, lon);
+  if (kreis) {
+    const gem = findArea(await ensureGemeinden(kreis.properties.ags.slice(0, 2)), lat, lon);
+    near.area = gem ? { p: gem.properties, level: 'gemeinde' } : { p: kreis.properties, level: 'kreis' };
+    if (near.active) renderNear();
+  }
+}
+
+function closeNear() {
+  stopLive();
+  near.active = false;
+  nearLayer.clearLayers();
+  youLayer.clearLayers();
+  document.body.classList.remove('near-mode');
+  $('handle-label').textContent = 'Übersicht und Einstellungen';
+  state.selected ? renderSelected() : renderOverview();
+  buildRecs();
+}
+
+// ---- live direction: GPS position + compass, no routing (straight-line arrow)
+
+function onOrientation(e: DeviceOrientationEvent) {
+  const ios = (e as DeviceOrientationEvent & { webkitCompassHeading?: number }).webkitCompassHeading;
+  if (typeof ios === 'number') near.heading = ios;
+  else if (e.absolute && e.alpha != null) near.heading = (360 - e.alpha) % 360;
+  updateLive();
+}
+
+async function toggleLive() {
+  if (near.watch != null) {
+    stopLive();
+    renderNear();
+    return;
+  }
+  if (!('geolocation' in navigator)) return;
+  const Ori = window.DeviceOrientationEvent as unknown as { requestPermission?: () => Promise<string> };
+  if (typeof Ori?.requestPermission === 'function') {
+    try {
+      await Ori.requestPermission();
+    } catch {
+      /* compass refused: arrow is shown relative to north */
+    }
+  }
+  window.addEventListener('deviceorientationabsolute', onOrientation as EventListener);
+  window.addEventListener('deviceorientation', onOrientation as EventListener);
+  near.watch = navigator.geolocation.watchPosition(
+    (pos) => {
+      near.lat = pos.coords.latitude;
+      near.lon = pos.coords.longitude;
+      near.fromGps = true;
+      const t = near.list[near.sel];
+      if (t) t.d = haversineM(near.lat, near.lon, t.r[1], t.r[0]);
+      drawNearMarkers();
+      updateLive();
+      if (t) map.panTo([near.lat, near.lon], { animate: true });
+    },
+    () => {
+      stopLive();
+      const el = document.getElementById('live');
+      if (el) {
+        el.hidden = false;
+        el.innerHTML = '<p class="nb-warn">Live-Richtung braucht die Standortfreigabe. Bitte im Browser erlauben.</p>';
+      }
+    },
+    { enableHighAccuracy: true, maximumAge: 2000, timeout: 20000 },
+  );
+  renderNear();
+}
+
+function stopLive() {
+  if (near.watch != null) navigator.geolocation.clearWatch(near.watch);
+  near.watch = null;
+  near.heading = null;
+  window.removeEventListener('deviceorientationabsolute', onOrientation as EventListener);
+  window.removeEventListener('deviceorientation', onOrientation as EventListener);
+}
+
+function updateLive() {
+  const el = document.getElementById('live');
+  const t = near.list[near.sel];
+  if (!el || !t || near.watch == null) return;
+  const d = haversineM(near.lat, near.lon, t.r[1], t.r[0]);
+  const b = bearingDeg(near.lat, near.lon, t.r[1], t.r[0]);
+  const rel = near.heading == null ? b : (b - near.heading + 360) % 360;
+  el.hidden = false;
+  el.innerHTML =
+    d <= ARRIVED_M
+      ? `<p class="nb-arrived">Du bist da. Laut Eintrag: ${esc(t.r[5] || 'Defibrillator')}</p>`
+      : `<svg class="nb-arrow" viewBox="0 0 64 64" style="transform:rotate(${rel.toFixed(0)}deg)" aria-hidden="true"><path d="M32 4 L54 56 L32 44 L10 56 Z" fill="currentColor"/></svg>
+         <div class="nb-live-txt"><b>${fmtM(d)}</b> Luftlinie Richtung ${compassWord(b)}<br>
+         <small>${near.heading == null ? 'Pfeil zeigt nach Norden ausgerichtet (kein Kompass). ' : 'Pfeil zeigt in Gehrichtung. '}Der echte Weg kann länger sein – für Straßen „Navigation starten“.</small></div>`;
 }
 
 /** Height of the map that the bottom sheet covers (mobile only). */
@@ -636,7 +858,7 @@ function setupLocate() {
       (pos) => {
         btn.disabled = false;
         btn.classList.remove('busy');
-        void locate(pos.coords.latitude, pos.coords.longitude, 'Dein Standort');
+        void locate(pos.coords.latitude, pos.coords.longitude, true);
       },
       (err) => {
         btn.disabled = false;
@@ -651,7 +873,7 @@ function setupLocate() {
       { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 },
     );
   });
-  map.on('contextmenu', (e: L.LeafletMouseEvent) => void locate(e.latlng.lat, e.latlng.lng, 'Gewählter Ort'));
+  map.on('contextmenu', (e: L.LeafletMouseEvent) => void locate(e.latlng.lat, e.latlng.lng, false));
 }
 
 // ---------------------------------------------------------------- panel toggle (mobile)
@@ -738,6 +960,10 @@ async function init() {
   renderOverview();
   renderAbout();
   setupPanel();
+  if (window.innerWidth < 900) {
+    $('panel').classList.add('collapsed');
+    $('panel-toggle').setAttribute('aria-expanded', 'false');
+  }
   setupLocate();
   setupSearch();
 
