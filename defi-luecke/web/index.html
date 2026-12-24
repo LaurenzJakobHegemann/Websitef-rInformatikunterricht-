@@ -60,7 +60,9 @@
             <fieldset class="layers">
               <legend>Ebenen</legend>
               <label class="chk"><input type="checkbox" id="chk-aeds" checked />
-                <span class="sym sym-aed" aria-hidden="true"></span> AED-Standorte</label>
+                <span class="sym sym-aed" aria-hidden="true"></span> AED-Standorte (OpenStreetMap)</label>
+              <label class="chk" id="ext-row" hidden><input type="checkbox" id="chk-ext" checked />
+                <span class="sym sym-ext" aria-hidden="true"></span> Weitere Quellen (<span id="ext-count">0</span>)</label>
               <label class="chk"><input type="checkbox" id="chk-gaps" />
                 <span class="sym sym-gap" aria-hidden="true"></span> Lücken (bewohnte, nicht abgedeckte Zellen)</label>
               <label class="chk"><input type="checkbox" id="chk-rec" />
@@ -196,6 +198,7 @@
           <li>Die Bevölkerungsdaten stammen vom Zensus-Stichtag 15.05.2022; kleine Zellwerte sind durch ein Geheimhaltungsverfahren verändert.</li>
           <li>Abgebildet wird nur die Wohnbevölkerung, nicht Arbeitsplätze, Veranstaltungen oder Tourismus.</li>
           <li>Luftlinie mal Umwegfaktor ist eine Näherung; Steigungen und Barrieren fehlen.</li>
+          <li>Zusätzlich zu OpenStreetMap können AEDs aus weiteren Quellen (z. B. kommunalen Listen) angezeigt werden. Diese Angaben sind nicht unabhängig geprüft, haben meist keine Öffnungszeiten und werden getrennt gekennzeichnet; ob sie in der Abdeckung mitgezählt werden, steht oben bei den Datenquellen.</li>
           <li>Ob ein Gerät funktionsbereit ist, lässt sich aus den Daten nicht ablesen.</li>
           <li>Das Werkzeug ersetzt keine fachliche Planung durch Rettungsdienst oder Kommune.</li>
           <li>„Defis in der Nähe“ rechnet mit Luftlinie mal Umwegfaktor, nicht mit dem echten Fußweg, und kennt nur eingetragene Geräte. Es ist eine Information, keine Notfall-Navigation.</li>

@@ -251,7 +251,13 @@ def _scenario_flags(aeds: gpd.GeoDataFrame, excluded: tuple[str, ...]) -> list[l
     """Scenario filter from docs/schnittstellen.md, evaluated per AED."""
     result: list[list[str]] = []
     for _, row in aeds.iterrows():
-        public = bool(row.get("is_public", True))
+        counted = row.get("in_coverage", True)
+        counted = (
+            True
+            if counted is None or (isinstance(counted, float) and math.isnan(counted))
+            else bool(counted)
+        )
+        public = bool(row.get("is_public", True)) and counted
         strict = public and row.get("access_class") == "24/7"
         indoor = str(row.get("indoor") or "").strip().lower()
         hours = row.get("opening_hours")
@@ -298,6 +304,8 @@ def _aeds_geojson(aeds: gpd.GeoDataFrame, excluded: tuple[str, ...]) -> dict[str
             "osm_id": int(osm_id) if osm_id is not None and is_osm else None,
             "osm_url": url,
             "source": _clean(row.get("source")) or "OpenStreetMap",
+            "source_url": _clean(row.get("source_url")),
+            "in_coverage": bool(_clean(row.get("in_coverage")) in (None, True, 1)),
             "access_class": row["access_class"],
             "is_public": bool(row["is_public"]),
             "in_region": bool(row.get("in_region", True)),
@@ -581,7 +589,9 @@ def export_region(
     gaps = _write_gaps(region_dir, cells, _cell_distances(cc, tuple(scenarios)), radii, scenarios)
 
     # AED statistics: public AEDs inside the district (the ones counted in scenario "all").
-    inside = aeds[aeds.get("in_region", True) & aeds["is_public"].astype(bool)]
+    counted = aeds["in_coverage"].fillna(True).astype(bool) if "in_coverage" in aeds else True
+    inside = aeds[aeds.get("in_region", True) & aeds["is_public"].astype(bool) & counted]
+    external_sources = _external_sources(aeds, report)
     by_class = {
         c: int((inside["access_class"] == c).sum()) for c in ("24/7", "restricted", "unknown")
     }
@@ -623,6 +633,7 @@ def export_region(
             "share_access_unknown": (by_class["unknown"] / total_public) if total_public else None,
             "total_in_file": int(len(aeds)),
         },
+        "external_sources": external_sources,
         "bbox": [minx, miny, maxx, maxy],
         "gaps": gaps,
         "generated_at": generated_at or datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -630,6 +641,38 @@ def export_region(
     _write_json(region_dir / "meta.json", meta)
     _write_regions_index(out_root)
     return region_dir
+
+
+def _external_sources(aeds: gpd.GeoDataFrame, report: dict[str, Any]) -> list[dict[str, Any]]:
+    """One entry per non-OSM source: AEDs shown, whether counted, metadata from the report."""
+    if "source" not in aeds.columns:
+        return []
+    info = report.get("extra_sources") or {}
+    by_file = {m.get("file"): m for m in info.get("sources") or [] if m.get("file")}
+    dropped = info.get("already_in_osm") or []
+    out = []
+    for name, grp in aeds[aeds["source"] != "OpenStreetMap"].groupby("source", sort=True):
+        files = grp["source_file"].dropna().unique() if "source_file" in grp else []
+        m = next((by_file[f] for f in files if f in by_file), {})
+        counted = (
+            bool(grp["in_coverage"].fillna(True).astype(bool).all())
+            if "in_coverage" in grp
+            else True
+        )
+        out.append(
+            {
+                "key": str(name),
+                "name": str(name),
+                "count": int(len(grp)),
+                "already_in_osm": sum(1 for d in dropped if d.get("source") == name),
+                "in_coverage": counted,
+                "license": _clean(m.get("license")),
+                "license_status": _clean(m.get("license_status")),
+                "url": _clean(m.get("source_url")),
+                "retrieved_date": _clean(m.get("retrieved_date")),
+            }
+        )
+    return out
 
 
 def _write_regions_index(out_root: Path) -> None:

@@ -30,6 +30,9 @@ osm:
   extra_sources:
     enabled: true
     dedupe_distance_m: 50
+    # false: shown in the web app but not counted in coverage/optimisation (team decision
+    # 2026-12-23: sources unchecked, licence unclear). Set true once checked.
+    count_in_coverage: false
 
 census:
   zip_url: "https://www.destatis.de/static/DE/zensus/gitterdaten/Zensus2022_Bevoelkerungszahl.zip"

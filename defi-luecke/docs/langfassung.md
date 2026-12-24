@@ -187,8 +187,13 @@ Eigene Funde und Listen (etwa von Gemeinden oder Betreibern) kann das Team als T
 (CSV mit Breitengrad, Längengrad, Quelle und optional Öffnungszeiten) ablegen. Das Programm
 übernimmt nur Zeilen mit gültigen Koordinaten. Liegt ein Standort höchstens 50 m neben einem
 OSM-AED, gilt er als dasselbe Gerät und wird nicht doppelt gezählt. Jeder AED behält seine
-Quelle. [Stand 23.12.2026: Die Liste von Jonathan ist noch nicht eingelesen; Ergebnisse danach
-neu berechnen.]
+Quelle.
+
+Als erste zusätzliche Quelle haben wir die öffentliche AED-Liste der Verbandsgemeinde
+Traben-Trarbach aufbereitet (16 Standorte, Stand 19.12.2026). 4 davon standen schon in OSM,
+**12 waren neu**. Weil die Liste keine Öffnungszeiten enthält, nicht unabhängig geprüft ist und
+ihre Lizenz noch geklärt werden muss, zeigen wir diese Geräte in der Karte an, rechnen sie aber
+für die Hauptergebnisse noch nicht mit (siehe Abschnitt 3.6).
 
 ### 2.7 Standortoptimierung
 
@@ -319,8 +324,15 @@ Deshalb müssen wir den Radius gut begründen.
 
 ### 3.6 Datenqualität (Erhebung vor Ort)
 
-[Ergebnisse der Erhebung eintragen: Teilgebiete, Zahl der gefundenen AEDs, Recall und
-Precision mit Konfidenzintervall, ggf. Chapman-Schätzung. Noch keine Daten vorhanden.]
+Ein erster Hinweis auf die Datenlücke kommt aus der Liste der Verbandsgemeinde
+Traben-Trarbach: Von den 16 dort genannten Geräten standen nur 4 in OpenStreetMap. Würde man
+die 12 fehlenden mitzählen, stiege die Abdeckung (300 m, tagsüber) in der Verbandsgemeinde von
+**7,8 % auf 23,6 %** und im ganzen Kreis von 9,9 % auf 12,3 %. Für diese Verbandsgemeinde
+entspricht das einem Recall von OSM von nur 4 von 16 (25 %), wenn die Liste vollständig und
+richtig ist.
+
+[Ergebnisse der eigenen Erhebung eintragen: Teilgebiete, Zahl der gefundenen AEDs, Recall und
+Precision mit Konfidenzintervall, ggf. Chapman-Schätzung.]
 
 ---
 

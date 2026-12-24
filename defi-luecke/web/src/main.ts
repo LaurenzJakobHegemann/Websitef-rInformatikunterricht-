@@ -13,6 +13,7 @@ import {
   fmtMeters,
   fmtPct,
   h,
+  safeHttpUrl,
   safeOsmUrl,
   scenarioLabel,
   scenarioShort,
@@ -35,7 +36,7 @@ interface State {
   variant: string;
   k: number;
   selected: string | null; // municipality AGS
-  layers: { aeds: boolean; gaps: boolean; rec: boolean };
+  layers: { aeds: boolean; ext: boolean; gaps: boolean; rec: boolean };
 }
 const state: State = {
   data: null,
@@ -44,7 +45,7 @@ const state: State = {
   variant: 'A',
   k: 5,
   selected: null,
-  layers: { aeds: true, gaps: false, rec: false },
+  layers: { aeds: true, ext: true, gaps: false, rec: false },
 };
 
 // -------------------------------------------------------------------- map
@@ -60,6 +61,9 @@ map.attributionControl.setPrefix(
 let muniLayer: L.GeoJSON | null = null;
 const muniById = new Map<string, L.Path>();
 const aedLayer = L.layerGroup();
+const extLayer = L.layerGroup();
+const isExternal = (p: AedProps): boolean =>
+  !!p.source && p.source !== 'OpenStreetMap' && p.source !== 'osm';
 const aedMarkers: { marker: L.Marker; props: AedProps; lat: number; lon: number }[] = [];
 const gapsLayer = L.layerGroup();
 const recLayer = L.layerGroup();
@@ -181,6 +185,19 @@ function renderAedStat(): void {
     fmtInt(s.by_access_class.restricted),
     '.',
   );
+  const ext = state.data?.meta.external_sources ?? [];
+  const extCount = ext.reduce((a, e) => a + e.count, 0);
+  if (extCount > 0) {
+    const counted = ext.every((e) => e.in_coverage);
+    el.append(
+      h('br'),
+      h(
+        'span',
+        { class: 'hint' },
+        `Zusätzlich ${fmtInt(extCount)} AEDs aus weiteren Quellen (nicht in OpenStreetMap), Zugang unbekannt; ${counted ? 'in der Abdeckung mitgezählt' : 'noch nicht in der Abdeckungsberechnung enthalten'}.`,
+      ),
+    );
+  }
 }
 
 function styleFor(feature: GeoJSON.Feature | undefined): L.PathOptions {
@@ -241,7 +258,13 @@ function buildMunicipalities(): void {
 }
 
 function aedIcon(p: AedProps): L.DivIcon {
-  const cls = p.access_class === '24/7' ? 'a247' : p.access_class === 'restricted' ? 'ares' : 'aunk';
+  const cls = isExternal(p)
+    ? 'aext'
+    : p.access_class === '24/7'
+      ? 'a247'
+      : p.access_class === 'restricted'
+        ? 'ares'
+        : 'aunk';
   return L.divIcon({
     className: `aed-icon ${cls}`,
     html: '<span></span>',
@@ -261,6 +284,9 @@ function aedPopup(p: AedProps): HTMLElement {
   if (p.operator) rows.push(['Betreiber', p.operator]);
   if (p.description) rows.push(['Beschreibung', p.description]);
   rows.push(['Quelle', p.source ?? 'OpenStreetMap']);
+  const external = isExternal(p);
+  const srcUrl = external ? safeHttpUrl(p.source_url) : null;
+  const extMeta = data?.meta.external_sources?.find((e) => e.key === p.source);
   const checked = p.check_date ?? p.survey_date;
   if (checked) rows.push(['Zuletzt geprüft (OSM)', fmtDate(checked)]);
   const dl = h('dl', { class: 'kv' });
@@ -272,35 +298,49 @@ function aedPopup(p: AedProps): HTMLElement {
     dl,
     !p.is_public && h('p', { class: 'hint' }, 'Nicht öffentlich zugänglich – wird in keinem Szenario gezählt.'),
     !p.in_region && h('p', { class: 'hint' }, 'Liegt im Pufferbereich außerhalb der Region.'),
-    h('p', { class: 'hint' }, `Datenstand: ${fmtDate(data?.meta.snapshot_date)}`),
+    external &&
+      h(
+        'p',
+        { class: 'hint' },
+        `Weitere Quelle, nicht in OpenStreetMap. Angaben nicht unabhängig geprüft${p.in_coverage === false ? ' und nicht in der Abdeckungsberechnung enthalten' : ''}.`,
+      ),
+    h(
+      'p',
+      { class: 'hint' },
+      `Datenstand: ${fmtDate(external ? (extMeta?.retrieved_date ?? data?.meta.snapshot_date) : data?.meta.snapshot_date)}`,
+    ),
     p.osm_url
       ? h(
           'a',
           { href: safeOsmUrl(p.osm_url, p.osm_id), target: '_blank', rel: 'noopener noreferrer' },
           'Objekt in OpenStreetMap ansehen',
         )
-      : h('p', { class: 'hint' }, 'Vom Team erfasst, noch nicht in OpenStreetMap.'),
+      : srcUrl
+        ? h('a', { href: srcUrl, target: '_blank', rel: 'noopener noreferrer' }, 'Quelle ansehen')
+        : h('p', { class: 'hint' }, 'Vom Team erfasst, noch nicht in OpenStreetMap.'),
   );
 }
 
 function buildAeds(): void {
   aedLayer.clearLayers();
+  extLayer.clearLayers();
   aedMarkers.length = 0;
   for (const f of state.data?.aeds.features ?? []) {
     if (f.geometry.type !== 'Point') continue;
     const p = f.properties as AedProps;
     const [lon, lat] = f.geometry.coordinates;
-    const title = `AED, Zugang ${ACCESS_LABEL[p.access_class] ?? p.access_class}${p.defibrillator_location ? ': ' + p.defibrillator_location : ''}`;
+    const title = `${isExternal(p) ? 'AED aus weiterer Quelle' : 'AED'}, Zugang ${ACCESS_LABEL[p.access_class] ?? p.access_class}${p.defibrillator_location ? ': ' + p.defibrillator_location : ''}`;
     const marker = L.marker([lat, lon], { icon: aedIcon(p), title, alt: title, keyboard: true });
     marker.bindPopup(() => aedPopup(p), { maxWidth: 300 });
-    aedLayer.addLayer(marker);
+    (isExternal(p) ? extLayer : aedLayer).addLayer(marker);
     aedMarkers.push({ marker, props: p, lat, lon });
   }
 }
 
 function refreshAeds(): void {
   for (const { marker, props } of aedMarkers) {
-    marker.setOpacity(props.scenarios.includes(state.scenario) ? 1 : 0.35);
+    // Extra sources are display-only by default; their own layer and popup explain that.
+    marker.setOpacity(isExternal(props) || props.scenarios.includes(state.scenario) ? 1 : 0.35);
   }
 }
 
@@ -610,6 +650,7 @@ function syncLayerVisibility(): void {
     if (!on && map.hasLayer(layer)) layer.remove();
   };
   set(aedLayer, state.layers.aeds);
+  set(extLayer, state.layers.ext);
   set(gapsLayer, state.layers.gaps);
   set(recLayer, state.layers.rec);
 }
@@ -624,6 +665,10 @@ function fillControls(data: RegionData): void {
   $('sel-scenario').replaceChildren(
     ...meta.scenarios.map((s) => option(s, scenarioLabel(s), s === state.scenario)),
   );
+  const extCount = (meta.external_sources ?? []).reduce((a, e) => a + e.count, 0);
+  $('ext-row').hidden = extCount === 0;
+  $('ext-count').textContent = fmtInt(extCount);
+  $<HTMLInputElement>('chk-ext').checked = extCount > 0 && state.layers.ext;
   const kmax = Math.max(1, Math.min(20, meta.k_max_district || 20));
   const rng = $<HTMLInputElement>('rng-k');
   rng.max = String(kmax);
@@ -658,6 +703,14 @@ function fillStaticPages(data: RegionData): void {
     h('dd', null, `Stichtag ${meta.census_date}`),
     h('dt', null, 'Verwaltungsgrenzen (BKG VG250)'),
     h('dd', null, `Stand ${meta.boundaries_date}`),
+    ...(meta.external_sources ?? []).flatMap((e) => [
+      h('dt', null, `Weitere AED-Quelle: ${e.name}`),
+      h(
+        'dd',
+        null,
+        `${fmtInt(e.count)} zusätzliche AEDs${e.already_in_osm ? ` (weitere ${fmtInt(e.already_in_osm)} standen schon in OpenStreetMap)` : ''}, abgerufen ${fmtDate(e.retrieved_date)}; Zugang und Öffnungszeiten unbekannt; ${e.in_coverage ? 'in der Abdeckung mitgezählt' : 'nicht in der Abdeckungsberechnung enthalten'}. Lizenz: ${e.license ?? 'nicht ausgewiesen'}.`,
+      ),
+    ]),
     h('dt', null, 'Daten erzeugt am'),
     h('dd', null, fmtDate(meta.generated_at)),
     h('dt', null, 'Quellenvermerke'),
@@ -715,6 +768,7 @@ function bindControls(): void {
       refreshRecs();
     });
   layerBox('chk-aeds', 'aeds');
+  layerBox('chk-ext', 'ext');
   layerBox('chk-gaps', 'gaps');
   layerBox('chk-rec', 'rec');
   $<HTMLInputElement>('rng-k').addEventListener('input', (e) => {

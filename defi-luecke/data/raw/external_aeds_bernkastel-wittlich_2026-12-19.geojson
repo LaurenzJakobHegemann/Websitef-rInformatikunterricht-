@@ -1,0 +1,606 @@
+{
+ "type": "FeatureCollection",
+ "metadata": {
+  "note": "Zusätzliche AEDs aus weiteren Quellen (nicht OpenStreetMap). Keine Funktions- oder Zugangsgarantie.",
+  "retrieved_date": "2026-12-19",
+  "source": "VG Traben-Trarbach – AED-Liste",
+  "source_url": "https://www.traben-trarbach.de/de/standorte-defibrillatoren-verbandsgemeinde-traben-trarbach.html",
+  "license": "Nicht eindeutig ausgewiesen (Prüfung vor Veröffentlichung nötig)",
+  "license_status": "review",
+  "count": 16
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_id": null,
+    "osm_url": null,
+    "source": "traben",
+    "record_id": "traben:1",
+    "source_name": "Stadt Traben-Trarbach – VG AED-Liste",
+    "source_url": "https://www.traben-trarbach.de/de/standorte-defibrillatoren-verbandsgemeinde-traben-trarbach.html",
+    "license_status": "review",
+    "license": "Nicht eindeutig ausgewiesen",
+    "matching_status": "no_nearby_record_within_50m",
+    "nearest_osm_distance_m": 3992,
+    "possible_duplicate": false,
+    "access_class": "unknown",
+    "is_public": true,
+    "in_region": true,
+    "scenarios": [
+     "all"
+    ],
+    "defibrillator_location": "Foyer im Gemeindezentrum, Bausendorf",
+    "opening_hours": null,
+    "indoor": null,
+    "level": null,
+    "operator": null,
+    "description": "Öffentlich gelisteter Standort, Lizenz noch zu klären.",
+    "check_date": null,
+    "survey_date": null
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.99387,
+     50.01352
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_id": null,
+    "osm_url": null,
+    "source": "traben",
+    "record_id": "traben:2",
+    "source_name": "Stadt Traben-Trarbach – VG AED-Liste",
+    "source_url": "https://www.traben-trarbach.de/de/standorte-defibrillatoren-verbandsgemeinde-traben-trarbach.html",
+    "license_status": "review",
+    "license": "Nicht eindeutig ausgewiesen",
+    "matching_status": "no_nearby_record_within_50m",
+    "nearest_osm_distance_m": 3561,
+    "possible_duplicate": false,
+    "access_class": "unknown",
+    "is_public": true,
+    "in_region": true,
+    "scenarios": [
+     "all"
+    ],
+    "defibrillator_location": "Bürgerhaus, Burg",
+    "opening_hours": null,
+    "indoor": null,
+    "level": null,
+    "operator": null,
+    "description": "Öffentlich gelisteter Standort, Lizenz noch zu klären.",
+    "check_date": null,
+    "survey_date": null
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.12225,
+     50.00661
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_id": null,
+    "osm_url": null,
+    "source": "traben",
+    "record_id": "traben:3",
+    "source_name": "Stadt Traben-Trarbach – VG AED-Liste",
+    "source_url": "https://www.traben-trarbach.de/de/standorte-defibrillatoren-verbandsgemeinde-traben-trarbach.html",
+    "license_status": "review",
+    "license": "Nicht eindeutig ausgewiesen",
+    "matching_status": "no_nearby_record_within_50m",
+    "nearest_osm_distance_m": 1626,
+    "possible_duplicate": false,
+    "access_class": "unknown",
+    "is_public": true,
+    "in_region": true,
+    "scenarios": [
+     "all"
+    ],
+    "defibrillator_location": "Kapelle, Diefenbach",
+    "opening_hours": null,
+    "indoor": null,
+    "level": null,
+    "operator": null,
+    "description": "Öffentlich gelisteter Standort, Lizenz noch zu klären.",
+    "check_date": null,
+    "survey_date": null
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.93016,
+     50.03742
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_id": null,
+    "osm_url": null,
+    "source": "traben",
+    "record_id": "traben:4",
+    "source_name": "Stadt Traben-Trarbach – VG AED-Liste",
+    "source_url": "https://www.traben-trarbach.de/de/standorte-defibrillatoren-verbandsgemeinde-traben-trarbach.html",
+    "license_status": "review",
+    "license": "Nicht eindeutig ausgewiesen",
+    "matching_status": "no_nearby_record_within_50m",
+    "nearest_osm_distance_m": 1779,
+    "possible_duplicate": false,
+    "access_class": "unknown",
+    "is_public": true,
+    "in_region": true,
+    "scenarios": [
+     "all"
+    ],
+    "defibrillator_location": "Grundschule, Enkirch",
+    "opening_hours": null,
+    "indoor": null,
+    "level": null,
+    "operator": null,
+    "description": "Öffentlich gelisteter Standort, Lizenz noch zu klären.",
+    "check_date": null,
+    "survey_date": null
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.12669,
+     49.98307
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_id": null,
+    "osm_url": null,
+    "source": "traben",
+    "record_id": "traben:5",
+    "source_name": "Stadt Traben-Trarbach – VG AED-Liste",
+    "source_url": "https://www.traben-trarbach.de/de/standorte-defibrillatoren-verbandsgemeinde-traben-trarbach.html",
+    "license_status": "review",
+    "license": "Nicht eindeutig ausgewiesen",
+    "matching_status": "possible_duplicate_within_50m_osm",
+    "nearest_osm_distance_m": 3157,
+    "possible_duplicate": true,
+    "access_class": "unknown",
+    "is_public": true,
+    "in_region": true,
+    "scenarios": [
+     "all"
+    ],
+    "defibrillator_location": "Bauhof, Hontheim",
+    "opening_hours": null,
+    "indoor": null,
+    "level": null,
+    "operator": null,
+    "description": "Öffentlich gelisteter Standort, Lizenz noch zu klären.",
+    "check_date": null,
+    "survey_date": null
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.9909,
+     50.06777
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_id": null,
+    "osm_url": null,
+    "source": "traben",
+    "record_id": "traben:6",
+    "source_name": "Stadt Traben-Trarbach – VG AED-Liste",
+    "source_url": "https://www.traben-trarbach.de/de/standorte-defibrillatoren-verbandsgemeinde-traben-trarbach.html",
+    "license_status": "review",
+    "license": "Nicht eindeutig ausgewiesen",
+    "matching_status": "no_nearby_record_within_50m",
+    "nearest_osm_distance_m": 4105,
+    "possible_duplicate": false,
+    "access_class": "unknown",
+    "is_public": true,
+    "in_region": true,
+    "scenarios": [
+     "all"
+    ],
+    "defibrillator_location": "Feuerwehrgerätehaus Krinkhof, Hontheim",
+    "opening_hours": null,
+    "indoor": null,
+    "level": null,
+    "operator": null,
+    "description": "Öffentlich gelisteter Standort, Lizenz noch zu klären.",
+    "check_date": null,
+    "survey_date": null
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.00964,
+     50.05269
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_id": null,
+    "osm_url": null,
+    "source": "traben",
+    "record_id": "traben:7",
+    "source_name": "Stadt Traben-Trarbach – VG AED-Liste",
+    "source_url": "https://www.traben-trarbach.de/de/standorte-defibrillatoren-verbandsgemeinde-traben-trarbach.html",
+    "license_status": "review",
+    "license": "Nicht eindeutig ausgewiesen",
+    "matching_status": "possible_duplicate_within_50m_osm",
+    "nearest_osm_distance_m": 9,
+    "possible_duplicate": true,
+    "access_class": "unknown",
+    "is_public": true,
+    "in_region": true,
+    "scenarios": [
+     "all"
+    ],
+    "defibrillator_location": "Eingang Friedrich-Karl-Ströher-Saal, Irmenach",
+    "opening_hours": null,
+    "indoor": null,
+    "level": null,
+    "operator": null,
+    "description": "Öffentlich gelisteter Standort, Lizenz noch zu klären.",
+    "check_date": null,
+    "survey_date": null
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.18758,
+     49.92447
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_id": null,
+    "osm_url": null,
+    "source": "traben",
+    "record_id": "traben:8",
+    "source_name": "Stadt Traben-Trarbach – VG AED-Liste",
+    "source_url": "https://www.traben-trarbach.de/de/standorte-defibrillatoren-verbandsgemeinde-traben-trarbach.html",
+    "license_status": "review",
+    "license": "Nicht eindeutig ausgewiesen",
+    "matching_status": "possible_duplicate_within_50m_osm",
+    "nearest_osm_distance_m": 10,
+    "possible_duplicate": true,
+    "access_class": "unknown",
+    "is_public": true,
+    "in_region": true,
+    "scenarios": [
+     "all"
+    ],
+    "defibrillator_location": "vor dem Museum, Irmenach-Beuren",
+    "opening_hours": null,
+    "indoor": null,
+    "level": null,
+    "operator": null,
+    "description": "Öffentlich gelisteter Standort, Lizenz noch zu klären.",
+    "check_date": null,
+    "survey_date": null
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.18526,
+     49.91542
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_id": null,
+    "osm_url": null,
+    "source": "traben",
+    "record_id": "traben:9",
+    "source_name": "Stadt Traben-Trarbach – VG AED-Liste",
+    "source_url": "https://www.traben-trarbach.de/de/standorte-defibrillatoren-verbandsgemeinde-traben-trarbach.html",
+    "license_status": "review",
+    "license": "Nicht eindeutig ausgewiesen",
+    "matching_status": "no_nearby_record_within_50m",
+    "nearest_osm_distance_m": 1226,
+    "possible_duplicate": false,
+    "access_class": "unknown",
+    "is_public": true,
+    "in_region": true,
+    "scenarios": [
+     "all"
+    ],
+    "defibrillator_location": "Rathaus, Kröv",
+    "opening_hours": null,
+    "indoor": null,
+    "level": null,
+    "operator": null,
+    "description": "Öffentlich gelisteter Standort, Lizenz noch zu klären.",
+    "check_date": null,
+    "survey_date": null
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.08725,
+     49.97982
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_id": null,
+    "osm_url": null,
+    "source": "traben",
+    "record_id": "traben:10",
+    "source_name": "Stadt Traben-Trarbach – VG AED-Liste",
+    "source_url": "https://www.traben-trarbach.de/de/standorte-defibrillatoren-verbandsgemeinde-traben-trarbach.html",
+    "license_status": "review",
+    "license": "Nicht eindeutig ausgewiesen",
+    "matching_status": "possible_duplicate_within_50m_osm",
+    "nearest_osm_distance_m": 1182,
+    "possible_duplicate": true,
+    "access_class": "unknown",
+    "is_public": true,
+    "in_region": true,
+    "scenarios": [
+     "all"
+    ],
+    "defibrillator_location": "CL Mobile Pflege, Kröv",
+    "opening_hours": null,
+    "indoor": null,
+    "level": null,
+    "operator": null,
+    "description": "Öffentlich gelisteter Standort, Lizenz noch zu klären.",
+    "check_date": null,
+    "survey_date": null
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.08814,
+     49.98034
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_id": null,
+    "osm_url": null,
+    "source": "traben",
+    "record_id": "traben:11",
+    "source_name": "Stadt Traben-Trarbach – VG AED-Liste",
+    "source_url": "https://www.traben-trarbach.de/de/standorte-defibrillatoren-verbandsgemeinde-traben-trarbach.html",
+    "license_status": "review",
+    "license": "Nicht eindeutig ausgewiesen",
+    "matching_status": "possible_duplicate_within_50m_osm",
+    "nearest_osm_distance_m": 1118,
+    "possible_duplicate": true,
+    "access_class": "unknown",
+    "is_public": true,
+    "in_region": true,
+    "scenarios": [
+     "all"
+    ],
+    "defibrillator_location": "Feriendorf Landal Mont Royal, Kröv",
+    "opening_hours": null,
+    "indoor": null,
+    "level": null,
+    "operator": null,
+    "description": "Öffentlich gelisteter Standort, Lizenz noch zu klären.",
+    "check_date": null,
+    "survey_date": null
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.11011,
+     49.98606
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_id": null,
+    "osm_url": null,
+    "source": "traben",
+    "record_id": "traben:12",
+    "source_name": "Stadt Traben-Trarbach – VG AED-Liste",
+    "source_url": "https://www.traben-trarbach.de/de/standorte-defibrillatoren-verbandsgemeinde-traben-trarbach.html",
+    "license_status": "review",
+    "license": "Nicht eindeutig ausgewiesen",
+    "matching_status": "possible_duplicate_within_50m_osm",
+    "nearest_osm_distance_m": 2705,
+    "possible_duplicate": true,
+    "access_class": "unknown",
+    "is_public": true,
+    "in_region": true,
+    "scenarios": [
+     "all"
+    ],
+    "defibrillator_location": "Feuerwehrgerätehaus, Lötzbeuren",
+    "opening_hours": null,
+    "indoor": null,
+    "level": null,
+    "operator": null,
+    "description": "Öffentlich gelisteter Standort, Lizenz noch zu klären.",
+    "check_date": null,
+    "survey_date": null
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.22043,
+     49.93633
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_id": null,
+    "osm_url": null,
+    "source": "traben",
+    "record_id": "traben:13",
+    "source_name": "Stadt Traben-Trarbach – VG AED-Liste",
+    "source_url": "https://www.traben-trarbach.de/de/standorte-defibrillatoren-verbandsgemeinde-traben-trarbach.html",
+    "license_status": "review",
+    "license": "Nicht eindeutig ausgewiesen",
+    "matching_status": "no_nearby_record_within_50m",
+    "nearest_osm_distance_m": 2080,
+    "possible_duplicate": false,
+    "access_class": "unknown",
+    "is_public": true,
+    "in_region": true,
+    "scenarios": [
+     "all"
+    ],
+    "defibrillator_location": "Feuerwehrgerätehaus, Reil",
+    "opening_hours": null,
+    "indoor": null,
+    "level": null,
+    "operator": null,
+    "description": "Öffentlich gelisteter Standort, Lizenz noch zu klären.",
+    "check_date": null,
+    "survey_date": null
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.11468,
+     50.02429
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_id": null,
+    "osm_url": null,
+    "source": "traben",
+    "record_id": "traben:14",
+    "source_name": "Stadt Traben-Trarbach – VG AED-Liste",
+    "source_url": "https://www.traben-trarbach.de/de/standorte-defibrillatoren-verbandsgemeinde-traben-trarbach.html",
+    "license_status": "review",
+    "license": "Nicht eindeutig ausgewiesen",
+    "matching_status": "no_nearby_record_within_50m",
+    "nearest_osm_distance_m": 2749,
+    "possible_duplicate": false,
+    "access_class": "unknown",
+    "is_public": true,
+    "in_region": true,
+    "scenarios": [
+     "all"
+    ],
+    "defibrillator_location": "Vereinsheim/ Sportplatz, Reil",
+    "opening_hours": null,
+    "indoor": null,
+    "level": null,
+    "operator": null,
+    "description": "Öffentlich gelisteter Standort, Lizenz noch zu klären.",
+    "check_date": null,
+    "survey_date": null
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.119,
+     50.01706
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_id": null,
+    "osm_url": null,
+    "source": "traben",
+    "record_id": "traben:15",
+    "source_name": "Stadt Traben-Trarbach – VG AED-Liste",
+    "source_url": "https://www.traben-trarbach.de/de/standorte-defibrillatoren-verbandsgemeinde-traben-trarbach.html",
+    "license_status": "review",
+    "license": "Nicht eindeutig ausgewiesen",
+    "matching_status": "possible_duplicate_within_50m_osm",
+    "nearest_osm_distance_m": 6,
+    "possible_duplicate": true,
+    "access_class": "unknown",
+    "is_public": true,
+    "in_region": true,
+    "scenarios": [
+     "all"
+    ],
+    "defibrillator_location": "Lorettahalle, Traben-Trarbach",
+    "opening_hours": null,
+    "indoor": null,
+    "level": null,
+    "operator": null,
+    "description": "Öffentlich gelisteter Standort, Lizenz noch zu klären.",
+    "check_date": null,
+    "survey_date": null
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.11643,
+     49.95093
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_id": null,
+    "osm_url": null,
+    "source": "traben",
+    "record_id": "traben:16",
+    "source_name": "Stadt Traben-Trarbach – VG AED-Liste",
+    "source_url": "https://www.traben-trarbach.de/de/standorte-defibrillatoren-verbandsgemeinde-traben-trarbach.html",
+    "license_status": "review",
+    "license": "Nicht eindeutig ausgewiesen",
+    "matching_status": "possible_duplicate_within_50m_osm",
+    "nearest_osm_distance_m": 6,
+    "possible_duplicate": true,
+    "access_class": "unknown",
+    "is_public": true,
+    "in_region": true,
+    "scenarios": [
+     "all"
+    ],
+    "defibrillator_location": "Feuerwehrgerätehaus, Wolf",
+    "opening_hours": null,
+    "indoor": null,
+    "level": null,
+    "operator": null,
+    "description": "Öffentlich gelisteter Standort, Lizenz noch zu klären.",
+    "check_date": null,
+    "survey_date": null
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.10377,
+     49.97681
+    ]
+   }
+  }
+ ]
+}

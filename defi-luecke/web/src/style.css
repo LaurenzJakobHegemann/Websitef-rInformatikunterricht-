@@ -75,6 +75,7 @@ input[type='range'] { width: 100%; min-height: 36px; }
 
 .sym { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; flex: none; }
 .sym-aed::before { content: ''; width: 14px; height: 14px; border-radius: 50%; background: #0b6e4f; border: 2px solid #fff; box-shadow: 0 0 0 1px #000; }
+.sym-ext::before { content: '+'; display: flex; align-items: center; justify-content: center; width: 14px; height: 14px; background: #fff; color: #0b5cad; border: 2px solid #0b5cad; border-radius: 3px; font: 700 12px/1 system-ui, sans-serif; }
 .sym-gap::before { content: ''; width: 12px; height: 12px; border-radius: 50%; background: #ff8c1a; border: 1px solid #7a2e00; }
 .sym-rec { background: #0b5cad; color: #fff; border-radius: 50%; font-size: 0.75rem; font-weight: 700; }
 
@@ -125,6 +126,8 @@ td:nth-child(3), td:nth-child(4), td:nth-child(1) { text-align: right; font-vari
 .aed-icon.ares span { background: #e69f00; border: 2px solid #fff; transform: rotate(45deg) scale(0.8); box-shadow: 0 0 0 1.5px #000; }
 .aed-icon.aunk span { background: #fff; border: 3px solid #555; border-radius: 3px; box-shadow: 0 0 0 1px #fff; }
 .aed-icon.aunk span::after { content: '?'; display: block; text-align: center; font: 700 11px/12px system-ui, sans-serif; color: #333; }
+.aed-icon.aext span { background: #fff; border: 2px solid #0b5cad; border-radius: 3px; box-shadow: 0 0 0 1.5px #000; display: flex; align-items: center; justify-content: center; color: #0b5cad; font: 700 14px/1 system-ui, sans-serif; }
+.aed-icon.aext span::after { content: '+'; }
 .aed-icon:focus-visible span { outline: 3px solid #ffbf47; }
 .rec-icon span { display: flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; background: #0b5cad; color: #fff; border: 2px solid #fff; box-shadow: 0 0 0 1.5px #000; font: 700 12px system-ui, sans-serif; }
 .rec-icon.vB span { background: #7b2d8e; }

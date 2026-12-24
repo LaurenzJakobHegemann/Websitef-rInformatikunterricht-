@@ -119,3 +119,26 @@ Vorlage mit allen Spalten: `extra_aeds_VORLAGE.csv` (wird selbst nicht eingelese
 - Trennzeichen `,` oder `;`. Nur Geräte eintragen, die jemand gesehen hat oder die der
   Betreiber bestätigt hat. Koordinaten nicht schätzen.
 - Standorte bis 50 m neben einem OSM-AED gelten als dasselbe Gerät (Liste im Fetch-Report).
+
+## Zusätzliche AED-Quelle: Liste der VG Traben-Trarbach (`external_aeds_bernkastel-wittlich_2026-12-19.geojson`)
+
+**Erstellt von:** Jonathan (Team), 19.12.2026, aus dem Datenpaket „AED Deutschland – erweiterte
+Online-Recherche“ (Eingabedatei `AED_Deutschland_erweitert.csv`, nicht im Repository) mit dem Skript
+`scripts/build_external_aeds.mjs`. Quelle der Standorte laut Paket:
+https://www.traben-trarbach.de/de/standorte-defibrillatoren-verbandsgemeinde-traben-trarbach.html
+
+**Inhalt:** 16 AEDs in der VG Traben-Trarbach, ohne Öffnungszeiten (Zugang unbekannt).
+
+**Prüfung (23.12.2026, Pipeline):** Alle 16 Punkte liegen in der VG Traben-Trarbach. 4 liegen höchstens
+10 m neben einem OSM-AED (Irmenach ×2, Lorettahalle, Feuerwehr Wolf) und gelten als dasselbe Gerät;
+12 sind neu. Das Feld `possible_duplicate` des Datenpakets stimmt bei 4 Punkten nicht (markiert,
+aber 1,1–3,2 km vom nächsten OSM-AED entfernt) und wird nicht verwendet. Der Punkt „Kapelle,
+Diefenbach“ liegt laut Koordinate in der Gemeinde Willwerscheid; vor Ort prüfen.
+
+**Lizenz:** nicht eindeutig ausgewiesen (`license_status: review`). Vor einer öffentlichen
+Veröffentlichung klären (z. B. bei der VG nachfragen).
+
+**Einbindung:** Die Pipeline liest die Datei selbst (`pipeline/extra_sources.py`). Die Punkte erscheinen
+in der App als eigene Ebene „Weitere Quellen“, zählen aber wegen `count_in_coverage: false` nicht in
+Abdeckung und Optimierung. Mitgezählt läge die Abdeckung bei 300 m (tagsüber) im Kreis bei 12,3 %
+statt 9,9 %, in der VG Traben-Trarbach bei 23,6 % statt 7,8 %.

@@ -48,6 +48,7 @@ def _prepare_aeds(
     checks.append(plausibility.check_duplicates(dups, dist))
     aeds = aeds[keep].reset_index(drop=True)
     aeds["source"] = "OpenStreetMap"
+    aeds["in_coverage"] = True
     extra_info: dict[str, Any] = {"files": [], "added": 0, "already_in_osm": []}
     extra_cfg = params.osm.get("extra_sources") or {}
     if extra_files and extra_cfg.get("enabled", True):
@@ -58,10 +59,15 @@ def _prepare_aeds(
         )
         n_osm = len(aeds)
         aeds, already = extra_sources.merge_with_osm(
-            aeds, extra, float(extra_cfg.get("dedupe_distance_m", 50))
+            aeds,
+            extra,
+            float(extra_cfg.get("dedupe_distance_m", 50)),
+            bool(extra_cfg.get("count_in_coverage", False)),
         )
         extra_info = {
             "files": [f.name for f in extra_files],
+            "count_in_coverage": bool(extra_cfg.get("count_in_coverage", False)),
+            "sources": extra_sources.source_summaries(extra_files),
             "rows": len(extra),
             "added": len(aeds) - n_osm,
             "already_in_osm": already,

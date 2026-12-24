@@ -80,3 +80,44 @@ def test_merge_drops_sites_already_in_osm():
     assert dropped == [
         {"file": "f.csv", "row": 2, "source": "Team", "osm": "node/1", "distance_m": 30.0}
     ]
+
+
+def test_geojson_source_with_metadata(tmp_path):
+    p = _write(
+        tmp_path,
+        "external_aeds_demo_2026-12-19.geojson",
+        '{"type":"FeatureCollection","metadata":{"source":"Liste X","source_url":"https://x.example/l",'
+        '"license_status":"review"},"features":[{"type":"Feature","geometry":{"type":"Point",'
+        '"coordinates":[7.0,49.9]},"properties":{"source_name":"Liste X (Gemeinde)",'
+        '"defibrillator_location":"Rathaus","opening_hours":null}}]}',
+    )
+    assert extra_sources.list_files(tmp_path, "demo") == [p]
+    gdf = extra_sources.load_extra_aeds([p], TAGS, [])
+    assert gdf.iloc[0]["source"] == "Liste X (Gemeinde)"
+    assert gdf.iloc[0]["source_url"] == "https://x.example/l"
+    assert gdf.iloc[0]["access_class"] == "unknown"
+    assert extra_sources.source_summaries([p])[0]["license_status"] == "review"
+
+
+def test_display_only_sites_do_not_count():
+    from pipeline.coverage import filter_scenario
+
+    osm = gpd.GeoDataFrame({"osm_type": ["node"], "osm_id": [1]}, geometry=[Point(0, 0)], crs=3035)
+    osm["is_public"] = True
+    extra = gpd.GeoDataFrame(
+        {
+            "osm_type": ["extra"],
+            "osm_id": [1],
+            "source": ["Team"],
+            "source_file": ["f"],
+            "source_row": [2],
+            "is_public": [True],
+        },
+        geometry=[Point(1000, 0)],
+        crs=3035,
+    )
+    merged, _ = extra_sources.merge_with_osm(osm, extra, 50, count_in_coverage=False)
+    assert len(merged) == 2
+    assert len(filter_scenario(merged, "all")) == 1
+    merged, _ = extra_sources.merge_with_osm(osm, extra, 50, count_in_coverage=True)
+    assert len(filter_scenario(merged, "all")) == 2

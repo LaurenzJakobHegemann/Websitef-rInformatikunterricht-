@@ -28,6 +28,8 @@ export interface Meta {
     share_access_unknown: number | null;
     total_in_file: number;
   };
+  /** Additional AED sources beyond OpenStreetMap (optional). */
+  external_sources?: ExternalSource[];
   bbox: [number, number, number, number]; // minLon, minLat, maxLon, maxLat
   generated_at: string;
 }
@@ -77,11 +79,26 @@ export interface GapsFile {
   cells: [number, number, number][]; // lon, lat, population
 }
 
+export interface ExternalSource {
+  key: string;
+  name: string;
+  count: number;
+  already_in_osm?: number;
+  in_coverage?: boolean;
+  license_status: string | null;
+  license: string | null;
+  url: string | null;
+  retrieved_date?: string | null;
+}
+
 export interface AedProps {
   osm_id: number | null;
   osm_url: string | null;
   /** "OpenStreetMap" or the name of a team-collected source */
   source?: string;
+  source_url?: string | null;
+  /** false: shown on the map, not counted in coverage */
+  in_coverage?: boolean;
   access_class: AccessClass;
   is_public: boolean;
   in_region: boolean;

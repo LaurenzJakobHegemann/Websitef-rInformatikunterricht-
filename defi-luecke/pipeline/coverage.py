@@ -142,6 +142,8 @@ def classify_access(opening_hours: pd.Series) -> pd.Series:
 def filter_scenario(aeds: pd.DataFrame, scenario: str) -> pd.DataFrame:
     """AEDs that count in a scenario (contract: Szenariofilter)."""
     public = _column(aeds, "is_public").fillna(False).astype(bool)
+    if "in_coverage" in aeds.columns:  # extra sources may be display-only
+        public = public & aeds["in_coverage"].fillna(True).astype(bool)
     if scenario == "all":
         mask = public
     else:
