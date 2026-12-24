@@ -1,855 +1,745 @@
+// District analysis (kreis.html): map, settings and results for one district.
+// All numbers come ready-made from the pipeline (web/public/data/<region>/); see src/data.ts.
 import L from 'leaflet';
-import 'leaflet/dist/leaflet.css';
 import './style.css';
+import './shell.ts';
 
-import { colorFor, makeClasses, NO_DATA, SCALE, type Classes } from './colors';
+import { COVERAGE, NAVY, NO_DATA, ORANGE, WHITE } from './brand';
+import { aedSign, colorFor, gapSign, recSign } from './colors';
 import { TILE_ATTRIBUTION, TILE_MAX_ZOOM, TILE_URL } from './config';
 import { DataError, loadGaps, loadRegion, loadRegions, type RegionData } from './data';
 import {
   ACCESS_LABEL,
+  extLink,
   fmtDate,
   fmtDec,
+  fmtHours,
   fmtInt,
   fmtMeters,
   fmtPct,
   h,
+  placeLabel,
   safeHttpUrl,
   safeOsmUrl,
-  scenarioLabel,
-  scenarioShort,
-  VARIANT_LABEL,
+  viewOf,
 } from './format';
 import { setupNearby } from './nearby';
-import type { AedProps, Metric, MuniProps, RegionIndexEntry, Recommendation } from './types';
+import type { AccessClass, AedProps, Metric, MuniProps, Recommendation } from './types';
 
-const $ = <T extends HTMLElement>(id: string): T => {
-  const el = document.getElementById(id);
-  if (!el) throw new Error(`Element #${id} fehlt`);
-  return el as T;
-};
+// Old addresses: both text pages used to be part of this page (kreis.html#/melden).
+const moved = /^#\/(melden|methodik)$/.exec(location.hash);
+if (moved && !window.__DEFI_DATA__) location.replace(`${moved[1]}.html`);
+
+const $ = <T extends HTMLElement>(id: string): T => document.getElementById(id) as T;
 
 // ------------------------------------------------------------------ state
-interface State {
-  data: RegionData | null;
-  radius: number;
-  scenario: string;
-  variant: string;
-  k: number;
-  selected: string | null; // municipality AGS
-  layers: { aeds: boolean; ext: boolean; gaps: boolean; rec: boolean };
-}
-const state: State = {
-  data: null,
+type Level = 'municipality' | 'vg' | 'district';
+type LayerKey = 'aeds' | 'gaps' | 'recs';
+
+const state = {
+  data: null as RegionData | null,
   radius: 300,
   scenario: 'all',
   variant: 'A',
   k: 5,
-  selected: null,
-  layers: { aeds: true, ext: true, gaps: false, rec: false },
+  selected: null as string | null, // municipality AGS
+  layers: { aeds: true, gaps: false, recs: false } as Record<LayerKey, boolean>,
 };
+
+function metricFor(level: Level, id: string, radius = state.radius): Metric | undefined {
+  return state.data?.metrics.levels[level]?.[id]?.radii[String(radius)]?.[state.scenario];
+}
+const muniName = (ags: string): string => state.data?.metrics.levels.municipality[ags]?.name ?? ags;
+
+/** The selected municipality, or the whole district. */
+function scope(): { level: 'municipality' | 'district'; id: string } {
+  return state.selected
+    ? { level: 'municipality', id: state.selected }
+    : { level: 'district', id: state.data?.meta.district_id ?? '' };
+}
+
+/** Suggestions for the current scope. They are calculated for the view "Tag" only. */
+function recsInScope(): Recommendation[] {
+  const { level, id } = scope();
+  const items = state.data?.recommendations[level]?.[state.variant]?.[id]?.[String(state.radius)]?.all ?? [];
+  return level === 'district' ? items.filter((r) => r.rank <= state.k) : items;
+}
 
 // -------------------------------------------------------------------- map
-const map = L.map('map', { zoomControl: true, minZoom: 6, maxZoom: TILE_MAX_ZOOM }).setView(
-  [50.0, 7.0],
-  9,
-);
-L.tileLayer(TILE_URL, { maxZoom: TILE_MAX_ZOOM, attribution: TILE_ATTRIBUTION }).addTo(map);
-map.attributionControl.setPrefix(
-  '<a href="https://leafletjs.com" target="_blank" rel="noopener noreferrer">Leaflet</a>',
-);
+const map = L.map('map', { minZoom: 7, maxZoom: TILE_MAX_ZOOM, zoomSnap: 0.1, zoomControl: false }).setView([50, 7], 9);
+L.control.zoom({ position: 'topright', zoomInTitle: 'Vergrößern', zoomOutTitle: 'Verkleinern' }).addTo(map);
+L.tileLayer(TILE_URL, { maxZoom: TILE_MAX_ZOOM }).addTo(map);
+map.attributionControl
+  .setPrefix(false)
+  .addAttribution(`${TILE_ATTRIBUTION}<span class="att-more">, amtliche Defi-Liste, Einwohner: © Destatis, Grenzen: © GeoBasis-DE/BKG</span>`);
+map.getContainer().addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape') return;
+  const inside = (e.target as Element).closest('.leaflet-popup');
+  map.closePopup();
+  if (inside) map.getContainer().focus();
+});
+for (const [name, z] of [['cells', '410'], ['outline', '420']] as const) {
+  const pane = map.createPane(name);
+  pane.style.zIndex = z;
+  pane.style.pointerEvents = 'none';
+}
 
+interface AedMarker {
+  marker: L.Marker;
+  props: AedProps;
+  lat: number;
+  lon: number;
+  listed: boolean; // from an official list, not in OpenStreetMap
+}
 let muniLayer: L.GeoJSON | null = null;
-const muniById = new Map<string, L.Path>();
-const aedLayer = L.layerGroup();
-const extLayer = L.layerGroup();
-const isExternal = (p: AedProps): boolean =>
-  !!p.source && p.source !== 'OpenStreetMap' && p.source !== 'osm';
-const aedMarkers: { marker: L.Marker; props: AedProps; lat: number; lon: number }[] = [];
-const gapsLayer = L.layerGroup();
-const recLayer = L.layerGroup();
-const gapsRenderer = L.canvas({ padding: 0.3 });
-let classes: Classes = makeClasses([]);
+let aeds: AedMarker[] = [];
+let gapCount: number | null = null; // cells on the map, null = none loaded
 let gapsToken = 0;
+const outline = L.layerGroup().addTo(map);
+const layers: Record<LayerKey, L.LayerGroup> = { aeds: L.layerGroup(), gaps: L.layerGroup(), recs: L.layerGroup() };
 let nearby: { isPicking: () => boolean } | null = null;
 
-const legendControl = new L.Control({ position: 'bottomleft' });
-legendControl.onAdd = () => {
-  const div = L.DomUtil.create('div', 'legend');
-  div.id = 'legend';
-  L.DomEvent.disableClickPropagation(div);
-  return div;
-};
-legendControl.addTo(map);
+const legend = new L.Control({ position: 'bottomleft' });
+legend.onAdd = () => h('div', { class: 'legend', id: 'legend' });
+legend.addTo(map);
 
 function renderLegend(): void {
-  const el = document.getElementById('legend');
-  if (!el) return;
-  const open = el.classList.contains('open');
-  const toggle = h(
-    'button',
-    { type: 'button', class: 'legend-title', 'aria-expanded': String(open) },
-    `Abdeckung (Radius ${fmtInt(state.radius)} m, ${scenarioShort(state.scenario)})`,
-    h('span', { class: 'legend-info', 'aria-hidden': 'true' }, 'i'),
-  );
-  toggle.addEventListener('click', () => {
-    toggle.setAttribute('aria-expanded', String(el.classList.toggle('open')));
-  });
-  el.replaceChildren(toggle);
-  const bar = h('div', { class: 'legend-bar', role: 'list' });
-  SCALE.forEach((color, i) => {
-    const lo = i === 0 ? 0 : classes.breaks[i - 1];
-    const hi = classes.breaks[i];
-    bar.append(
+  const el = $('legend');
+  if (state.layers.gaps) {
+    el.replaceChildren(
       h(
-        'div',
-        { class: 'legend-item', role: 'listitem' },
-        h('span', { class: 'swatch', style: `background:${color}` }),
-        h('span', { class: 'legend-lbl' }, `${Math.round(lo * 100)}–${Math.round(hi * 100)} %`),
+        'p',
+        { class: 'legend-row' },
+        gapSign(),
+        h('span', null, `bewohnt, ${state.scenario === 'all' ? '' : 'nachts '}kein Defi in ${fmtMeters(state.radius)}`),
       ),
     );
-  });
-  el.append(bar);
-  const nodata = h(
-    'div',
-    { class: 'legend-nodata' },
-    h('span', { class: 'swatch', style: `background:${NO_DATA}` }),
-    h('span', { class: 'legend-lbl' }, 'keine Daten'),
+    return;
+  }
+  const missing = state.data?.municipalities.features.some(
+    (f) => typeof metricFor('municipality', f.properties.ags)?.coverage_rate !== 'number',
   );
-  el.append(nodata);
-  el.append(
+  el.replaceChildren(
+    h('p', null, `Menschen mit Defi in ${fmtMeters(state.radius)}`),
     h(
       'div',
-      { class: 'legend-note' },
-      `Ausgewertet wird nur ${state.data?.meta.district_name ?? 'die Region'}. Defis außerhalb werden bis 2 km jenseits der Grenze gezeigt und mitgerechnet.`,
+      { class: 'legend-scale', role: 'img', 'aria-label': 'Farbskala von Orange (0 bis 20 %) bis Dunkelblau (80 bis 100 %)' },
+      ...COVERAGE.map((c) => h('span', { style: `background:${c}` })),
     ),
+    h('div', { class: 'legend-ticks', 'aria-hidden': 'true' }, ...['0', '20', '40', '60', '80', '100 %'].map((t) => h('span', null, t))),
+    ...(missing ? [h('p', { class: 'legend-row' }, h('span', { class: 'swatch', style: `background:${NO_DATA}` }), 'keine Angabe')] : []),
   );
 }
 
-// ------------------------------------------------------------- helpers
-function metricFor(
-  level: 'municipality' | 'vg' | 'district',
-  id: string,
-  radius = state.radius,
-  scenario = state.scenario,
-): Metric | undefined {
-  return state.data?.metrics.levels[level]?.[id]?.radii[String(radius)]?.[scenario];
-}
-
-function recsFor(
-  variant: string,
-  scope: 'district' | 'municipality',
-  id: string,
-): { items: Recommendation[]; scenario: string } {
-  const data = state.data;
-  if (!data) return { items: [], scenario: state.scenario };
-  const byScen = data.recommendations[scope]?.[variant]?.[id]?.[String(state.radius)];
-  if (!byScen) return { items: [], scenario: state.scenario };
-  const scenario = byScen[state.scenario] ? state.scenario : Object.keys(byScen)[0];
-  return { items: byScen[scenario] ?? [], scenario };
-}
-
-function option(value: string, label: string, selected: boolean): HTMLOptionElement {
-  const o = h('option', { value }, label);
-  o.selected = selected;
-  return o;
-}
-
-function showError(message: string | null): void {
-  const el = $('data-error');
-  if (message === null) {
-    el.hidden = true;
-    return;
-  }
-  el.hidden = false;
-  el.replaceChildren(
-    h('strong', null, 'Keine Daten gefunden. '),
-    message,
-    h(
-      'span',
-      null,
-      ' Die Dateien werden von der Pipeline erzeugt (`python -m pipeline.cli run --region <Region>`) und liegen danach unter web/public/data/. Details stehen in der README.',
-    ),
-  );
-}
-
-// ------------------------------------------------------------ rendering
-function renderAedStat(): void {
-  const el = $('aed-stat');
-  const s = state.data?.meta.aed_stats;
-  if (!s || s.public_in_region === 0) {
-    el.replaceChildren();
-    return;
-  }
-  const share = s.share_access_unknown;
-  el.replaceChildren(
-    h('span', { class: 'big' }, fmtPct(share)),
-    ' der ',
-    fmtInt(s.public_in_region),
-    ' öffentlich eingetragenen AEDs haben ',
-    h('strong', null, 'unbekannte Zugangszeiten'),
-    ' (keine Öffnungszeiten in OpenStreetMap). 24/7: ',
-    fmtInt(s.by_access_class['24/7']),
-    ', eingeschränkt: ',
-    fmtInt(s.by_access_class.restricted),
-    '.',
-  );
-  const ext = state.data?.meta.external_sources ?? [];
-  const extCount = ext.reduce((a, e) => a + e.count, 0);
-  if (extCount > 0) {
-    const counted = ext.every((e) => e.in_coverage);
-    el.append(
-      h('br'),
-      h(
-        'span',
-        { class: 'hint' },
-        `Zusätzlich ${fmtInt(extCount)} AEDs aus weiteren Quellen (nicht in OpenStreetMap), Zugang unbekannt; ${counted ? 'in der Abdeckung mitgezählt' : 'noch nicht in der Abdeckungsberechnung enthalten'}.`,
-      ),
-    );
-  }
-}
-
-/** Headline tiles for the whole region; values come unchanged from meta.json / metrics.json. */
-function renderKpis(): void {
-  const el = $('kpis');
-  const data = state.data;
-  if (!data) {
-    el.replaceChildren();
-    return;
-  }
-  const m = metricFor('district', data.meta.district_id);
-  const s = data.meta.aed_stats;
-  const tile = (value: string, label: string) =>
-    h('div', { class: 'kpi' }, h('span', { class: 'kpi-value' }, value), h('span', { class: 'kpi-label' }, label));
-  el.replaceChildren(
-    tile(fmtPct(m?.coverage_rate), `Einwohner mit AED in ${fmtInt(state.radius)} m`),
-    tile(fmtMeters(m?.mean_distance_m), 'Ø Distanz zum nächsten AED'),
-    tile(fmtInt(s?.public_in_region), 'öffentliche AEDs (OSM)'),
-    tile(fmtPct(s?.share_access_unknown), 'davon Zugangszeit unbekannt'),
-  );
-}
-
-function styleFor(feature: GeoJSON.Feature | undefined): L.PathOptions {
-  const p = feature?.properties as MuniProps | undefined;
-  const m = p ? metricFor('municipality', p.ags) : undefined;
-  const sel = p?.ags === state.selected;
+/** Areas fade out as the background map gets more useful; the 100 m cells replace them. */
+function areaStyle(ags: string): L.PathOptions {
+  const z = map.getZoom();
+  const cells = state.layers.gaps;
   return {
-    fillColor: colorFor(m?.coverage_rate, classes),
-    fillOpacity: 0.72,
-    color: sel ? '#000000' : '#ffffff',
-    weight: sel ? 3 : 1,
-    opacity: 1,
+    fillColor: colorFor(metricFor('municipality', ags)?.coverage_rate),
+    fillOpacity: cells ? 0 : z < 11 ? 0.82 : z < 12.5 ? 0.62 : z < 14 ? 0.4 : 0.2,
+    color: cells ? NAVY : WHITE,
+    opacity: cells ? 0.35 : 0.9,
+    weight: 1,
   };
 }
+const tooltipText = (p: MuniProps): string => `${p.name}: ${fmtPct(metricFor('municipality', p.ags)?.coverage_rate)}`;
 
-function tooltipText(p: MuniProps): string {
-  const m = metricFor('municipality', p.ags);
-  return `${p.name}: ${fmtPct(m?.coverage_rate)}`;
-}
-
-function refreshChoropleth(): void {
-  const data = state.data;
-  if (!data) return;
-  const rates: number[] = [];
-  for (const f of data.municipalities.features) {
-    const r = metricFor('municipality', f.properties.ags)?.coverage_rate;
-    if (r !== null && r !== undefined) rates.push(r);
-  }
-  classes = makeClasses(rates);
+function refreshAreas(): void {
   muniLayer?.eachLayer((layer) => {
-    const path = layer as L.Path & { feature?: GeoJSON.Feature };
-    path.setStyle(styleFor(path.feature));
-    const p = path.feature?.properties as MuniProps | undefined;
-    if (p) path.setTooltipContent(tooltipText(p));
+    const path = layer as L.Polygon & { feature: GeoJSON.Feature<GeoJSON.Geometry, MuniProps> };
+    path.setStyle(areaStyle(path.feature.properties.ags));
+    path.setTooltipContent(tooltipText(path.feature.properties));
   });
-  const selPath = state.selected ? muniById.get(state.selected) : undefined;
-  selPath?.bringToFront();
   renderLegend();
 }
 
-function buildMunicipalities(): void {
-  const data = state.data;
-  if (!data) return;
+function buildAreas(data: RegionData): void {
   muniLayer?.remove();
-  muniById.clear();
   muniLayer = L.geoJSON(data.municipalities, {
-    style: (f) => styleFor(f),
-    onEachFeature: (feature, layer) => {
-      const p = feature.properties as MuniProps;
-      muniById.set(p.ags, layer as L.Path);
-      layer.bindTooltip(tooltipText(p), { sticky: true, direction: 'top' });
+    style: (f) => areaStyle((f?.properties as MuniProps).ags),
+    onEachFeature: (f, layer) => {
+      const p = f.properties as MuniProps;
+      layer.bindTooltip(tooltipText(p), { sticky: true, direction: 'top', offset: [0, -6] });
       layer.on('click', () => {
-        if (!nearby?.isPicking()) selectMunicipality(p.ags, false);
+        if (!nearby?.isPicking()) select(p.ags, false);
       });
     },
   }).addTo(map);
-  muniLayer.bringToBack();
+  // The tooltips would turn every area into a tab stop (Chrome). Search and table do that job.
+  muniLayer.eachLayer((l) => (l as L.Path).getElement()?.setAttribute('tabindex', '-1'));
 }
 
-function aedIcon(p: AedProps): L.DivIcon {
-  const cls = isExternal(p)
-    ? 'aext'
-    : p.access_class === '24/7'
-      ? 'a247'
-      : p.access_class === 'restricted'
-        ? 'ares'
-        : 'aunk';
-  return L.divIcon({
-    className: `aed-icon ${cls}`,
-    html: '<span></span>',
-    iconSize: [20, 20],
-    iconAnchor: [10, 10],
-    popupAnchor: [0, -10],
-  });
+/** Size of the signs follows the zoom, so the district view stays readable. */
+function onZoom(): void {
+  const z = map.getZoom();
+  const { style } = map.getContainer();
+  style.setProperty('--aed', `${z < 10.5 ? 13 : z < 12 ? 16 : z < 14 ? 19 : 23}px`);
+  style.setProperty('--reach', `${z < 12 ? 4 : 10}px`);
+  refreshAreas();
+}
+map.on('zoomend', onZoom);
+
+// ------------------------------------------------------------------- AEDs
+function kv(rows: [string, string | null | undefined | false][]): HTMLElement {
+  return h('dl', { class: 'kv' }, ...rows.flatMap(([k, v]) => (v ? [h('dt', null, k), h('dd', null, v)] : [])));
 }
 
-function aedPopup(p: AedProps): HTMLElement {
-  const data = state.data;
-  const rows: [string, string][] = [];
-  rows.push(['Zugang', ACCESS_LABEL[p.access_class] ?? p.access_class]);
-  if (p.opening_hours) rows.push(['Öffnungszeiten', p.opening_hours]);
-  if (p.indoor) rows.push(['Lage', p.indoor === 'yes' ? 'im Gebäude' : p.indoor === 'no' ? 'außen' : p.indoor]);
-  if (p.level) rows.push(['Ebene', p.level]);
-  if (p.operator) rows.push(['Betreiber', p.operator]);
-  if (p.description) rows.push(['Beschreibung', p.description]);
-  rows.push(['Quelle', p.source ?? 'OpenStreetMap']);
-  const external = isExternal(p);
-  const srcUrl = external ? safeHttpUrl(p.source_url) : null;
-  const extMeta = data?.meta.external_sources?.find((e) => e.key === p.source);
-  const checked = p.check_date ?? p.survey_date;
-  if (checked) rows.push(['Zuletzt geprüft (OSM)', fmtDate(checked)]);
-  const dl = h('dl', { class: 'kv' });
-  for (const [k, v] of rows) dl.append(h('dt', null, k), h('dd', null, v));
+function aedPopup(p: AedProps, listed: boolean): HTMLElement {
+  const meta = state.data?.meta;
+  const list = meta?.external_sources?.find((s) => s.name === p.source || s.key === p.source);
+  const url = listed ? safeHttpUrl(p.source_url) : safeOsmUrl(p.osm_url, p.osm_id);
+  const source = p.source ?? 'OpenStreetMap';
   return h(
     'div',
-    { class: 'popup' },
-    h('strong', null, p.defibrillator_location ?? 'Defibrillator (keine Ortsbeschreibung eingetragen)'),
-    dl,
-    !p.is_public && h('p', { class: 'hint' }, 'Nicht öffentlich zugänglich – wird in keinem Szenario gezählt.'),
-    !p.in_region && h('p', { class: 'hint' }, 'Liegt im Pufferbereich außerhalb der Region.'),
-    external &&
-      h(
-        'p',
-        { class: 'hint' },
-        `Weitere Quelle, nicht in OpenStreetMap. Angaben nicht unabhängig geprüft${p.in_coverage === false ? ' und nicht in der Abdeckungsberechnung enthalten' : ''}.`,
-      ),
+    null,
+    h('h3', null, p.defibrillator_location ?? 'Defi ohne Ortsbeschreibung'),
+    h('p', { class: 'popup-access' }, aedSign(p.access_class, listed), h('span', null, ACCESS_LABEL[p.access_class])),
+    kv([
+      ['Zeiten', p.opening_hours && p.opening_hours !== '24/7' && fmtHours(p.opening_hours)],
+      ['Lage', p.indoor === 'yes' ? 'im Gebäude' : p.indoor === 'no' ? 'außen' : p.indoor],
+      ['Ebene', p.level],
+      ['Betreiber', p.operator],
+      ['Hinweis', p.description],
+      ['Zuletzt geprüft', (p.check_date ?? p.survey_date) && fmtDate(p.check_date ?? p.survey_date)],
+    ]),
+    !p.is_public && h('p', { class: 'hint' }, 'Nicht öffentlich zugänglich, zählt deshalb nicht mit.'),
+    !p.in_region && h('p', { class: 'hint' }, 'Liegt außerhalb des Landkreises, zählt für die Wege aber mit.'),
+    p.in_coverage === false && h('p', { class: 'hint' }, 'Zählt in der Auswertung noch nicht mit.'),
     h(
       'p',
       { class: 'hint' },
-      `Datenstand: ${fmtDate(external ? (extMeta?.retrieved_date ?? data?.meta.snapshot_date) : data?.meta.snapshot_date)}`,
+      'Quelle: ',
+      url ? extLink(url, source) : source,
+      `, Stand ${fmtDate(listed ? (list?.retrieved_date ?? meta?.snapshot_date) : meta?.snapshot_date)}`,
     ),
-    p.osm_url
-      ? h(
-          'a',
-          { href: safeOsmUrl(p.osm_url, p.osm_id), target: '_blank', rel: 'noopener noreferrer' },
-          'Objekt in OpenStreetMap ansehen',
-        )
-      : srcUrl
-        ? h('a', { href: srcUrl, target: '_blank', rel: 'noopener noreferrer' }, 'Quelle ansehen')
-        : h('p', { class: 'hint' }, 'Vom Team erfasst, noch nicht in OpenStreetMap.'),
   );
 }
 
-function buildAeds(): void {
-  aedLayer.clearLayers();
-  extLayer.clearLayers();
-  aedMarkers.length = 0;
-  for (const f of state.data?.aeds.features ?? []) {
-    if (f.geometry.type !== 'Point') continue;
-    const p = f.properties as AedProps;
+function buildAeds(data: RegionData): void {
+  layers.aeds.clearLayers();
+  aeds = data.aeds.features.flatMap((f) => {
+    if (f.geometry.type !== 'Point') return [];
+    const props = f.properties;
     const [lon, lat] = f.geometry.coordinates;
-    const title = `${isExternal(p) ? 'AED aus weiterer Quelle' : 'AED'}, Zugang ${ACCESS_LABEL[p.access_class] ?? p.access_class}${p.defibrillator_location ? ': ' + p.defibrillator_location : ''}`;
-    const marker = L.marker([lat, lon], { icon: aedIcon(p), title, alt: title, keyboard: true });
-    marker.bindPopup(() => aedPopup(p), { maxWidth: 300 });
-    (isExternal(p) ? extLayer : aedLayer).addLayer(marker);
-    aedMarkers.push({ marker, props: p, lat, lon });
-  }
+    const listed = !props.osm_url;
+    const name = `Defi, ${ACCESS_LABEL[props.access_class]}: ${props.defibrillator_location ?? 'ohne Ortsbeschreibung'}`;
+    const marker = L.marker([lat, lon], {
+      icon: L.divIcon({ className: 'mark', html: aedSign(props.access_class, listed), iconSize: [30, 30], popupAnchor: [0, -8] }),
+      title: name,
+      alt: name,
+    }).bindPopup(() => aedPopup(props, listed), { maxWidth: 290 });
+    layers.aeds.addLayer(marker);
+    return [{ marker, props, lat, lon, listed }];
+  });
 }
 
+/** Devices that do not count in the current view stay visible, but pale. */
 function refreshAeds(): void {
-  for (const { marker, props } of aedMarkers) {
-    // Extra sources are display-only by default; their own layer and popup explain that.
-    marker.setOpacity(isExternal(props) || props.scenarios.includes(state.scenario) ? 1 : 0.35);
+  for (const { marker, props } of aeds) marker.setOpacity(props.scenarios.includes(state.scenario) ? 1 : 0.35);
+}
+
+function renderAedKey(data: RegionData): void {
+  const { by_access_class: by } = data.meta.aed_stats;
+  const lists = (data.meta.external_sources ?? []).filter((s) => s.count > 0);
+  const row = (access: AccessClass) =>
+    h('li', null, aedSign(access), h('span', null, `${ACCESS_LABEL[access]} (${fmtInt(by[access])})`));
+  $('aed-key').replaceChildren(
+    row('24/7'),
+    row('restricted'),
+    row('unknown'),
+    ...lists.map((s) =>
+      h(
+        'li',
+        null,
+        aedSign('unknown', true),
+        h('span', null, `mit Ring: nur in einer amtlichen Liste (${fmtInt(s.count)})${s.in_coverage ? '' : ', zählt noch nicht mit'}`),
+      ),
+    ),
+  );
+}
+
+// ------------------------------------------------------------------- gaps
+/**
+ * Populated 100 m cells without an AED in reach, in true size: white squares with an orange edge;
+ * far out, where a cell has only a few pixels, solid orange. The census grid (EPSG:3035) is turned
+ * against north by about (lon - 10°) * sin(lat); checked against pyproj, error below 0.2 m.
+ */
+class GapCells extends L.GridLayer {
+  /** Per cell, in pixels at zoom 0: centre x and y, half an edge to the grid's east as x and y. */
+  private readonly cells: Float64Array;
+
+  constructor(cells: [number, number, number][]) {
+    super({ pane: 'cells', updateWhenIdle: false });
+    const rad = Math.PI / 180;
+    this.cells = new Float64Array(cells.length * 4);
+    cells.forEach(([lon, lat], i) => {
+      const { x, y } = L.CRS.EPSG3857.latLngToPoint(L.latLng(lat, lon), 0);
+      const half = 50 / (156543.03 * Math.cos(lat * rad));
+      const turn = (lon - 10) * rad * Math.sin(((lat + 52) / 2) * rad);
+      this.cells.set([x, y, Math.cos(turn) * half, Math.sin(turn) * half], i * 4);
+    });
+  }
+
+  protected createTile({ x: tx, y: ty, z }: L.Coords): HTMLElement {
+    const { x: size } = this.getTileSize();
+    const tile = document.createElement('canvas');
+    const ratio = Math.min(window.devicePixelRatio || 1, 2);
+    tile.width = tile.height = size * ratio;
+    const ctx = tile.getContext('2d')!;
+    ctx.scale(ratio, ratio);
+    const zoom = 2 ** z;
+    const c = this.cells;
+    for (let i = 0; i < c.length; i += 4) {
+      const x = c[i] * zoom - tx * size;
+      const y = c[i + 1] * zoom - ty * size;
+      const edge = 2 * Math.hypot(c[i + 2], c[i + 3]) * zoom;
+      if (x < -edge || y < -edge || x > size + edge || y > size + edge) continue;
+      const line = Math.min(3, Math.max(1.2, edge * 0.1));
+      // the drawn square leaves a small joint; tiny cells keep at least 2 pixels
+      const f = edge < 4.5 ? Math.max(0.9, 2 / edge) : 0.94 - line / edge;
+      const [a, b] = [c[i + 2] * zoom * f, c[i + 3] * zoom * f];
+      ctx.moveTo(x - a - b, y - b + a);
+      ctx.lineTo(x + a - b, y + b + a);
+      ctx.lineTo(x + a + b, y + b - a);
+      ctx.lineTo(x - a + b, y - b - a);
+      ctx.closePath();
+      ctx.lineWidth = line;
+      ctx.fillStyle = edge < 4.5 ? ORANGE : 'rgba(255, 255, 255, 0.65)';
+      ctx.strokeStyle = edge < 4.5 ? 'transparent' : ORANGE;
+    }
+    ctx.fill();
+    ctx.stroke();
+    return tile;
   }
 }
 
 async function refreshGaps(): Promise<void> {
-  const msg = $('gaps-msg');
-  gapsLayer.clearLayers();
-  msg.hidden = true;
-  if (!state.layers.gaps || !state.data) return;
   const token = ++gapsToken;
+  layers.gaps.clearLayers();
+  gapCount = null;
+  renderGapsMsg();
+  if (!state.layers.gaps || !state.data) return;
   try {
-    const g = await loadGaps(state.data.meta.region, state.scenario, state.radius);
+    const { cells } = await loadGaps(state.data.meta.region, state.scenario, state.radius);
     if (token !== gapsToken) return;
-    let total = 0;
-    for (const [lon, lat, pop] of g.cells) {
-      total += pop;
-      L.circleMarker([lat, lon], {
-        renderer: gapsRenderer,
-        radius: Math.min(7, 2 + Math.sqrt(pop) * 0.8),
-        color: '#7a2e00',
-        weight: 1,
-        fillColor: '#ff8c1a',
-        fillOpacity: 0.75,
-        interactive: false,
-      }).addTo(gapsLayer);
-    }
-    msg.hidden = false;
-    msg.textContent = `${fmtInt(g.cells.length)} bewohnte Zellen (100 m) ohne AED im Radius, zusammen ${fmtInt(total)} Einwohner.`;
+    layers.gaps.addLayer(new GapCells(cells));
+    gapCount = cells.length;
+    renderGapsMsg();
   } catch {
-    if (token !== gapsToken) return;
-    msg.hidden = false;
-    msg.textContent = 'Für diese Kombination liegen keine Lücken-Daten vor.';
+    if (token === gapsToken) $('gaps-msg').textContent = 'Für diese Einstellung gibt es keine Daten zu Lücken.';
   }
 }
 
-function recIcon(n: number, variant: string): L.DivIcon {
-  return L.divIcon({
-    className: `rec-icon v${variant}`,
-    html: `<span>${n}</span>`,
-    iconSize: [26, 26],
-    iconAnchor: [13, 13],
-    popupAnchor: [0, -13],
-  });
+function renderGapsMsg(): void {
+  const { level, id } = scope();
+  const m = metricFor(level, id);
+  $('gaps-msg').textContent =
+    gapCount === null || !m
+      ? ''
+      : `Jedes Quadrat ist ein bewohntes Feld (100\u00a0×\u00a0100\u00a0m) ohne Defi in ${fmtMeters(state.radius)}. ${
+          level === 'district' ? `Im Landkreis sind es ${fmtInt(gapCount)}, dort` : `In ${muniName(id)}`
+        } wohnen ${fmtInt((m.population ?? 0) - (m.covered_population ?? 0))} Menschen${level === 'district' ? '' : ' in solchen Feldern'}.`;
 }
 
-function refreshRecs(): void {
-  recLayer.clearLayers();
-  const box = $('recbox');
-  const summary = $('rec-summary');
-  const msg = $('rec-msg');
-  box.hidden = !state.layers.rec;
-  msg.hidden = true;
-  summary.textContent = '';
-  const data = state.data;
-  if (!state.layers.rec || !data) return;
-  const { items, scenario } = recsFor(state.variant, 'district', data.meta.district_id);
-  const shown = items.filter((r) => r.rank <= state.k);
-  if (!items.length) {
-    msg.hidden = false;
-    msg.textContent = `Für Radius ${fmtInt(state.radius)} m und Variante ${state.variant} liegen keine Empfehlungen vor.`;
-    return;
-  }
-  if (scenario !== state.scenario) {
-    msg.hidden = false;
-    msg.textContent = `Empfehlungen wurden nur für das Szenario „${scenarioShort(scenario)}“ berechnet.`;
-  }
-  for (const r of shown) {
-    const m = L.marker([r.lat, r.lon], {
-      icon: recIcon(r.rank, state.variant),
-      title: `Empfohlener Standort ${r.rank}: ${r.label ?? ''}`,
-      alt: `Empfohlener Standort ${r.rank}`,
-      keyboard: true,
-    });
-    m.bindPopup(() => recPopup(r), { maxWidth: 280 });
-    recLayer.addLayer(m);
-  }
-  const last = shown[shown.length - 1];
-  if (last) {
-    const gain = shown.reduce((a, r) => a + (r.added_population ?? 0), 0);
-    summary.textContent = `${shown.length} neue Standorte erreichen zusätzlich ${fmtInt(gain)} Einwohner; Abdeckung im Kreis danach ${fmtPct(last.cumulative_rate)}.`;
-  }
-}
-
+// ------------------------------------------------------------ suggestions
 function recPopup(r: Recommendation): HTMLElement {
   return h(
     'div',
-    { class: 'popup' },
-    h('strong', null, `Empfohlener Standort ${r.rank}`),
-    h('p', null, r.label ?? 'ohne Bezeichnung'),
+    null,
+    h('h3', null, `Vorschlag ${r.rank}: ${placeLabel(r.label)}`),
     h(
-      'dl',
-      { class: 'kv' },
-      h('dt', null, 'Zugewinn'),
-      h('dd', null, `${fmtInt(r.added_population)} Einwohner`),
-      h('dt', null, 'Abdeckung danach'),
-      h('dd', null, fmtPct(r.cumulative_rate)),
+      'p',
+      null,
+      `Ein Defi hier würde ${fmtInt(r.added_population)} Menschen zusätzlich erreichen. ${state.selected ? 'In der Gemeinde' : 'Im Landkreis'} wären es ${r.rank === 1 ? 'dann' : 'zusammen mit den Vorschlägen davor'} ${fmtPct(r.cumulative_rate)}.`,
     ),
     h('p', { class: 'hint' }, 'Rechnerischer Vorschlag, keine Planung vor Ort.'),
   );
 }
 
-// ----------------------------------------------------------- profile
-function metricRow(dl: HTMLElement, k: string, v: string): void {
-  dl.append(h('dt', null, k), h('dd', null, v));
-}
-
-function renderProfile(): void {
-  const el = $('profile');
-  const data = state.data;
-  if (!data) {
-    el.replaceChildren();
+function refreshRecs(): void {
+  layers.recs.clearLayers();
+  $('recbox').hidden = !state.layers.recs;
+  if (!state.layers.recs || !state.data) return;
+  const items = recsInScope();
+  const { level, id } = scope();
+  const out = $('rec-out');
+  $('k-row').hidden = level === 'municipality';
+  if (!items.length) {
+    out.replaceChildren(h('p', { class: 'hint' }, 'Für diese Auswahl gibt es keine Vorschläge.'));
     return;
   }
-  const sel = state.selected;
-  const isMuni = sel !== null;
-  const id = isMuni ? sel : data.meta.district_id;
-  const level = isMuni ? 'municipality' : 'district';
-  const name = isMuni
-    ? (data.metrics.levels.municipality[id]?.name ?? id)
-    : (data.meta.district_name ?? data.meta.name);
-  const m = metricFor(level, id);
-  const head = h('h2', null, name);
-  const sub = h(
-    'p',
-    { class: 'hint' },
-    isMuni ? 'Gemeinde' : 'Gesamte Region',
-    ` · Radius ${fmtInt(state.radius)} m · ${scenarioShort(state.scenario)}`,
-  );
-  const children: (Node | null)[] = [head, sub];
-  if (!m) {
-    children.push(h('p', null, 'Für diese Auswahl liegen keine Kennzahlen vor.'));
-  } else {
-    children.push(
-      h(
-        'p',
-        { class: 'quote' },
-        h('span', { class: 'big' }, fmtPct(m.coverage_rate)),
-        ` der Einwohner erreichen einen AED (${fmtInt(m.covered_population)} von ${fmtInt(m.population)}).`,
-      ),
+  const list = h('ol', { class: 'rec-list' });
+  for (const r of items) {
+    const name = `Vorschlag ${r.rank}: ${placeLabel(r.label)}`;
+    const marker = L.marker([r.lat, r.lon], {
+      icon: L.divIcon({ className: 'mark', html: recSign(r.rank), iconSize: [34, 34], popupAnchor: [0, -10] }),
+      title: name,
+      alt: name,
+      zIndexOffset: 30000 - r.rank * 1000, // the first ones on top
+    })
+      .bindPopup(() => recPopup(r), { maxWidth: 290 })
+      .addTo(layers.recs);
+    const btn = h(
+      'button',
+      { type: 'button' },
+      recSign(r.rank),
+      h('span', null, placeLabel(r.label)),
+      h('span', { class: 'rec-gain' }, `+ ${fmtInt(r.added_population)}`),
     );
-    const dl = h('dl', { class: 'kv' });
-    if (isMuni) {
-      metricRow(dl, 'Rang im Kreis', m.rank ? `${m.rank} von ${m.rank_of} (1 = beste Abdeckung)` : '–');
-    }
-    metricRow(dl, 'Ø Distanz zum nächsten AED', fmtMeters(m.mean_distance_m));
-    metricRow(dl, 'Median der Distanz', fmtMeters(m.median_distance_m));
-    metricRow(dl, 'AEDs im Gebiet', fmtInt(m.aeds_in_area));
-    metricRow(dl, 'AEDs je 10.000 Einwohner', fmtDec(m.aeds_per_10k));
-    metricRow(dl, 'Zugang unbekannt', fmtPct(m.share_access_unknown));
-    metricRow(dl, 'Angaben fehlen (Zugang/Zeiten)', fmtPct(m.share_aeds_missing_info));
-    children.push(dl);
-    if (m.aeds_in_area === 0) {
-      children.push(h('p', { class: 'hint' }, 'Hier ist in diesem Szenario kein AED eingetragen. OpenStreetMap kann unvollständig sein.'));
-    }
-  }
-  if (isMuni) {
-    const { items, scenario } = recsFor(state.variant, 'municipality', id);
-    const top = items.slice(0, 3);
-    const block = h('div', { class: 'recs' }, h('h3', null, `Empfohlene Standorte (Variante ${state.variant})`));
-    if (!top.length) {
-      block.append(h('p', { class: 'hint' }, 'Keine Empfehlungen für diese Auswahl vorhanden.'));
-    } else {
-      const ol = h('ol');
-      for (const r of top) {
-        const btn = h('button', { type: 'button', class: 'link' }, `${r.label ?? 'Standort'}`);
-        btn.addEventListener('click', () => {
-          map.setView([r.lat, r.lon], Math.max(map.getZoom(), 16));
-          L.popup({ maxWidth: 280 }).setLatLng([r.lat, r.lon]).setContent(recPopup(r)).openOn(map);
-        });
-        ol.append(h('li', null, btn, ` (+${fmtInt(r.added_population)} Einwohner)`));
-      }
-      block.append(ol);
-      if (scenario !== state.scenario) {
-        block.append(h('p', { class: 'hint' }, `Berechnet für das Szenario „${scenarioShort(scenario)}“.`));
-      }
-    }
-    children.push(block);
-    const reset = h('button', { type: 'button', class: 'btn secondary' }, 'Auswahl aufheben');
-    reset.addEventListener('click', () => selectMunicipality(null));
-    children.push(reset);
-  }
-  el.replaceChildren(...children.filter((c): c is Node => c !== null));
-}
-
-function selectMunicipality(ags: string | null, zoom = true): void {
-  const prev = state.selected ? muniById.get(state.selected) : undefined;
-  state.selected = ags;
-  if (prev) (prev as L.Path).setStyle(styleFor((prev as unknown as { feature?: GeoJSON.Feature }).feature));
-  if (ags) {
-    const path = muniById.get(ags) as (L.Path & { getBounds?: () => L.LatLngBounds }) | undefined;
-    if (path) {
-      path.setStyle(styleFor((path as unknown as { feature?: GeoJSON.Feature }).feature));
-      path.bringToFront();
-      if (zoom && path.getBounds) map.fitBounds(path.getBounds(), { padding: [20, 20], maxZoom: 14 });
-    }
-  }
-  renderProfile();
-  updateSheetLabel();
-}
-
-// ------------------------------------------------- layout (mobile bottom sheet)
-const isNarrow = (): boolean => window.matchMedia('(max-width: 767.98px)').matches;
-const sheetOpen = (): boolean => $('panel').classList.contains('open');
-
-function updateSheetLabel(): void {
-  const name = state.selected ? state.data?.metrics.levels.municipality[state.selected]?.name : null;
-  $('sheet-label').textContent = sheetOpen()
-    ? 'Karte vergrößern'
-    : name
-      ? `Steckbrief: ${name}`
-      : 'Filter, Suche und Details';
-}
-
-function setSheet(open: boolean): void {
-  $('panel').classList.toggle('open', open);
-  $('sheet-toggle').setAttribute('aria-expanded', String(open));
-  if (!open) $('panel').scrollTop = 0;
-  updateSheetLabel();
-}
-
-function setupLayout(): void {
-  $('sheet-toggle').addEventListener('click', () => {
-    setSheet(!sheetOpen());
-    if (sheetOpen() && state.selected) $('profile').scrollIntoView({ block: 'start' });
-  });
-  // Buttons that move the map close the sheet so the target is visible.
-  $('side').addEventListener('click', (e) => {
-    const t = (e.target as HTMLElement).closest('button');
-    if (!t || !isNarrow()) return;
-    const showsOnMap = t.closest('.near-links, .recs ol, #muni-table') !== null;
-    const startsPicking = t.id === 'btn-near-pick' && t.getAttribute('aria-pressed') === 'true';
-    if (showsOnMap || startsPicking) {
+    btn.addEventListener('click', () => {
       setSheet(false);
-      window.scrollTo(0, 0);
-    }
-  });
-  // The map fills whatever is left below banner and header, and follows size changes.
-  const setTop = () =>
-    document.documentElement.style.setProperty(
-      '--top-h',
-      `${document.querySelector<HTMLElement>('.site-header')!.getBoundingClientRect().bottom + window.scrollY}px`,
-    );
-  setTop();
-  window.addEventListener('resize', setTop);
-  new ResizeObserver(() => map.invalidateSize()).observe($('map'));
+      map.setView([r.lat, r.lon], Math.max(map.getZoom(), 15));
+      marker.openPopup();
+    });
+    list.append(h('li', null, btn));
+  }
+  const gain = items.reduce((sum, r) => sum + (r.added_population ?? 0), 0);
+  const day = state.data.metrics.levels[level][id]?.radii[String(state.radius)]?.all;
+  out.replaceChildren(
+    h(
+      'p',
+      null,
+      `${items.length === 1 ? 'Ein neuer Defi würde' : `${items.length} neue Defis würden`} ${fmtInt(gain)} Menschen zusätzlich erreichen: `,
+      h('strong', null, `${fmtPct(items[items.length - 1].cumulative_rate)} statt ${fmtPct(day?.coverage_rate)}`),
+      ` ${level === 'district' ? 'im Landkreis' : 'in der Gemeinde'}.`,
+    ),
+    list,
+    h(
+      'p',
+      { class: 'hint' },
+      'Zahl rechts: Menschen, die zusätzlich erreicht werden. Rechnerische Vorschläge, keine Planung vor Ort.',
+      state.scenario !== 'all' && ' Berechnet für die Ansicht Tag.',
+    ),
+  );
 }
 
-// ------------------------------------------------------------- table
+// ---------------------------------------------------------------- results
+function renderAnswer(): void {
+  const { meta } = state.data!;
+  const { level, id } = scope();
+  const m = metricFor(level, id);
+  $('title').textContent =
+    level === 'municipality'
+      ? `Wie gut ist ${muniName(id)} versorgt?`
+      : `Wie gut ist ${/^(Landk|K)reis /.test(meta.name) ? 'der ' : ''}${meta.name} versorgt?`;
+  $('btn-back').hidden = level === 'district';
+  $('answer').replaceChildren(
+    h(
+      'p',
+      { class: 'answer-main' },
+      h('strong', { class: 'big' }, fmtPct(m?.coverage_rate)),
+      h('span', null, `der Menschen wohnen höchstens ${fmtMeters(state.radius)} Fußweg von einem eingetragenen Defi entfernt.`),
+    ),
+    h(
+      'p',
+      { class: 'hint' },
+      `${fmtInt(m?.covered_population)} von ${fmtInt(m?.population)} · Ansicht ${viewOf(state.scenario).label} · Stand ${fmtDate(meta.snapshot_date)}`,
+    ),
+  );
+}
+
+/** Shares as strips: blue = reached, white with orange edge = gap. */
+function bars(caption: string, rows: { label: string; rate: number | null | undefined; on?: boolean }[]): HTMLElement {
+  return h(
+    'div',
+    { class: 'bars' },
+    h('h3', null, caption),
+    h(
+      'ul',
+      null,
+      ...rows.map((r) =>
+        h(
+          'li',
+          r.on ? { class: 'on' } : null,
+          h('span', null, r.label),
+          h('span', { class: 'bar', 'aria-hidden': 'true' }, h('span', { style: `width:${(r.rate ?? 0) * 100}%` })),
+          h('span', { class: 'bar-value' }, fmtPct(r.rate)),
+        ),
+      ),
+    ),
+  );
+}
+
+function renderFacts(): void {
+  const data = state.data!;
+  const { level, id } = scope();
+  const m = metricFor(level, id);
+  if (!m) {
+    $('facts').replaceChildren(h('p', null, 'Für diese Auswahl gibt es keine Zahlen.'));
+    return;
+  }
+  const isMuni = level === 'municipality';
+  const munis = data.municipalities.features.map((f) => f.properties);
+  const tied = munis.filter((p) => metricFor('municipality', p.ags)?.rank === m.rank).length - 1;
+  const vgId = munis.find((p) => p.ags === id)?.vg_ars;
+  const vg = isMuni && vgId ? metricFor('vg', vgId) : undefined;
+  $('facts').replaceChildren(
+    bars(
+      'Anteil nach Entfernung',
+      data.meta.radii_m.map((r) => ({
+        label: `${fmtMeters(r)}`,
+        rate: metricFor(level, id, r)?.coverage_rate,
+        on: r === state.radius,
+      })),
+    ),
+    ...(isMuni
+      ? [
+          bars(`Vergleich bei ${fmtMeters(state.radius)}`, [
+            { label: muniName(id), rate: m.coverage_rate, on: true },
+            // Municipalities without a Verbandsgemeinde are their own unit; no second line for them.
+            ...(vg && vg.population !== m.population
+              ? [{ label: `VG ${data.metrics.levels.vg[vgId!].name}`, rate: vg.coverage_rate }]
+              : []),
+            { label: 'Landkreis', rate: metricFor('district', data.meta.district_id)?.coverage_rate },
+          ]),
+        ]
+      : []),
+    kv([
+      ['Platz im Landkreis', isMuni && m.rank ? `${m.rank} von ${m.rank_of}${tied ? `, geteilt mit ${tied} weiteren` : ''}` : null],
+      ['Typischer Weg zum Defi (Median)', fmtMeters(m.median_distance_m)],
+      ['Durchschnittlicher Weg', fmtMeters(m.mean_distance_m)],
+      [state.scenario === 'all' ? 'Eingetragene Defis' : 'Defis, die mitzählen', fmtInt(m.aeds_in_area)],
+      ['davon Zeiten unbekannt', m.share_access_unknown !== null && fmtPct(m.share_access_unknown)],
+      ['davon Angaben unvollständig', m.share_aeds_missing_info !== null && fmtPct(m.share_aeds_missing_info)],
+      ['Defis je 10.000 Menschen', fmtDec(m.aeds_per_10k)],
+    ]),
+    h(
+      'p',
+      { class: 'hint' },
+      m.aeds_in_area
+        ? `Median: Die Hälfte der Menschen hat es weiter. Weg = Luftlinie × ${fmtDec(data.meta.detour_factor)}. Angaben unvollständig: Zugang oder Zeiten fehlen im Eintrag.`
+        : `Hier ist kein Defi eingetragen${state.scenario === 'all' ? '' : ', der in dieser Ansicht zählt'}. Das heißt nicht, dass es keinen gibt.`,
+    ),
+  );
+}
+
 function renderTable(): void {
-  const body = document.querySelector<HTMLTableSectionElement>('#muni-table tbody');
-  const data = state.data;
-  if (!body || !data) return;
-  const rows = data.municipalities.features
-    .map((f) => ({ p: f.properties, m: metricFor('municipality', f.properties.ags) }))
-    .sort((a, b) => (b.m?.coverage_rate ?? -1) - (a.m?.coverage_rate ?? -1));
-  body.replaceChildren(
+  const rows = state
+    .data!.municipalities.features.map((f) => ({ p: f.properties, m: metricFor('municipality', f.properties.ags) }))
+    .sort((a, b) => (b.m?.coverage_rate ?? -1) - (a.m?.coverage_rate ?? -1) || a.p.name.localeCompare(b.p.name, 'de'));
+  document.querySelector('#muni-table tbody')!.replaceChildren(
     ...rows.map(({ p, m }) => {
       const btn = h('button', { type: 'button', class: 'link' }, p.name);
-      btn.addEventListener('click', () => {
-        selectMunicipality(p.ags);
-        $('map').scrollIntoView({ block: 'nearest' });
-      });
+      btn.addEventListener('click', () => select(p.ags));
       return h(
         'tr',
-        null,
+        p.ags === state.selected ? { class: 'on' } : null,
         h('td', null, m?.rank ? String(m.rank) : '–'),
         h('th', { scope: 'row' }, btn),
-        h('td', null, fmtPct(m?.coverage_rate)),
+        h('td', null, h('span', { class: 'swatch', style: `background:${colorFor(m?.coverage_rate)}` }), fmtPct(m?.coverage_rate)),
         h('td', null, fmtInt(m?.population)),
       );
     }),
   );
 }
 
-// ------------------------------------------------------------ search
-function norm(s: string): string {
-  return s.toLocaleLowerCase('de').normalize('NFD').replace(/\p{Diacritic}/gu, '');
+/** `zoom` is off for clicks on the map: there the user already sees the place. */
+function select(ags: string | null, zoom = true): void {
+  state.selected = ags;
+  outline.clearLayers();
+  const feature = state.data?.municipalities.features.find((f) => f.properties.ags === ags);
+  if (feature) {
+    const line = (color: string, weight: number) =>
+      L.geoJSON(feature, { pane: 'outline', interactive: false, style: { fill: false, color, weight } }).addTo(outline);
+    line(WHITE, 6);
+    line(NAVY, 3);
+  }
+  $<HTMLInputElement>('inp-search').value = ags ? muniName(ags) : '';
+  setSheet(false);
+  refresh();
+  if (!zoom) return;
+  $('panel-scroll').scrollTop = 0; // chosen in the panel: show (and read out) the answer
+  $('title').focus({ preventScroll: true });
+  fit(feature ? L.geoJSON(feature).getBounds() : null);
 }
 
+/** Shows the bounds, or the whole district. Heading and answer decide how much room the map has. */
+function fit(bounds: L.LatLngBounds | null): void {
+  placeMap();
+  const [w, s, e, n] = state.data!.meta.bbox;
+  if (bounds) map.fitBounds(bounds, { padding: [24, 24], maxZoom: 14 });
+  else map.fitBounds([[s, w], [n, e]], { paddingTopLeft: [8, 8], paddingBottomRight: [8, 24] });
+}
+
+/** Everything that depends on distance, view or selection. */
+function refresh(): void {
+  if (!state.data) return;
+  $('scenario-note').textContent =
+    viewOf(state.scenario).note + (state.scenario === 'all' ? '' : ' Die anderen sind auf der Karte blass.');
+  renderAnswer();
+  renderFacts();
+  renderTable();
+  refreshAreas();
+  refreshAeds();
+  refreshRecs();
+  renderGapsMsg();
+}
+
+// ----------------------------------------------------------------- search
+const norm = (s: string): string => s.toLocaleLowerCase('de').normalize('NFD').replace(/\p{Diacritic}/gu, '');
+
+/** Combobox: the list opens on typing, clicking or arrow keys; the focus stays in the field. */
 function setupSearch(): void {
   const input = $<HTMLInputElement>('inp-search');
   const list = $('search-results');
+  let active = -1;
+
+  const items = () => [...list.querySelectorAll<HTMLElement>('[data-ags]')];
   const close = () => {
     list.hidden = true;
+    input.setAttribute('aria-expanded', 'false');
+    input.removeAttribute('aria-activedescendant');
   };
-  const choose = (ags: string) => {
-    const name = state.data?.metrics.levels.municipality[ags]?.name ?? '';
-    input.value = name;
-    close();
-    selectMunicipality(ags);
+  const mark = (i: number) => {
+    const all = items();
+    active = all.length ? (i + all.length) % all.length : -1;
+    all.forEach((el, n) => el.setAttribute('aria-selected', String(n === active)));
+    all[active]?.scrollIntoView({ block: 'nearest' });
+    if (all[active]) input.setAttribute('aria-activedescendant', all[active].id);
   };
-  const update = () => {
-    const q = norm(input.value.trim());
+  const open = (query: string) => {
+    const q = norm(query.trim());
     const data = state.data;
-    list.replaceChildren();
-    if (!q || !data) return close();
+    if (!data) return;
     const hits = data.municipalities.features
       .map((f) => f.properties)
       .filter((p) => norm(p.name).includes(q))
-      .sort((a, b) => Number(norm(b.name).startsWith(q)) - Number(norm(a.name).startsWith(q)) || a.name.localeCompare(b.name, 'de'))
-      .slice(0, 8);
-    if (!hits.length) {
-      list.append(h('li', { class: 'none' }, 'Keine Gemeinde gefunden'));
-    }
-    for (const p of hits) {
-      const li = h('li');
-      const b = h('button', { type: 'button' }, p.name);
-      b.addEventListener('click', () => choose(p.ags));
-      li.append(b);
-      list.append(li);
-    }
+      .sort((a, b) => Number(norm(b.name).startsWith(q)) - Number(norm(a.name).startsWith(q)) || a.name.localeCompare(b.name, 'de'));
+    list.replaceChildren(
+      ...hits.map((p) => {
+        const vg = p.vg_ars ? data.metrics.levels.vg[p.vg_ars]?.name : null;
+        return h(
+          'li',
+          { role: 'option', id: `opt-${p.ags}`, 'data-ags': p.ags, 'aria-selected': 'false' },
+          p.name,
+          vg && vg !== p.name && h('span', { class: 'hint' }, ` VG ${vg}`),
+        );
+      }),
+      ...(hits.length ? [] : [h('li', { class: 'none', role: 'option', 'aria-disabled': 'true' }, 'Keine Gemeinde gefunden')]),
+    );
     list.hidden = false;
+    list.scrollTop = 0;
+    input.setAttribute('aria-expanded', 'true');
+    input.removeAttribute('aria-activedescendant');
+    active = -1;
   };
-  input.addEventListener('input', update);
+  const choose = (el: HTMLElement | null | undefined) => {
+    if (!el?.dataset.ags) return;
+    close();
+    input.blur();
+    select(el.dataset.ags);
+  };
+
+  input.addEventListener('input', () => open(input.value));
+  input.addEventListener('click', () => {
+    input.select();
+    if (list.hidden) open('');
+  });
+  input.addEventListener('blur', () => {
+    close();
+    input.value = state.selected ? muniName(state.selected) : '';
+  });
   input.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') close();
-    if (e.key === 'Enter') {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
       e.preventDefault();
-      list.querySelector<HTMLButtonElement>('button')?.click();
-    }
-    if (e.key === 'ArrowDown') {
+      if (list.hidden) open('');
+      mark(active + (e.key === 'ArrowDown' ? 1 : active < 0 ? 0 : -1));
+    } else if (e.key === 'Enter') {
       e.preventDefault();
-      list.querySelector<HTMLButtonElement>('button')?.focus();
-    }
+      if (!list.hidden) choose(items()[Math.max(active, 0)]);
+    } else if (e.key === 'Escape') close();
   });
-  list.addEventListener('keydown', (e) => {
-    const t = e.target as HTMLElement;
-    const li = t.closest('li');
-    if (e.key === 'ArrowDown') {
-      e.preventDefault();
-      li?.nextElementSibling?.querySelector('button')?.focus();
-    } else if (e.key === 'ArrowUp') {
-      e.preventDefault();
-      const prev = li?.previousElementSibling?.querySelector('button');
-      (prev ?? input).focus();
-    } else if (e.key === 'Escape') {
-      close();
-      input.focus();
-    }
-  });
+  list.addEventListener('mousedown', (e) => e.preventDefault()); // keep the focus in the field
+  list.addEventListener('click', (e) => choose((e.target as HTMLElement).closest<HTMLElement>('[data-ags]')));
 }
 
-// -------------------------------------------------------------- setup
-function refreshAll(): void {
-  refreshChoropleth();
-  refreshAeds();
-  renderKpis();
-  renderTable();
-  renderProfile();
-  void refreshGaps();
-  refreshRecs();
+// ------------------------------------------------------ layout and controls
+/** The sheet exists only on phones (style.css shows its button there). */
+const isSheet = (): boolean => getComputedStyle($('sheet-toggle')).display !== 'none';
+const sheetOpen = (): boolean => $('panel').classList.contains('open');
+
+function setSheet(open: boolean): void {
+  $('panel').classList.toggle('open', open);
+  $('sheet-toggle').setAttribute('aria-expanded', String(open));
+  $('sheet-toggle').textContent = open ? 'Karte zeigen' : 'Suche, Einstellungen, Details';
+  if (!open && isSheet()) $('panel-scroll').scrollTop = 0;
 }
 
-function syncLayerVisibility(): void {
-  const set = (layer: L.Layer, on: boolean) => {
-    if (on && !map.hasLayer(layer)) layer.addTo(map);
-    if (!on && map.hasLayer(layer)) layer.remove();
-  };
-  set(aedLayer, state.layers.aeds);
-  set(extLayer, state.layers.ext);
-  set(gapsLayer, state.layers.gaps);
-  set(recLayer, state.layers.rec);
+/** The map ends where the closed sheet begins, so nothing on it is covered. */
+function placeMap(): void {
+  if (!sheetOpen()) $('main').style.setProperty('--peek', `${$('panel').offsetHeight}px`);
+  map.invalidateSize();
 }
 
-function fillControls(data: RegionData): void {
-  const meta = data.meta;
-  const radii = meta.radii_m;
-  if (!radii.includes(state.radius)) state.radius = radii.includes(300) ? 300 : radii[0];
-  if (!meta.scenarios.includes(state.scenario)) state.scenario = meta.scenarios[0];
-  if (!meta.variants.includes(state.variant)) state.variant = meta.variants[0];
-  $('sel-radius').replaceChildren(...radii.map((r) => option(String(r), `${fmtInt(r)} m`, r === state.radius)));
-  $('sel-scenario').replaceChildren(
-    ...meta.scenarios.map((s) => option(s, scenarioLabel(s), s === state.scenario)),
-  );
-  const extCount = (meta.external_sources ?? []).reduce((a, e) => a + e.count, 0);
-  $('ext-row').hidden = extCount === 0;
-  $('ext-count').textContent = fmtInt(extCount);
-  $<HTMLInputElement>('chk-ext').checked = extCount > 0 && state.layers.ext;
-  const kmax = Math.max(1, Math.min(20, meta.k_max_district || 20));
-  const rng = $<HTMLInputElement>('rng-k');
-  rng.max = String(kmax);
-  state.k = Math.min(state.k, kmax);
-  rng.value = String(state.k);
-  $('out-k').textContent = String(state.k);
+function setupLayout(): void {
+  $('sheet-toggle').addEventListener('click', () => setSheet(!sheetOpen()));
+  const observer = new ResizeObserver(placeMap);
+  observer.observe($('panel'));
+  observer.observe($('map'));
+}
 
-  const seg = $('seg-variant');
-  seg.replaceChildren(
-    ...meta.variants.map((v) => {
-      const input = h('input', { type: 'radio', name: 'variant', value: v });
-      input.checked = v === state.variant;
-      input.addEventListener('change', () => {
-        state.variant = v;
-        renderProfile();
-        refreshRecs();
-      });
-      return h('label', { class: 'radio' }, input, ` ${VARIANT_LABEL[v] ?? v}`);
+/** Row of radio buttons that look like one switch. */
+function segments(box: HTMLElement, name: string, options: [string, string][], value: string, onChange: (v: string) => void): void {
+  box.replaceChildren(
+    ...options.map(([v, label]) => {
+      const input = h('input', { type: 'radio', name, value: v });
+      input.checked = v === value;
+      input.addEventListener('change', () => onChange(v));
+      return h('label', null, input, h('span', null, label));
     }),
   );
 }
 
-function fillStaticPages(data: RegionData): void {
-  const meta = data.meta;
-  const dl = $('meth-sources');
-  dl.replaceChildren(
-    h('dt', null, 'Region'),
-    h('dd', null, meta.name),
-    h('dt', null, 'AED-Standorte (OpenStreetMap)'),
-    h('dd', null, `Snapshot vom ${fmtDate(meta.snapshot_date)}; Auswertung gegen diesen festen Datenstand, nicht gegen Live-Daten.`),
-    h('dt', null, 'Bevölkerung (Zensus 2022, 100-m-Gitter)'),
-    h('dd', null, `Stichtag ${meta.census_date}`),
-    h('dt', null, 'Verwaltungsgrenzen (BKG VG250)'),
-    h('dd', null, `Stand ${meta.boundaries_date}`),
-    ...(meta.external_sources ?? []).flatMap((e) => [
-      h('dt', null, `Weitere AED-Quelle: ${e.name}`),
-      h(
-        'dd',
-        null,
-        `${fmtInt(e.count)} zusätzliche AEDs${e.already_in_osm ? ` (weitere ${fmtInt(e.already_in_osm)} standen schon in OpenStreetMap)` : ''}, abgerufen ${fmtDate(e.retrieved_date)}; Zugang und Öffnungszeiten unbekannt; ${e.in_coverage ? 'in der Abdeckung mitgezählt' : 'nicht in der Abdeckungsberechnung enthalten'}. Lizenz: ${e.license ?? 'nicht ausgewiesen'}.`,
-      ),
-    ]),
-    h('dt', null, 'Daten erzeugt am'),
-    h('dd', null, fmtDate(meta.generated_at)),
-    h('dt', null, 'Quellenvermerke'),
-    h('dd', null, h('ul', null, ...meta.attributions.map((a) => h('li', null, a)))),
+function fillControls(data: RegionData): void {
+  const { meta } = data;
+  if (!meta.radii_m.includes(state.radius)) state.radius = meta.radii_m[0];
+  if (!meta.scenarios.includes(state.scenario)) state.scenario = meta.scenarios[0];
+  if (!meta.variants.includes(state.variant)) state.variant = meta.variants[0];
+  const sel = $<HTMLSelectElement>('sel-radius');
+  sel.replaceChildren(...meta.radii_m.map((r) => h('option', { value: String(r) }, `${fmtMeters(r)} Fußweg`)));
+  sel.value = String(state.radius);
+  segments($('seg-scenario'), 'scenario', meta.scenarios.map((s) => [s, viewOf(s).label]), state.scenario, (s) => {
+    state.scenario = s;
+    refresh();
+    void refreshGaps();
+  });
+  const variants: Record<string, string> = { A: 'überall im Ort', B: 'öffentliche Orte' };
+  segments($('seg-variant'), 'variant', meta.variants.map((v) => [v, variants[v] ?? v]), state.variant, (v) => {
+    state.variant = v;
+    refreshRecs();
+  });
+  $<HTMLInputElement>('rng-k').max = String(meta.k_max_district || 20);
+  renderAedKey(data);
+  $('sources').replaceChildren(
+    'Daten: ',
+    extLink('https://www.openstreetmap.org/copyright', '© OpenStreetMap-Mitwirkende'),
+    ` (ODbL), Stand ${fmtDate(meta.snapshot_date)}`,
+    ...(meta.external_sources ?? []).map((s) => {
+      const url = safeHttpUrl(s.url);
+      return h('span', null, ' · ', url ? extLink(url, s.name) : s.name, `, abgerufen ${fmtDate(s.retrieved_date)}`);
+    }),
+    ...meta.attributions.filter((a) => !a.includes('OpenStreetMap')).map((a) => ` · ${a}`),
   );
-  $('meth-detour').textContent = meta.detour_factor !== null ? fmtDec(meta.detour_factor).replace(/,0$/, '') : '–';
-  $('meth-radii').textContent = meta.radii_m.map((r) => `${fmtInt(r)} m`).join(', ');
-  $('footer-attrib').replaceChildren(
-    ...meta.attributions.filter((a) => !a.includes('OpenStreetMap')).map((a, i, arr) =>
-      document.createTextNode(a + (i < arr.length - 1 ? ' · ' : '')),
-    ),
-    document.createTextNode(` · AED-Datenstand: ${fmtDate(meta.snapshot_date)}`),
-  );
-}
-
-async function openRegion(key: string): Promise<void> {
-  showError(null);
-  try {
-    const data = await loadRegion(key);
-    state.data = data;
-    state.selected = null;
-    updateSheetLabel();
-    fillControls(data);
-    fillStaticPages(data);
-    buildMunicipalities();
-    buildAeds();
-    syncLayerVisibility();
-    const [w, s, e, n] = data.meta.bbox;
-    map.fitBounds([[s, w], [n, e]], { padding: [10, 10] });
-    renderAedStat();
-    refreshAll();
-  } catch (err) {
-    state.data = null;
-    showError(
-      err instanceof DataError
-        ? `Für die Region „${key}“ fehlen Dateien (${err.message}).`
-        : 'Die Daten konnten nicht gelesen werden.',
-    );
-  }
 }
 
 function bindControls(): void {
+  $('btn-back').addEventListener('click', () => select(null));
   $('sel-radius').addEventListener('change', (e) => {
     state.radius = Number((e.target as HTMLSelectElement).value);
-    refreshAll();
+    refresh();
+    void refreshGaps();
   });
-  $('sel-scenario').addEventListener('change', (e) => {
-    state.scenario = (e.target as HTMLSelectElement).value;
-    refreshAll();
-  });
-  const layerBox = (id: string, key: keyof State['layers']) =>
-    $<HTMLInputElement>(id).addEventListener('change', (e) => {
+  for (const key of ['aeds', 'gaps', 'recs'] as const) {
+    $<HTMLInputElement>(`chk-${key}`).addEventListener('change', (e) => {
       state.layers[key] = (e.target as HTMLInputElement).checked;
-      syncLayerVisibility();
-      void refreshGaps();
+      showLayers();
+      if (key === 'gaps') void refreshGaps();
+      refreshAreas();
       refreshRecs();
     });
-  layerBox('chk-aeds', 'aeds');
-  layerBox('chk-ext', 'ext');
-  layerBox('chk-gaps', 'gaps');
-  layerBox('chk-rec', 'rec');
-  $<HTMLInputElement>('rng-k').addEventListener('input', (e) => {
+  }
+  $('rng-k').addEventListener('input', (e) => {
     state.k = Number((e.target as HTMLInputElement).value);
     $('out-k').textContent = String(state.k);
     refreshRecs();
@@ -858,59 +748,74 @@ function bindControls(): void {
   setupLayout();
   // Registered before setupNearby: isPicking() is still true when this handler runs.
   map.on('click', () => {
-    if (nearby?.isPicking() && isNarrow()) setSheet(true);
+    if (nearby?.isPicking() && isSheet()) {
+      setSheet(true);
+      setTimeout(() => $('h-near').scrollIntoView({ block: 'start' }));
+    }
   });
   nearby = setupNearby({
     map,
-    getAeds: () => aedMarkers,
+    getAeds: () => aeds,
     getDetour: () => state.data?.meta.detour_factor ?? 1.3,
     getSnapshot: () => state.data?.meta.snapshot_date,
   });
+  // These buttons lead to the map, so the sheet has to make room.
+  $('btn-near-pick').addEventListener('click', () => {
+    if (nearby?.isPicking()) setSheet(false);
+  });
+  $('near-out').addEventListener('click', (e) => {
+    if ((e.target as HTMLElement).closest('button')) setSheet(false);
+  });
 }
 
-// ------------------------------------------------------------- routing
-function route(initial = false): void {
-  const hash = location.hash.replace(/^#\/?/, '');
-  const view = hash === 'melden' || hash === 'methodik' ? hash : 'map';
-  for (const id of ['map', 'melden', 'methodik']) {
-    $(`view-${id}`).hidden = id !== view;
+function showLayers(): void {
+  for (const key of ['aeds', 'gaps', 'recs'] as const) {
+    if (state.layers[key]) layers[key].addTo(map);
+    else layers[key].remove();
   }
-  document.querySelectorAll<HTMLAnchorElement>('[data-nav]').forEach((a) => {
-    if (a.dataset.nav === view) a.setAttribute('aria-current', 'page');
-    else a.removeAttribute('aria-current');
-  });
-  document.title =
-    view === 'melden'
-      ? 'Fehlenden Defi melden – Defi-Lücke'
-      : view === 'methodik'
-        ? 'Methodik und Grenzen – Defi-Lücke'
-        : 'Defi-Lücke – AED-Versorgung auf der Karte';
-  if (view === 'map') setTimeout(() => map.invalidateSize(), 0);
-  if (!initial) {
-    window.scrollTo(0, 0);
-    $('main').focus({ preventScroll: true });
+}
+
+// ------------------------------------------------------------------ start
+function showError(message: string): void {
+  const el = $('data-error');
+  el.hidden = false;
+  el.textContent = `${message} Die Dateien erzeugt die Pipeline, sie liegen unter web/public/data/ (siehe README).`;
+  $('answer').replaceChildren();
+}
+
+async function openRegion(key: string): Promise<void> {
+  try {
+    const data = await loadRegion(key);
+    state.data = data;
+    state.selected = null;
+    outline.clearLayers();
+    $('data-error').hidden = true;
+    fillControls(data);
+    buildAreas(data);
+    buildAeds(data);
+    showLayers();
+    refresh();
+    fit(null);
+    onZoom();
+    void refreshGaps();
+    const zoom = map.getZoom();
+    void document.fonts.ready.then(() => {
+      // the final fonts change the height of the sheet and with it the room for the map
+      if (map.getZoom() === zoom && !state.selected) fit(null);
+    });
+  } catch (err) {
+    state.data = null;
+    showError(err instanceof DataError ? `Für „${key}“ fehlen Daten.` : 'Die Daten konnten nicht gelesen werden.');
+    console.error(err);
   }
 }
 
 async function init(): Promise<void> {
   bindControls();
-  renderLegend();
-  window.addEventListener('hashchange', () => route());
-  route(true);
-
-  let regions: RegionIndexEntry[] = [];
-  try {
-    regions = await loadRegions();
-  } catch {
-    showError('Die Regionsliste (regions.json) fehlt.');
-    return;
-  }
-  if (!regions.length) {
-    showError('Die Regionsliste ist leer.');
-    return;
-  }
+  const regions = await loadRegions().catch(() => []);
+  if (!regions.length) return showError('Es wurden keine Daten gefunden.');
   const sel = $<HTMLSelectElement>('sel-region');
-  sel.replaceChildren(...regions.map((r, i) => option(r.key, r.name ?? r.key, i === 0)));
+  sel.replaceChildren(...regions.map((r) => h('option', { value: r.key }, r.name)));
   $('region-row').hidden = regions.length < 2;
   sel.addEventListener('change', () => void openRegion(sel.value));
   await openRegion(regions[0].key);

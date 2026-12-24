@@ -10,5 +10,4 @@ export const TILE_MAX_ZOOM = 19;
 /** Where the pipeline puts the data (relative to the page, works under any base path). */
 export const DATA_BASE = `${import.meta.env.BASE_URL}data/`;
 
-export const OPENSTREETMAP_URL = 'https://www.openstreetmap.org';
 export const OPENAEDMAP_URL = 'https://openaedmap.org';

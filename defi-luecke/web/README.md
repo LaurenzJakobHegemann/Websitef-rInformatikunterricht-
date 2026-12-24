@@ -1,47 +1,51 @@
 # Defi-Lücke – Web-App
 
-Statische Seite (Vite + TypeScript + Leaflet), die nur vorberechnete Dateien aus der Pipeline lädt.
-Kein Backend, keine Cookies, keine Tracker, keine externen Schriftarten (alles wird gebündelt).
-Einzige externe Anfrage: Kartenkacheln von `tile.openstreetmap.org` (URL in `src/config.ts`).
+Statische Website (Vite, TypeScript, Leaflet). Sie lädt nur fertig berechnete Dateien aus der Pipeline.
+Kein Backend, keine Cookies, keine Tracker, keine fremden Schriften. Von außen kommen nur die Kartenbilder
+von `tile.openstreetmap.org` (Adresse in `src/config.ts`).
+
+## Seiten
+
+| Datei | Inhalt | Code |
+|---|---|---|
+| `index.html` | Deutschlandkarte (Startseite) | `src/national*.ts`, `cells.ts`, `hints.ts`, `national.css` |
+| `kreis.html` | Kreisanalyse Bernkastel-Wittlich | `src/main.ts`, `nearby.ts`, `style.css` |
+| `melden.html` | Fehlenden Defi eintragen | `src/page.ts`, `style.css` |
+| `methodik.html` | Methode, Quellen, Grenzen, Datenschutz | `src/methodik.ts`, `page.ts`, `style.css` |
+| `deutschland.html` | Weiterleitung für alte Links | – |
+
+Alte Adressen `kreis.html#/melden` und `kreis.html#/methodik` leiten auf die eigenen Seiten weiter.
+
+Gemeinsam: `tokens.css` (Farben, Schriften, Maße), `shell.css` und `shell.ts` (112-Leiste, Kopfzeile, Menü, Knöpfe),
+`brand.ts` (Farben für Karte und SVG), `colors.ts` (Kartenzeichen und Farbstufen der Kreisseite), `format.ts` (Zahlen, Datum,
+sicheres Erzeugen von HTML). Gestaltungsregeln: [`docs/design/README.md`](../docs/design/README.md).
 
 ## Befehle
 
 ```bash
-npm install          # einmalig
-npm run dev          # Entwicklungsserver
-npm run typecheck    # TypeScript prüfen
-npm run build        # Typprüfung + statischer Build nach dist/
-npm run preview      # fertigen Build lokal ansehen
+npm install            # einmalig
+npm run dev            # Entwicklungsserver
+npm run build          # Typprüfung und Website nach dist/
+npm run preview        # fertige Website lokal ansehen
+npm run build:single   # Kreisanalyse als eine Datei, siehe unten
 ```
 
 ## Daten
 
-Die Web-App erwartet `public/data/regions.json` und je Region `public/data/<region>/…`.
-Sie werden von der Pipeline erzeugt (im Projektordner `defi-luecke/`):
+| Ordner | Inhalt | Erzeugt von (im Ordner `defi-luecke/`) |
+|---|---|---|
+| `public/data/de/` | Deutschlandkarte, Quellen, Risikogewichte | `python -m pipeline.national build` |
+| `public/data/bernkastel-wittlich/` | Kreisanalyse | `python -m pipeline.cli export-web --region bernkastel-wittlich` |
 
-```bash
-python -m pipeline.cli export-web --region bernkastel-wittlich
-```
-
-Fehlen die Dateien, zeigt die Seite einen freundlichen Hinweis. Es werden keine Beispieldaten mitgeliefert.
-Dateien: `meta.json`, `metrics.json`, `municipalities.geojson`, `aeds.geojson`,
-`recommendations.json`, `gaps_<szenario>_<radius>.json`.
+Wie ein neuer Datenstand entsteht, steht in der [Projekt-README](../README.md). Zahlen und Quellentabelle der Methodikseite kommen beim Laden aus `public/data/de/meta.json`. Fehlen Dateien, zeigt die Seite einen
+Hinweis. Es gibt keine Beispieldaten.
 
 ## Veröffentlichen
 
-`dist/` enthält relative Pfade (`base: './'`) und läuft deshalb auch in einem Unterordner
-(z. B. GitHub Pages). Vor dem Build die Daten nach `public/data/` exportieren.
+`dist/` läuft mit relativen Pfaden auf jedem statischen Hoster, auch in einem Unterordner. Vor dem Build die Daten exportieren.
 
-## Weitergeben
+## Kreisanalyse als einzelne Datei
 
-### Eine einzelne Datei (ohne Installation)
-
-```bash
-npm run build:single
-```
-
-Erzeugt `dist-single/defi-luecke.html` (rund 3 MB). Darin stecken Code, Stil und alle Daten. Die Datei lässt sich per E-Mail, Messenger oder USB-Stick weitergeben und mit einem Doppelklick im Browser öffnen, auch am Handy. Es wird kein Webserver gebraucht. Nur der Kartenhintergrund kommt aus dem Internet (OpenStreetMap-Kacheln); ohne Verbindung fehlt er, alles andere funktioniert.
-
-### Als Webseite mit eigener Adresse
-
-`npm run build` erzeugt den Ordner `dist/`. Diesen Ordner kann jeder statische Hoster ausliefern, zum Beispiel GitHub Pages, Cloudflare Pages oder Netlify (dort lässt sich der Ordner einfach per Drag-and-drop hochladen). Es gibt kein Backend, keine Datenbank und keine Cookies.
+`npm run build:single` erzeugt `dist-single/defi-luecke.html` (rund 3 MB) mit Code, Schriften, Logo und allen Kreisdaten. Die Datei
+öffnet sich per Doppelklick, auch vom USB-Stick und ohne Webserver. Ohne Internet fehlt nur der Kartenhintergrund. Die anderen
+Seiten sind nicht enthalten, deshalb gibt es dort keine Navigation.

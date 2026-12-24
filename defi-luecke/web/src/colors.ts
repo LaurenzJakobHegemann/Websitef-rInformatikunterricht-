@@ -1,26 +1,30 @@
-// 5 classes from red (low coverage) over yellow to green (high coverage), ColorBrewer RdYlGn.
-// Team feedback 2026-12-20: green should mean "good". Red and green also differ in lightness
-// and every class has a numeric label in the legend, so the map stays readable with
-// red-green colour vision deficiency (docs/entscheidungen.md).
-export const SCALE = ['#a50026', '#f46d43', '#fee08b', '#a6d96a', '#1a9850'] as const;
-export const NO_DATA = '#bdbdbd';
+// Colours and map signs of the district page and the text pages. The colour values live in
+// brand.ts, the meaning of every sign in docs/design/README.md, the drawing in style.css.
+import { aedSvg, COVERAGE, NO_DATA } from './brand';
+import { h } from './format';
+import type { AccessClass } from './types';
 
-export interface Classes {
-  /** upper bounds (fractions) of each class, last = max */
-  breaks: number[];
-  max: number;
-}
+/** Upper bounds of the five classes. Fixed, so a colour means the same for every distance and view. */
+const BREAKS = [0.2, 0.4, 0.6, 0.8, 1] as const;
 
-/** Equal-width classes from 0 to the data maximum rounded up to the next 10 %. */
-export function makeClasses(rates: number[]): Classes {
-  const top = Math.max(0.1, ...rates.filter((r) => Number.isFinite(r)));
-  const max = Math.min(1, Math.ceil(top * 10 - 1e-9) / 10);
-  const step = max / SCALE.length;
-  return { breaks: SCALE.map((_, i) => step * (i + 1)), max };
-}
-
-export function colorFor(rate: number | null | undefined, c: Classes): string {
+export function colorFor(rate: number | null | undefined): string {
   if (rate === null || rate === undefined || !Number.isFinite(rate)) return NO_DATA;
-  const i = c.breaks.findIndex((b) => rate <= b + 1e-12);
-  return SCALE[i === -1 ? SCALE.length - 1 : i];
+  const i = BREAKS.findIndex((b) => rate <= b + 1e-9);
+  return COVERAGE[i === -1 ? COVERAGE.length - 1 : i];
 }
+
+const AVAIL = { unknown: 0, restricted: 1, '24/7': 2 } as const;
+
+/** Navy disc, filled by opening hours; a second thin ring marks devices from an official list. */
+export function aedSign(access: AccessClass, listed = false): HTMLElement {
+  const el = h('span', { class: `sign sign-aed${listed ? ' listed' : ''}`, 'aria-hidden': 'true' });
+  el.innerHTML = aedSvg(AVAIL[access]); // constant markup from brand.ts, never data
+  return el;
+}
+
+/** White square with orange edge: people live here, but no AED within the distance. */
+export const gapSign = (): HTMLElement => h('span', { class: 'sign sign-gap', 'aria-hidden': 'true' });
+
+/** Orange square with white edge and navy number: suggested new place. */
+export const recSign = (n: number | string): HTMLElement =>
+  h('span', { class: 'sign sign-rec', 'aria-hidden': 'true' }, String(n));

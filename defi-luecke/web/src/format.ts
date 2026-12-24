@@ -6,12 +6,12 @@ const pf = new Intl.NumberFormat('de-DE', { maximumFractionDigits: 1, minimumFra
 export const fmtInt = (v: number | null | undefined): string =>
   v === null || v === undefined ? '–' : nf.format(Math.round(v));
 
-/** Fraction 0..1 -> "12,3 %" */
+/** Fraction 0..1 -> "12,3 %" (no-break space, so number and sign stay on one line) */
 export const fmtPct = (v: number | null | undefined): string =>
-  v === null || v === undefined ? '–' : `${pf.format(v * 100)} %`;
+  v === null || v === undefined ? '–' : `${pf.format(v * 100)}\u00a0%`;
 
 export const fmtMeters = (v: number | null | undefined): string =>
-  v === null || v === undefined ? '–' : `${nf.format(Math.round(v))} m`;
+  v === null || v === undefined ? '–' : `${nf.format(Math.round(v))}\u00a0m`;
 
 export const fmtDec = (v: number | null | undefined): string =>
   v === null || v === undefined ? '–' : pf.format(v);
@@ -24,28 +24,48 @@ export function fmtDate(v: string | null | undefined): string {
 }
 
 export const ACCESS_LABEL: Record<AccessClass, string> = {
-  '24/7': '24/7',
-  restricted: 'eingeschränkt',
-  unknown: 'unbekannt',
+  '24/7': 'rund um die Uhr',
+  restricted: 'nur zu bestimmten Zeiten',
+  unknown: 'Zeiten unbekannt',
 };
 
-export const SCENARIO_LABEL: Record<string, string> = {
-  all: 'Alle zugänglichen AEDs (tagsüber)',
-  night_strict: 'Nachts, streng (nur 24/7)',
-  night_optimistic: 'Nachts, optimistisch (24/7 + Außen-AEDs ohne Zeitangabe)',
-};
-export const SCENARIO_SHORT: Record<string, string> = {
-  all: 'tagsüber',
-  night_strict: 'nachts, streng',
-  night_optimistic: 'nachts, optimistisch',
-};
-export const scenarioLabel = (s: string): string => SCENARIO_LABEL[s] ?? s;
-export const scenarioShort = (s: string): string => SCENARIO_SHORT[s] ?? s;
+const DAY: Record<string, string> = { Tu: 'Di', We: 'Mi', Th: 'Do', Su: 'So', PH: 'Feiertage', SH: 'Ferien', off: 'geschlossen' };
+/** Opening hours of OpenStreetMap in German: "Mo-Sa 08:00-20:00; Su, PH off". */
+export const fmtHours = (v: string): string =>
+  v.replace(/^"|"$/g, '').replace(/\b(Tu|We|Th|Su|PH|SH|off)\b/g, (d) => DAY[d]);
 
-export const VARIANT_LABEL: Record<string, string> = {
-  A: 'A: bewohnte Zellen (theoretisch)',
-  B: 'B: öffentliche Orte (praxisnah)',
+/** Views: button text and what counts. */
+const VIEWS: Record<string, { label: string; note: string }> = {
+  all: {
+    label: 'Tag',
+    note: 'Alle öffentlichen Defis zählen, auch wenn ihre Zeiten unbekannt sind.',
+  },
+  night_strict: {
+    label: 'Nacht (streng)',
+    note: 'Es zählen nur Defis, die laut Eintrag rund um die Uhr zugänglich sind.',
+  },
+  night_optimistic: {
+    label: 'Nacht (optimistisch)',
+    note: 'Zusätzlich zählen Defis ohne Zeitangabe, die laut Eintrag außen hängen.',
+  },
 };
+export const viewOf = (s: string) => VIEWS[s] ?? { label: s, note: '' };
+
+/** Candidate places without a name carry their OSM tag as label (pipeline/optimize.py). */
+const PLACE_LABEL: Record<string, string> = {
+  'amenity=place_of_worship': 'Kirche oder Gebetshaus',
+  'amenity=community_centre': 'Gemeindehaus',
+  'amenity=townhall': 'Rathaus',
+  'amenity=school': 'Schule',
+  'amenity=fire_station': 'Feuerwehr',
+  'amenity=bank': 'Bank',
+  'amenity=pharmacy': 'Apotheke',
+  'highway=bus_stop': 'Bushaltestelle',
+  'leisure=sports_hall': 'Sporthalle',
+  'shop=supermarket': 'Supermarkt',
+};
+export const placeLabel = (label: string | null): string =>
+  label ? (PLACE_LABEL[label] ?? label) : 'Ort ohne Namen';
 
 type Child = Node | string | null | undefined | false;
 /** Tiny DOM helper; strings become text nodes, so data can never inject HTML. */
@@ -62,6 +82,10 @@ export function h<K extends keyof HTMLElementTagNameMap>(
   }
   return el;
 }
+
+/** Link to another site, opens in a new tab. */
+export const extLink = (href: string, text: string, cls = ''): HTMLAnchorElement =>
+  h('a', { href, target: '_blank', rel: 'noopener noreferrer', ...(cls && { class: cls }) }, text);
 
 /** Only allow links to OSM objects. */
 export function safeOsmUrl(url: string | null | undefined, id: number | null): string {

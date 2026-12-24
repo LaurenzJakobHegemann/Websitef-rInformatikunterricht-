@@ -2,75 +2,78 @@
 <html lang="de">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="description" content="Defi-Lücke Deutschland: Wie weit ist es überall in Deutschland zum nächsten öffentlich zugänglichen Defibrillator?" />
-    <meta name="theme-color" content="#b3261e" />
-    <title>Defi-Lücke – Deutschlandkarte</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="theme-color" content="#10263b" />
+    <meta name="description" content="Karte für ganz Deutschland: Wie weit ist es zum nächsten öffentlich zugänglichen Defibrillator, und wo fehlt einer?" />
+    <link rel="icon" href="/brand/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png" />
+    <title>Defi-Lücke – Wie weit ist es zum nächsten Defi?</title>
   </head>
-  <body class="de-page">
-    <header class="de-header">
-      <div class="de-brand">
-        <span class="de-logo" aria-hidden="true">♥</span>
-        <div>
-          <h1>Defi-Lücke <span class="de-sub">Deutschland</span></h1>
-          <p class="de-tagline">Wie viele Menschen erreichen in wenigen Minuten einen Defibrillator?</p>
-        </div>
-      </div>
-      <nav class="de-nav" aria-label="Seiten">
-        <a href="index.html">Detailanalyse Bernkastel-Wittlich</a>
+  <body class="map-page">
+    <a class="skip" href="#main">Zum Inhalt springen</a>
+    <div class="strip-112" role="note">Kein Notfall-Tool. Im Notfall <a href="tel:112">112</a> anrufen.</div>
+    <header class="shell">
+      <a class="shell-brand" href="index.html"><img src="/brand/logo-invers.svg" alt="Defi-Lücke, zur Karte" width="180" height="32" /></a>
+      <button class="shell-menu" type="button" aria-expanded="false" aria-controls="nav">Menü</button>
+      <nav class="shell-nav" id="nav" aria-label="Hauptnavigation">
+        <a href="index.html" aria-current="page">Karte</a>
+        <a href="kreis.html">Kreisanalyse</a>
+        <a href="melden.html">Fehlenden Defi melden</a>
+        <a href="methodik.html">Methodik und Grenzen</a>
       </nav>
     </header>
 
-    <main class="de-main">
-      <div id="map" class="de-map" role="region" aria-label="Karte Deutschland"></div>
-
-      <div class="de-map-tools">
-        <button id="btn-locate" class="de-fab" type="button" aria-label="Meinen Standort verwenden und die nächsten Defis anzeigen">
-          <span aria-hidden="true">◎</span> Defis in meiner Nähe
+    <main id="main" class="nat" tabindex="-1">
+      <!-- Sidebar on wide screens, bottom sheet on phones (src/national-sheet.ts) -->
+      <div id="panel" class="panel" data-sheet="peek">
+        <button id="sheet-toggle" class="sheet-toggle" type="button" aria-expanded="false" aria-controls="panel-body">
+          <span id="sheet-title" class="sheet-title">Wie weit ist es zum nächsten Defi?</span>
+          <span id="sheet-result">&nbsp;</span>
         </button>
-      </div>
-
-      <aside id="panel" class="de-panel" aria-label="Bedienung und Ergebnisse">
-        <button id="panel-toggle" class="de-panel-handle" type="button" aria-expanded="true" aria-controls="panel-body">
-          <span class="de-handle-bar" aria-hidden="true"></span>
-          <span class="de-handle-label" id="handle-label">Übersicht und Einstellungen</span>
-        </button>
-        <div id="panel-body" class="de-panel-body">
-          <section class="de-controls" aria-label="Einstellungen">
-            <label class="de-search">
-              <span class="de-sr">Kreis oder Stadt suchen</span>
-              <input id="search" type="search" list="search-list" placeholder="Kreis oder Stadt suchen …" autocomplete="off" />
-              <datalist id="search-list"></datalist>
-            </label>
-            <div class="de-row">
-              <label>Entfernung (Fußweg)
-                <select id="sel-radius"></select>
-              </label>
-              <label>Szenario
-                <select id="sel-scenario"></select>
-              </label>
+        <button id="sheet-close" class="close" type="button" hidden><span class="sr-only">Zurück</span></button>
+        <div id="panel-body" class="panel-body">
+          <h1>Wie weit ist es zum nächsten Defi?</h1>
+          <section id="controls" class="controls" aria-label="Einstellungen">
+            <div class="field combo">
+              <label for="search">Kreis oder Stadt</label>
+              <input id="search" type="text" role="combobox" placeholder="Suchen" autocomplete="off" spellcheck="false" aria-autocomplete="list" aria-expanded="false" aria-controls="search-list" />
+              <ul id="search-list" role="listbox" aria-label="Treffer" hidden></ul>
             </div>
-            <fieldset class="de-layers">
-              <legend>Kartenebenen</legend>
-              <label><input type="checkbox" id="chk-aed" checked /> Defibrillatoren</label>
-              <label><input type="checkbox" id="chk-grid" /> Entfernungsraster (1 km)</label>
-              <label><input type="checkbox" id="chk-rec" checked /> Vorschläge für neue Standorte</label>
+            <div class="field">
+              <label for="sel-radius">Entfernung</label>
+              <select id="sel-radius" aria-describedby="radius-note"></select>
+              <p id="radius-note" class="note"></p>
+            </div>
+            <fieldset class="field">
+              <legend>Ansicht</legend>
+              <div class="seg">
+                <label><input type="radio" name="view" value="all" checked /><span>Tag</span></label>
+                <label><input type="radio" name="view" value="night_strict" /><span>Nacht</span></label>
+                <label><input type="radio" name="view" value="risk" /><span>Herzrisiko</span></label>
+              </div>
+              <p id="view-note" class="note" aria-live="polite"></p>
             </fieldset>
+            <button id="btn-locate" class="btn btn-locate" type="button">Mein Standort <small>Defis in meiner Nähe zeigen</small></button>
           </section>
-
-          <section id="info" class="de-info" aria-live="polite"></section>
-
-          <section class="de-legend" aria-label="Legende">
-            <div id="legend"></div>
-          </section>
-
-          <details class="de-about">
-            <summary>Methode, Datenquellen und Grenzen</summary>
-            <div id="about"></div>
-          </details>
+          <section id="legend" class="legend" aria-label="Legende"></section>
+          <section id="info" class="info" aria-label="Ergebnisse"><p class="note">Daten werden geladen …</p></section>
         </div>
-      </aside>
+      </div>
+      <div class="map-wrap">
+        <div id="map" class="map" role="region" aria-label="Karte von Deutschland"></div>
+        <div id="map-key" class="map-key" aria-hidden="true"></div>
+        <p id="map-status" class="map-status" role="status"></p>
+      </div>
     </main>
+    <!-- fine navy hatching for districts with known AEDs whose location is missing -->
+    <svg width="0" height="0" aria-hidden="true" focusable="false" class="defs">
+      <defs>
+        <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <path d="M0 0V6" stroke="#10263b" stroke-width="2.2" />
+        </pattern>
+      </defs>
+    </svg>
     <script type="module" src="/src/national.ts"></script>
   </body>
 </html>

@@ -3,21 +3,21 @@
 // incomplete, access hours are often unknown, distances are estimates. 112 comes first.
 import L from 'leaflet';
 
-import { ACCESS_LABEL, fmtDate, fmtInt, h, safeOsmUrl } from './format';
+import { aedSign } from './colors';
+import { extLink, fmtDate, fmtHours, fmtInt, h, safeHttpUrl, safeOsmUrl } from './format';
 import type { AedProps } from './types';
 
 const WALK_M_PER_MIN = 1.4 * 60; // 1.4 m/s, same placeholder as the pipeline
 const N_RESULTS = 3;
 
-export interface NearbyAed {
+export interface AedPoint {
   props: AedProps;
   lat: number;
   lon: number;
-  straight_m: number;
 }
 
 /** Great-circle distance in metres (haversine, mean Earth radius). */
-export function haversineM(lat1: number, lon1: number, lat2: number, lon2: number): number {
+function haversineM(lat1: number, lon1: number, lat2: number, lon2: number): number {
   const R = 6371008.8;
   const rad = Math.PI / 180;
   const dLat = (lat2 - lat1) * rad;
@@ -27,16 +27,12 @@ export function haversineM(lat1: number, lon1: number, lat2: number, lon2: numbe
   return 2 * R * Math.asin(Math.min(1, Math.sqrt(a)));
 }
 
-export function nearest(
-  aeds: { props: AedProps; lat: number; lon: number }[],
-  lat: number,
-  lon: number,
-  n = N_RESULTS,
-): NearbyAed[] {
+/** The n public AEDs closest to a point, with the straight-line distance. */
+export function nearest<T extends AedPoint>(aeds: T[], lat: number, lon: number, n = N_RESULTS) {
   return aeds
     .filter((a) => a.props.is_public)
-    .map((a) => ({ ...a, straight_m: haversineM(lat, lon, a.lat, a.lon) }))
-    .sort((a, b) => a.straight_m - b.straight_m)
+    .map((a) => ({ aed: a, straight: haversineM(lat, lon, a.lat, a.lon) }))
+    .sort((a, b) => a.straight - b.straight)
     .slice(0, n);
 }
 
@@ -44,111 +40,85 @@ function roundM(m: number): string {
   return m < 1000 ? `${fmtInt(Math.round(m / 10) * 10)} m` : `${(m / 1000).toFixed(1).replace('.', ',')} km`;
 }
 
-function routeUrl(fromLat: number, fromLon: number, to: NearbyAed): string {
-  const r = `${fromLat.toFixed(5)},${fromLon.toFixed(5)};${to.lat.toFixed(5)},${to.lon.toFixed(5)}`;
+function routeUrl(lat: number, lon: number, to: AedPoint): string {
+  const r = `${lat.toFixed(5)},${lon.toFixed(5)};${to.lat.toFixed(5)},${to.lon.toFixed(5)}`;
   return `https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=${encodeURIComponent(r)}`;
+}
+
+function accessLine(p: AedProps): string {
+  if (p.access_class === '24/7') return 'Laut Eintrag rund um die Uhr zugänglich.';
+  return p.access_class === 'restricted'
+    ? `Nur zu bestimmten Zeiten zugänglich (${p.opening_hours ? fmtHours(p.opening_hours) : 'siehe Eintrag'}).`
+    : 'Zugangszeiten unbekannt. Das Gerät ist eventuell verschlossen.';
 }
 
 export interface NearbyOptions {
   map: L.Map;
-  getAeds: () => { props: AedProps; lat: number; lon: number; marker: L.Marker }[];
+  getAeds: () => (AedPoint & { marker: L.Marker; listed: boolean })[];
   getDetour: () => number;
   getSnapshot: () => string | null | undefined;
 }
 
 export function setupNearby(opts: NearbyOptions): { isPicking: () => boolean } {
+  const { map } = opts;
   const btnGeo = document.getElementById('btn-near-geo') as HTMLButtonElement;
   const btnPick = document.getElementById('btn-near-pick') as HTMLButtonElement;
   const out = document.getElementById('near-out') as HTMLElement;
-  const layer = L.layerGroup().addTo(opts.map);
+  const own = L.layerGroup().addTo(map);
   let picking = false;
 
   const setPicking = (on: boolean) => {
     picking = on;
     btnPick.setAttribute('aria-pressed', String(on));
     btnPick.textContent = on ? 'Jetzt auf die Karte tippen …' : 'Punkt auf der Karte wählen';
-    opts.map.getContainer().classList.toggle('picking', on);
+    map.getContainer().classList.toggle('picking', on);
   };
+  const message = (text: string) => out.replaceChildren(h('p', { class: 'hint' }, text));
 
   const show = (lat: number, lon: number, label: string) => {
-    layer.clearLayers();
-    L.circleMarker([lat, lon], {
-      radius: 8,
-      color: '#000',
-      weight: 2,
-      fillColor: '#2b7bff',
-      fillOpacity: 0.9,
+    own.clearLayers();
+    L.marker([lat, lon], {
+      icon: L.divIcon({ className: 'here', iconSize: [18, 18] }),
+      alt: label,
+      keyboard: false,
+      zIndexOffset: 2000,
     })
-      .bindTooltip(label)
-      .addTo(layer);
-    const all = opts.getAeds();
-    const hits = nearest(all, lat, lon);
+      .bindTooltip(label, { direction: 'top', offset: [0, -12] })
+      .addTo(own);
+    const hits = nearest(opts.getAeds(), lat, lon);
     const detour = opts.getDetour();
-    out.replaceChildren();
-    if (!hits.length) {
-      out.append(h('p', null, 'Keine öffentlich eingetragenen Defis in den Daten gefunden.'));
-      return;
-    }
-    const ol = h('ol', { class: 'near-list' });
-    for (const a of hits) {
-      const walk = a.straight_m * detour;
+    if (!hits.length) return message('In den Daten steht kein öffentlich zugänglicher Defi.');
+
+    const list = h('ol', { class: 'near-list' });
+    for (const { aed, straight } of hits) {
+      const p = aed.props;
+      const entry = aed.listed ? safeHttpUrl(p.source_url) : safeOsmUrl(p.osm_url, p.osm_id);
+      const source = p.source ?? 'OpenStreetMap';
+      const walk = straight * detour;
       const mins = Math.max(1, Math.round(walk / WALK_M_PER_MIN));
-      const p = a.props;
-      const warn =
-        p.access_class === '24/7'
-          ? null
-          : h(
-              'p',
-              { class: 'near-warn' },
-              p.access_class === 'restricted'
-                ? `Nur zu bestimmten Zeiten zugänglich (${p.opening_hours ?? 'Zeiten siehe OSM'}).`
-                : 'Zugangszeiten unbekannt – das Gerät ist eventuell verschlossen.',
-            );
-      const showBtn = h('button', { type: 'button', class: 'btn-small' }, 'Auf Karte zeigen');
+      const showBtn = h('button', { type: 'button', class: 'link' }, 'Auf der Karte zeigen');
       showBtn.addEventListener('click', () => {
-        const m = all.find((x) => x.props === p)?.marker;
-        opts.map.setView([a.lat, a.lon], Math.max(opts.map.getZoom(), 16));
-        m?.openPopup();
+        map.setView([aed.lat, aed.lon], Math.max(map.getZoom(), 16));
+        aed.marker.openPopup();
       });
-      const links: (Node | null)[] = [
-        showBtn,
-        h(
-          'a',
-          { href: routeUrl(lat, lon, a), target: '_blank', rel: 'noopener noreferrer', class: 'btn-small' },
-          'Fußweg in OpenStreetMap',
-        ),
-      ];
-      if (p.osm_url) {
-        links.push(
-          h(
-            'a',
-            { href: safeOsmUrl(p.osm_url, p.osm_id), target: '_blank', rel: 'noopener noreferrer', class: 'btn-small' },
-            'Eintrag',
-          ),
-        );
-      }
-      ol.append(
+      list.append(
         h(
           'li',
           null,
-          h('strong', null, p.defibrillator_location ?? 'Defibrillator (ohne Ortsbeschreibung)'),
-          h(
-            'p',
-            null,
-            `Luftlinie ${roundM(a.straight_m)} · geschätzt ca. ${roundM(walk)} Fußweg, ca. ${mins} min · Zugang: ${ACCESS_LABEL[p.access_class] ?? p.access_class}`,
-            p.source && p.source !== 'OpenStreetMap' ? ` · Quelle: ${p.source}` : '',
-          ),
-          warn,
-          h('div', { class: 'near-links' }, ...links),
+          h('p', { class: 'near-dist' }, `ca. ${roundM(walk)}`, h('span', null, ` zu Fuß, etwa ${mins} min`)),
+          h('p', { class: 'near-name' }, p.defibrillator_location ?? 'Defi ohne Ortsbeschreibung'),
+          h('p', { class: 'near-access' }, aedSign(p.access_class, aed.listed), h('span', null, accessLine(p))),
+          h('p', { class: 'hint' }, `Luftlinie ${roundM(straight)} · Quelle: `, entry ? extLink(entry, source) : source),
+          h('p', { class: 'near-links' }, showBtn, extLink(routeUrl(lat, lon, aed), 'Fußweg in OpenStreetMap')),
         ),
       );
     }
-    out.append(
-      ol,
+    out.replaceChildren(
+      list,
       h(
         'p',
         { class: 'hint' },
-        `Fußweg = Luftlinie × ${String(detour).replace('.', ',')} bei 1,4 m/s, nur eine Schätzung. Nur Geräte, die in den Daten stehen (Stand ${fmtDate(opts.getSnapshot())}); es kann nähere geben, die fehlen.`,
+        `Fußweg = Luftlinie × ${String(detour).replace('.', ',')} bei 1,4 m/s, nur eine Schätzung. Nur Geräte, die in den Daten stehen (Stand ${fmtDate(opts.getSnapshot())}). Es kann nähere geben, die fehlen.`,
       ),
     );
   };
@@ -156,22 +126,20 @@ export function setupNearby(opts: NearbyOptions): { isPicking: () => boolean } {
   btnGeo.addEventListener('click', () => {
     setPicking(false);
     if (!('geolocation' in navigator)) {
-      out.replaceChildren(h('p', null, 'Dein Browser kann den Standort nicht bestimmen. Wähle einen Punkt auf der Karte.'));
-      return;
+      return message('Dein Browser kann den Standort nicht bestimmen. Wähle einen Punkt auf der Karte.');
     }
-    out.replaceChildren(h('p', { class: 'hint' }, 'Standort wird bestimmt …'));
+    message('Standort wird bestimmt …');
     navigator.geolocation.getCurrentPosition(
-      (pos) => {
-        const { latitude, longitude } = pos.coords;
-        opts.map.setView([latitude, longitude], 15);
-        show(latitude, longitude, 'Dein Standort');
+      ({ coords }) => {
+        map.setView([coords.latitude, coords.longitude], 15);
+        show(coords.latitude, coords.longitude, 'Dein Standort');
       },
-      () => out.replaceChildren(h('p', null, 'Standort nicht verfügbar (keine Freigabe?). Wähle einen Punkt auf der Karte.')),
+      () => message('Standort nicht verfügbar (keine Freigabe?). Wähle einen Punkt auf der Karte.'),
       { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 },
     );
   });
   btnPick.addEventListener('click', () => setPicking(!picking));
-  opts.map.on('click', (e: L.LeafletMouseEvent) => {
+  map.on('click', (e: L.LeafletMouseEvent) => {
     if (!picking) return;
     setPicking(false);
     show(e.latlng.lat, e.latlng.lng, 'Gewählter Punkt');

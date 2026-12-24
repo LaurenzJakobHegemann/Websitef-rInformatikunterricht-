@@ -5,12 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="theme-color" content="#10263b" />
-    <meta name="description" content="Wie Defi-Lücke rechnet, woher die Daten kommen und was sie nicht zeigen." />
+    <meta name="description" content="Wie Defi-Lücke rechnet, woher die Daten kommen und was die Zahlen nicht zeigen." />
     <link rel="icon" href="/brand/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png" />
     <title>Methodik und Grenzen – Defi-Lücke</title>
   </head>
-  <body>
+  <body class="text-page">
     <a class="skip" href="#main">Zum Inhalt springen</a>
     <div class="strip-112" role="note">Kein Notfall-Tool. Im Notfall <a href="tel:112">112</a> anrufen.</div>
     <header class="shell">
@@ -23,58 +23,280 @@
         <a href="methodik.html" aria-current="page">Methodik und Grenzen</a>
       </nav>
     </header>
-    <main id="main" class="page" tabindex="-1">
-        <h1>Methodik und Grenzen</h1>
-        <p>
-          Defi-Lücke zeigt, welcher Anteil der Einwohner einer Region innerhalb eines festgelegten Radius
-          einen öffentlich zugänglichen Defibrillator (AED) erreicht, und berechnet, an welchen Standorten
-          ein zusätzliches Gerät den größten Zugewinn bringt. Es ist ein Forschungsprojekt
-          (Jugend forscht) und <strong>kein Notfall-Tool</strong>. Im Notfall: <a href="tel:112">112</a>.
+
+    <!-- Numbers marked with data-n and all tables come from data/de/meta.json (src/methodik.ts). -->
+    <main id="main" class="page with-toc" tabindex="-1">
+      <div class="page-head">
+        <h1>So rechnet Defi-Lücke</h1>
+        <p class="lead">
+          Die Karte zeigt, wie viele Menschen zu Fuß einen öffentlich zugänglichen Defi erreichen, und schlägt vor, wo ein
+          neues Gerät am meisten bringt. Defi steht für automatisierter externer Defibrillator (AED). Defi-Lücke ist ein
+          Forschungsprojekt für Jugend forscht.
         </p>
+        <p class="note">
+          <b>Stand <span data-n="date">…</span>:</b> <b data-n="cov-all">…</b> der Menschen in Deutschland wohnen höchstens
+          <span data-n="radius">…</span> Fußweg von einem eingetragenen Defi entfernt. Zählen nur Geräte, die rund um die Uhr
+          zugänglich sind, sind es <b data-n="cov-night_strict">…</b>. Die echten Werte liegen eher höher, weil nicht alle Defis
+          eingetragen sind.
+        </p>
+        <p id="meth-error" class="note" role="alert" hidden>
+          Die Zahlen und Tabellen konnten nicht geladen werden. Bitte lade die Seite neu.
+        </p>
+        <noscript><p class="note">Ohne JavaScript fehlen auf dieser Seite die Zahlen und Tabellen.</p></noscript>
+      </div>
 
-        <h3>Datenquellen und Datenstand</h3>
-        <dl id="meth-sources" class="kv"></dl>
-
-        <h3>Modell</h3>
+      <nav class="toc" aria-labelledby="toc-title">
+        <h2 id="toc-title">Auf dieser Seite</h2>
         <ul>
-          <li>Nachfrage: Mittelpunkt jeder bewohnten 100-m-Gitterzelle, gewichtet mit der Einwohnerzahl.</li>
-          <li>Distanz: Luftlinie mal Umwegfaktor (<span id="meth-detour">1,3</span>).
-              Eine Zelle gilt als abgedeckt, wenn der nächste zulässige AED höchstens so weit entfernt ist wie der gewählte Radius
-              (<span id="meth-radii">100 m bis 500 m</span>; Platzhalterwerte, noch nicht fachlich festgelegt).</li>
-          <li>Szenarien: <em>alle zugänglichen AEDs</em> (alle außer <code>access=private</code> und <code>access=no</code>);
-              <em>nachts, streng</em> (nur <code>opening_hours=24/7</code>, untere Schranke);
-              <em>nachts, optimistisch</em> (zusätzlich AEDs ohne Öffnungszeiten-Angabe, die laut <code>indoor=no</code> außen hängen, obere Schranke).</li>
-          <li>Zugangsklassen je AED: „24/7“, „eingeschränkt“ (andere Öffnungszeiten) und „unbekannt“ (keine Öffnungszeiten eingetragen).
-              Der Anteil „unbekannt“ wird immer mit ausgewiesen.</li>
-          <li>Empfehlungen: Greedy-Verfahren für das Maximal Covering Location Problem. In jedem Schritt wird der Kandidat gewählt,
-              der die meisten noch nicht abgedeckten Einwohner erreicht. Variante A nutzt die Mittelpunkte bewohnter Zellen (theoretisch),
-              Variante B öffentlich zugängliche Orte aus OpenStreetMap (praxisnah).</li>
-          <li>Die Farbskala der Karte reicht von 0&nbsp;% bis zum aufgerundeten Höchstwert der aktuellen Auswahl; die Legende nennt die Klassen.</li>
+          <li><a href="#modell">Modell</a></li>
+          <li><a href="#ansichten">Ansichten</a></li>
+          <li><a href="#vorschlaege">Vorschläge</a></li>
+          <li><a href="#zeichen">Kartenzeichen</a></li>
+          <li><a href="#quellen">Datenquellen</a></li>
+          <li><a href="#pruefung">Prüfung</a></li>
+          <li><a href="#grenzen">Grenzen</a></li>
+          <li><a href="#datenschutz">Datenschutz</a></li>
         </ul>
+      </nav>
 
-        <h3>Grenzen</h3>
-        <ul class="limits">
-          <li>OpenStreetMap ist unvollständig. Die berechnete Abdeckung ist deshalb eher eine <strong>untere Schranke</strong>; wie groß die Lücke in den Daten ist, schätzt ein Abgleich mit einer eigenen Erhebung vor Ort.</li>
-          <li>Die Bevölkerungsdaten stammen vom Zensus-Stichtag 15.05.2022; kleine Zellwerte sind durch ein Geheimhaltungsverfahren verändert.</li>
-          <li>Abgebildet wird nur die Wohnbevölkerung, nicht Arbeitsplätze, Veranstaltungen oder Tourismus.</li>
-          <li>Luftlinie mal Umwegfaktor ist eine Näherung; Steigungen und Barrieren fehlen.</li>
-          <li>Zusätzlich zu OpenStreetMap können AEDs aus weiteren Quellen (z. B. kommunalen Listen) angezeigt werden. Diese Angaben sind nicht unabhängig geprüft, haben meist keine Öffnungszeiten und werden getrennt gekennzeichnet; ob sie in der Abdeckung mitgezählt werden, steht oben bei den Datenquellen.</li>
-          <li>Ob ein Gerät funktionsbereit ist, lässt sich aus den Daten nicht ablesen.</li>
-          <li>Das Werkzeug ersetzt keine fachliche Planung durch Rettungsdienst oder Kommune.</li>
-          <li>„Defis in der Nähe“ rechnet mit Luftlinie mal Umwegfaktor, nicht mit dem echten Fußweg, und kennt nur eingetragene Geräte. Es ist eine Information, keine Notfall-Navigation.</li>
-        </ul>
+      <div>
+        <section id="modell">
+          <h2>Versorgt heißt: Ein&nbsp;Defi ist nah genug</h2>
+          <ol class="steps">
+            <li>
+              Deutschland ist in Felder von 100&nbsp;×&nbsp;100&nbsp;m geteilt. Für jedes Feld nennt der Zensus 2022, wie viele Menschen dort
+              wohnen. Wir rechnen mit <span data-n="cells">…</span> bewohnten Feldern.
+            </li>
+            <li>Von der Mitte jedes Feldes messen wir die Luftlinie zum nächsten Defi.</li>
+            <li>
+              Wege sind selten gerade. Deshalb nehmen wir die Luftlinie mal <span data-n="detour">…</span>, das ist der
+              Umwegfaktor. Ist dieser geschätzte Fußweg höchstens so lang wie die gewählte Entfernung (100, 200, 300 oder
+              500&nbsp;m), gelten alle Menschen im Feld als versorgt.
+            </li>
+          </ol>
+          <figure id="fig-detour"></figure>
+          <p>
+            Die Deutschlandkarte rechnet so für alle 400 Kreise und jede Gemeinde. Die Kreisanalyse für Bernkastel-Wittlich nutzt
+            dasselbe Modell und denselben Datenstand, zeigt aber mehr Einzelheiten.
+          </p>
+        </section>
 
-        <h3>Datenschutz</h3>
-        <p>
-          Die Seite setzt keine Cookies, nutzt keine Tracker und keine externen Schriftarten. Die Kartenkacheln
-          lädt dein Browser von <code>tile.openstreetmap.org</code> (dabei wird deine IP-Adresse an die
-          OpenStreetMap Foundation übertragen). Es werden keine Eingaben gespeichert. Den eigenen
-          Standort fragt die Seite nur ab, wenn du „Meinen Standort verwenden“ antippst; er wird nur in
-          deinem Browser verwendet und nicht übertragen. Erst wenn du „Fußweg in OpenStreetMap“
-          öffnest, gehen Start- und Zielpunkt an openstreetmap.org.
-        </p>
-        <p><a href="index.html" class="btn">Zurück zur Karte</a></p>
+        <section id="ansichten">
+          <h2>Tag, Nacht und Herzrisiko beantworten verschiedene Fragen</h2>
+          <p>Die Prozentzahlen gelten für ganz Deutschland und <span data-n="radius">…</span> Fußweg.</p>
+          <dl class="views">
+            <div>
+              <dt>Tag</dt>
+              <dd data-n="cov-all">…</dd>
+              <dd>Alle öffentlich zugänglichen Defis zählen, auch solche mit Öffnungszeiten oder ohne Zeitangabe.</dd>
+            </div>
+            <div>
+              <dt>Nacht</dt>
+              <dd data-n="cov-night_strict">…</dd>
+              <dd>
+                Es zählen nur Defis, die laut Eintrag rund um die Uhr zugänglich sind. Das sind
+                <span data-n="aeds-night_strict">…</span> von <span data-n="aeds-all">…</span>. Bei vielen anderen fehlt die
+                Angabe, der Wert ist also eher zu niedrig. In der Kreisanalyse heißt diese Ansicht „Nacht (streng)“.
+              </dd>
+            </div>
+            <div>
+              <dt>Nacht (optimistisch)</dt>
+              <dd data-n="cov-night_optimistic">…</dd>
+              <dd>Zusätzlich zählen Defis ohne Zeitangabe, die laut Eintrag außen hängen. Nur in der Kreisanalyse.</dd>
+            </div>
+            <div>
+              <dt>Herzrisiko</dt>
+              <dd data-n="cov-risk">…</dd>
+              <dd>
+                Es zählen dieselben Defis wie am Tag. Wo viele ältere Menschen wohnen, bekommt ein Feld aber mehr Gewicht, weil
+                dort mehr Reanimationen zu erwarten sind. Nur auf der Deutschlandkarte.
+              </dd>
+            </div>
+          </dl>
+
+          <h3>So schätzen wir das Herzrisiko</h3>
+          <p>
+            Jedes Feld zählt mit den Reanimationen, die dort nach dem Alter der Menschen pro Jahr zu erwarten sind. Für ganz
+            Deutschland ergibt das rund <span data-n="cases">…</span> Reanimationen im Jahr außerhalb von Krankenhäusern.
+          </p>
+          <div id="risk-table"></div>
+          <p>
+            Grundlage ist der <a id="risk-link" target="_blank" rel="noopener noreferrer">Öffentliche Jahresbericht 2025 des
+            Deutschen Reanimationsregisters</a> (S.&nbsp;6 und&nbsp;7): 71,6 Reanimationen je 100.000 Einwohner und Jahr, davon 1,4&nbsp;% bei
+            Menschen unter 18 und rund 45&nbsp;% bei Menschen unter 70. Feinere Anteile nennt der Bericht nicht. Deshalb sind die
+            Fälle zwischen 18 und 69 Jahren so verteilt wie alle
+            <a id="deaths-link" target="_blank" rel="noopener noreferrer">Sterbefälle</a> (Statistisches Bundesamt, Tabelle
+            23211-b11).
+          </p>
+          <p>
+            <b>Das ist eine Näherung</b>, die nur das Alter kennt. Geschlecht, Vorerkrankungen und Aufenthaltsort fehlen. Gibt es
+            für ein Feld keine Altersangaben, gilt der Durchschnitt der Gemeinde.
+          </p>
+        </section>
+
+        <section id="vorschlaege">
+          <h2>Vorschläge zeigen, wo ein neuer Defi die meisten Menschen erreicht</h2>
+          <p>
+            Der Computer sucht zuerst den Ort, an dem ein neuer Defi die meisten noch nicht versorgten Menschen erreicht. Dann
+            tut er so, als gäbe es ihn schon, und sucht den nächsten Ort. Dieses Verfahren heißt Greedy (englisch für gierig).
+            Es ist schnell und findet gute Lösungen, aber nicht immer die allerbeste.
+          </p>
+          <ul>
+            <li>
+              <b>Deutschlandkarte:</b> <span data-n="k">…</span> Vorschläge je Kreis für <span data-n="rec-radius">…</span> und
+              die Ansicht Tag. Für die Ansicht Herzrisiko gibt es eine eigene Liste.
+            </li>
+            <li>
+              <b>Kreisanalyse:</b> bis zu 20 Vorschläge für den Landkreis und bis zu 3 je Gemeinde, für jede der vier
+              Entfernungen. Gesucht wird überall, wo Menschen wohnen, oder nur an öffentlichen Orten wie Rathaus, Feuerwehr,
+              Supermarkt oder Bushaltestelle (aus OpenStreetMap, Stand 28.07.2026).
+            </li>
+          </ul>
+          <p>
+            Ein Vorschlag ist nur ein Rechenergebnis. Ob dort ein Gerät hängen kann und wer sich darum kümmert, muss vor Ort
+            geklärt werden.
+          </p>
+        </section>
+
+        <section id="zeichen">
+          <h2>So liest du die Karte</h2>
+          <div class="legend-page">
+            <figure id="fig-map"></figure>
+            <ul id="signs" class="signs"></ul>
+          </div>
+          <h3>Farben der Gebiete</h3>
+          <div id="scale"></div>
+          <p>
+            Je blauer ein Gebiet, desto mehr Menschen haben dort einen Defi in der gewählten Entfernung. Auf der Deutschlandkarte
+            steht jede Farbe für ein Fünftel aller Kreise. In der Kreisanalyse gelten feste Stufen von je 20 Prozentpunkten.
+            Die Farben der beiden Karten lassen sich deshalb nicht direkt vergleichen.
+          </p>
+        </section>
+
+        <section id="quellen">
+          <h2>Die Daten kommen aus OpenStreetMap, amtlichen Listen und eigener Suche</h2>
+          <p>
+            Zusammen sind es <b data-n="aeds-all">…</b> öffentlich zugängliche Defis, <span data-n="osm">…</span> davon aus
+            OpenStreetMap. „Davon neu“ heißt in der Tabelle: ohne Doppeleinträge und noch in keiner vorher geladenen Quelle.
+          </p>
+          <details class="sources" open>
+            <summary><span data-n="sources">Alle Quellen</span></summary>
+            <div id="source-table"></div>
+          </details>
+          <h3>Weitere Daten</h3>
+          <ul>
+            <li><b>Einwohner und Alter:</b> <span data-n="census">Zensus 2022</span>, Stichtag <span data-n="census-date">…</span></li>
+            <li><b>Grenzen:</b> <span data-n="boundaries">…</span>, dl-de/by-2-0</li>
+            <li>
+              <b>Kartenhintergrund und öffentliche Orte:</b>
+              <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap-Mitwirkende</a>, ODbL
+            </li>
+          </ul>
+        </section>
+
+        <section id="pruefung">
+          <h2>Jede Quelle wird geprüft, bevor sie zählt</h2>
+          <h3>Dasselbe Gerät zählt nur einmal</h3>
+          <p>
+            Liegt ein Listeneintrag höchstens 50&nbsp;m neben einem schon bekannten Defi, gilt er als dasselbe Gerät. Doppelte
+            Einträge in OpenStreetMap (höchstens 5&nbsp;m Abstand) entfernen wir.
+          </p>
+          <h3>Der Titel eines Datensatzes reicht nicht</h3>
+          <p>
+            Wir sehen uns bei jeder Liste Felder und Beispiele an. Ein
+            <a href="https://data.europa.eu/data/datasets/7d1d3b3f-8c4d-4d42-8d2d-676dfa7d049b" target="_blank" rel="noopener noreferrer">Datensatz der Stadt Dresden</a>
+            heißt „Defibrillatoren“, enthielt am 24.12.2026 aber 44 kühle Orte für Hitzetage und keinen einzigen Defi.
+          </p>
+          <h3>Zeiten übernehmen wir nur, wenn sie eindeutig sind</h3>
+          <p>
+            Manche amtliche Liste nennt den Zugang nur als Text. „Ohne Einschränkung“ oder „durchgehend erreichbar“ gilt als rund
+            um die Uhr, genannte Zeiten gelten als eingeschränkt. Alles andere bleibt „Zeiten unbekannt“. Bei
+            <span data-n="hours">…</span> Geräten aus OpenStreetMap ließ sich eine fehlende Angabe so ergänzen.
+          </p>
+          <h3>Funde aus dem Web zählen nur mit gelesener Quelle</h3>
+          <p>
+            In Kreisen mit auffällig wenigen Einträgen haben wir im Web gesucht. Ein Fund kommt nur mit Quelle und genauer
+            Adresse auf die Karte. Er zählt nur, wenn wir die Quellseite selbst gelesen haben.
+          </p>
+          <h3>Hinweise ohne genauen Standort zählen nirgends</h3>
+          <p>
+            Manchmal ist bekannt, dass es weitere Defis gibt, aber nicht genau, wo. Das betrifft
+            <span data-n="hints">…</span> Hinweise in <span data-n="hint-districts">…</span> Kreisen. Diese Kreise sind auf der
+            Deutschlandkarte schraffiert. Tippst du sie an, siehst du die Hinweise mit Quelle.
+          </p>
+          <h3>Geprüft und nicht verwendet</h3>
+          <ul>
+            <li><b>Stadt Dresden, „Defibrillatoren“:</b> falscher Inhalt, siehe oben.</li>
+            <li><b>Definetz e. V.:</b> Schnittstelle nur gegen Gebühr.</li>
+            <li><b>DEFI-Map / Region der Lebensretter:</b> nur über eine Kooperation nutzbar.</li>
+            <li><b>Volksstimme.de:</b> schließt automatischen Zugriff aus.</li>
+          </ul>
+          <h3>Zwei Rechenwege, ein Ergebnis</h3>
+          <p>
+            Deutschlandkarte und Kreisanalyse sind getrennt programmiert. Für den Landkreis Bernkastel-Wittlich kommen beide auf
+            dieselben Werte. Eine eigene Zählung vor Ort steht noch aus. Erst sie zeigt, wie viele Defis in den Daten fehlen.
+          </p>
+        </section>
+
+        <section id="grenzen">
+          <h2>Was die Zahlen nicht zeigen</h2>
+          <dl class="limits">
+            <dt>Viele Defis sind nirgends eingetragen</dt>
+            <dd>
+              Wie viele fehlen, ist je nach Region sehr verschieden. Ein Kreis kann schlecht aussehen, nur weil dort weniger
+              eingetragen ist. Auch amtliche Listen sind unvollständig und nennen oft nur Geräte in Gebäuden der Verwaltung.
+            </dd>
+            <dt>Bei vielen Geräten fehlen die Zeiten</dt>
+            <dd>Ob man nachts herankommt, wissen wir dann nicht. Am Tag zählen diese Geräte mit, in der Ansicht Nacht nicht.</dd>
+            <dt>Gezählt wird, wo Menschen wohnen</dt>
+            <dd>
+              Arbeitsplätze, Schulen, Feste und Urlaubsorte fehlen. Allerdings geschehen 68,3&nbsp;% der Reanimationen in der Wohnung
+              (Reanimationsregister, Jahresbericht 2025, S.&nbsp;10).
+            </dd>
+            <dt>Der Fußweg ist geschätzt</dt>
+            <dd>Flüsse, Bahnlinien, Mauern und Steigungen kennt die Rechnung nicht. Der echte Weg kann deutlich länger sein.</dd>
+            <dt>Die Einwohnerzahlen sind von 2022</dt>
+            <dd>Kleine Werte hat das Statistische Bundesamt zum Schutz der Menschen leicht verändert.</dd>
+            <dt>Ob ein Gerät funktioniert, steht nicht in den Daten</dt>
+            <dd>Wie es um Batterie und Elektroden steht, wissen nur die Betreiber.</dd>
+            <dt>Entfernungen und Umwegfaktor sind vorläufig</dt>
+            <dd>Welche Werte fachlich richtig sind, ist noch nicht festgelegt.</dd>
+            <dt>Die Karte ersetzt keine Planung</dt>
+            <dd>Wo ein Defi hängen soll, entscheiden Gemeinden, Betreiber und Rettungsdienst.</dd>
+          </dl>
+        </section>
+
+        <section id="datenschutz">
+          <h2>Dein Standort bleibt in deinem Browser</h2>
+          <p>
+            Die Seite setzt keine Cookies, nutzt keine Tracker und lädt keine Schriften von fremden Servern. Deine Eingaben und
+            dein Standort werden weder gespeichert noch an uns gesendet.
+          </p>
+          <ul>
+            <li>
+              <b>Standort:</b> Die Seite fragt ihn erst ab, wenn du „Mein Standort“ oder „Richtung live zeigen“ antippst und dein
+              Browser es erlaubt. Die nächsten Defis berechnet dein Gerät selbst.
+            </li>
+            <li>
+              <b>Kartenbilder</b> kommen von OpenStreetMap (<code>tile.openstreetmap.org</code>). Die OpenStreetMap Foundation
+              sieht dabei deine IP-Adresse und den Ausschnitt, den du ansiehst.
+            </li>
+            <li>
+              <b>Navigation:</b> Tippst du auf „Navigation starten“ oder „Fußweg in OpenStreetMap“, öffnet sich Apple Karten,
+              Google Maps oder OpenStreetMap. Dann gehen dein Standort und das Ziel an diesen Anbieter.
+            </li>
+            <li>
+              <b>Diese Website</b> liegt bei einem Hosting-Anbieter. Er sieht wie bei jeder Website deine IP-Adresse und welche
+              Dateien du lädst, also zum Beispiel, welchen Kreis du ansiehst.
+            </li>
+          </ul>
+          <p class="page-end">
+            <a class="btn" href="index.html">Zur Karte</a>
+            <a class="btn btn-secondary" href="melden.html">Fehlenden Defi melden</a>
+          </p>
+        </section>
+      </div>
     </main>
-    <script type="module" src="/src/page.ts"></script>
+    <script type="module" src="/src/methodik.ts"></script>
   </body>
 </html>

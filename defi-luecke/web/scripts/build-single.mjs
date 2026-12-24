@@ -1,50 +1,76 @@
-// Builds one self-contained HTML file from dist/: CSS, JS and all data files inline.
-// The file opens with a double click (file://) and needs no web server.
+// Builds the district analysis (kreis.html) as one HTML file: code, styles, fonts, logo and data inline.
+// The file opens with a double click (file://) and needs no web server. The other pages are not part
+// of it, so the navigation and all links to them are left out.
 // Usage: npm run build:single  ->  dist-single/defi-luecke.html
-import { readFileSync, writeFileSync, mkdirSync, readdirSync, statSync } from 'node:fs';
-import { join, relative, sep } from 'node:path';
+//        node scripts/build-single.mjs <folder>  ->  <folder>/defi-luecke.html
+import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+import { build } from 'vite';
 
-const dist = 'dist';
-const outDir = 'dist-single';
-let html = readFileSync(join(dist, 'index.html'), 'utf8');
+const web = resolve(import.meta.dirname, '..');
+const outDir = resolve(process.argv[2] ?? join(web, 'dist-single'));
 
-// Keep "</script" and "</style" from ending the inline blocks early.
-const safe = (text, tag) => text.replaceAll(`</${tag}`, `<\\/${tag}`);
+// ---------------------------------------------------------------- page
 
-// 1. Stylesheets
-html = html.replace(/<link rel="stylesheet"[^>]*href="\.\/([^"]+)"[^>]*>/g, (_, file) => {
-  const css = readFileSync(join(dist, file), 'utf8');
-  return `<style>\n${safe(css, 'style')}\n</style>`;
-});
-
-// 2. Data files below dist/data -> window.__DEFI_DATA__ (keys = path below data/)
-const data = {};
-const walk = (dir) => {
-  for (const name of readdirSync(dir)) {
-    const path = join(dir, name);
-    if (statSync(path).isDirectory()) walk(path);
-    else if (/\.(geo)?json$/.test(name)) {
-      data[relative(join(dist, 'data'), path).split(sep).join('/')] = JSON.parse(
-        readFileSync(path, 'utf8'),
-      );
-    }
-  }
+const dataUrl = (file) => {
+  const type = file.endsWith('.svg') ? 'image/svg+xml' : 'image/png';
+  return `data:${type};base64,${readFileSync(join(web, 'public', file)).toString('base64')}`;
 };
-walk(join(dist, 'data'));
-if (!data['regions.json']) throw new Error('dist/data/regions.json fehlt – zuerst export-web ausführen.');
-const dataScript = `<script>window.__DEFI_DATA__=${safe(JSON.stringify(data), 'script')};</script>`;
-
-// 3. Module scripts inline (a module loaded via src= is blocked on file://)
-html = html.replace(
-  /<script type="module"[^>]*src="\.\/([^"]+)"[^>]*><\/script>/g,
-  (_, file) => {
-    const js = readFileSync(join(dist, file), 'utf8');
-    return `${dataScript}\n<script type="module">\n${safe(js, 'script')}\n</script>`;
+const standalone = {
+  name: 'standalone-page',
+  transformIndexHtml: {
+    order: 'pre',
+    handler: (html) =>
+      html
+        .replace(/<nav class="shell-nav"[^]*?<\/nav>/, '')
+        .replace(/<button class="shell-menu"[^]*?<\/button>/, '')
+        .replace(/<a class="shell-brand"[^>]*>([^]*?)<\/a>/, '<span class="shell-brand">$1</span>')
+        .replace('alt="Defi-Lücke, zur Karte"', 'alt="Defi-Lücke"')
+        .replace(/<(a|p) class="site-link"[^]*?<\/\1>/g, '')
+        .replace(/(src|href)="\/(brand\/[^"]+)"/g, (_, attr, file) => `${attr}="${dataUrl(file)}"`),
   },
-);
-if (html.includes('src="./assets/') || html.includes('href="./assets/')) {
-  throw new Error('Nicht alle Assets wurden eingebettet.');
+};
+const { output } = await build({
+  root: web,
+  configFile: false,
+  base: './',
+  logLevel: 'warn',
+  plugins: [standalone],
+  build: {
+    write: false,
+    assetsInlineLimit: Infinity, // fonts and images become data: URLs
+    cssCodeSplit: false,
+    modulePreload: false,
+    rollupOptions: { input: join(web, 'kreis.html'), output: { inlineDynamicImports: true } },
+  },
+});
+const file = (name) => {
+  const f = output.find((x) => x.fileName === name);
+  return f.type === 'chunk' ? f.code : String(f.source);
+};
+
+// ---------------------------------------------------------------- data: regions with a name (data/de belongs to the Germany map)
+
+const readData = (path) => JSON.parse(readFileSync(join(web, 'public/data', path), 'utf8'));
+const regions = readData('regions.json').regions.filter((r) => r.name);
+if (!regions.length) throw new Error('Keine Kreisdaten in public/data – zuerst export-web ausführen.');
+const data = { 'regions.json': { regions } }; // keys = path below data/, see src/data.ts
+for (const { key } of regions) {
+  for (const name of readdirSync(join(web, 'public/data', key)).filter((n) => n.endsWith('json'))) data[`${key}/${name}`] = readData(`${key}/${name}`);
 }
+const dataScript = `<script>window.__DEFI_DATA__=${JSON.stringify(data).replaceAll('<', '\\u003c')};</script>`;
+
+// ---------------------------------------------------------------- one file (a module loaded via src= is blocked on file://)
+
+const html = file('kreis.html')
+  .replace(/<link rel="stylesheet"[^>]*href="\.\/([^"]+)"[^>]*>/g, (_, name) => `<style>\n${file(name)}</style>`)
+  .replace(
+    /<script type="module"[^>]*src="\.\/([^"]+)"[^>]*><\/script>/g,
+    (_, name) => `${dataScript}\n<script type="module">\n${file(name).replaceAll('</script', '<\\/script')}</script>`,
+  );
+const left = html.match(/(?:src|href)="(?:\.?\/|[\w-]+\.html)[^"]*"|url\((?!["']?(?:data:|#))[^)]*\)/);
+if (left) throw new Error(`Nicht eingebettet: ${left[0]}`);
+if (!html.includes('__DEFI_DATA__=')) throw new Error('Skript nicht gefunden, Daten fehlen.');
 
 mkdirSync(outDir, { recursive: true });
 const out = join(outDir, 'defi-luecke.html');

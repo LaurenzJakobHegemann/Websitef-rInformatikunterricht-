@@ -10,7 +10,7 @@
     <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png" />
     <title>Fehlenden Defi melden – Defi-Lücke</title>
   </head>
-  <body>
+  <body class="text-page">
     <a class="skip" href="#main">Zum Inhalt springen</a>
     <div class="strip-112" role="note">Kein Notfall-Tool. Im Notfall <a href="tel:112">112</a> anrufen.</div>
     <header class="shell">
@@ -24,43 +24,78 @@
       </nav>
     </header>
     <main id="main" class="page" tabindex="-1">
-        <h1>Fehlenden Defi melden</h1>
-        <p>
-          Die Karte zeigt nur, was in <strong>OpenStreetMap</strong> eingetragen ist. Kennst du einen
-          öffentlich zugänglichen Defibrillator, der fehlt, kannst du ihn selbst eintragen. Dann
-          erscheint er auch in OpenAEDMap und bei der nächsten Auswertung hier.
-          Diese Seite speichert nichts von dir und hat kein Formular.
-        </p>
-        <h3>So geht es</h3>
-        <ol>
-          <li>
-            <strong>Am einfachsten über OpenAEDMap:</strong> Auf
-            <a href="https://openaedmap.org" target="_blank" rel="noopener noreferrer">openaedmap.org</a>
-            die Stelle auf der Karte suchen und über die Schaltfläche zum Hinzufügen eines Defibrillators
-            den Eintrag anlegen. Die Seite führt durch die nötigen Angaben.
-          </li>
-          <li>
-            <strong>Oder direkt in OpenStreetMap:</strong> Auf
-            <a href="https://www.openstreetmap.org" target="_blank" rel="noopener noreferrer">openstreetmap.org</a>
-            ein (kostenloses) Konto anlegen, den Ort suchen, „Bearbeiten“ wählen und einen Punkt mit dem
-            Tag <code>emergency=defibrillator</code> setzen.
-          </li>
-          <li>
-            Wichtige Angaben, damit der Eintrag für die Auswertung nützlich ist:
-            <ul>
-              <li><code>defibrillator:location</code>: wo genau das Gerät hängt (z. B. „im Eingang des Rathauses“)</li>
-              <li><code>opening_hours</code>: <code>24/7</code> oder die genauen Zeiten</li>
-              <li><code>indoor</code>: <code>yes</code> (im Gebäude) oder <code>no</code> (außen)</li>
-              <li><code>access</code>: <code>yes</code> (öffentlich), bei nicht öffentlichen Geräten <code>private</code></li>
-            </ul>
-          </li>
-          <li>Nur Geräte eintragen, die du selbst gesehen hast oder die dir die Betreiber bestätigt haben.</li>
-        </ol>
-        <p class="hint">
-          Neue Einträge erscheinen hier erst, wenn die Daten neu ausgewertet werden (siehe
-          Datenstand auf der Seite „Methodik und Grenzen“).
-        </p>
-        <p><a href="index.html" class="btn">Zurück zur Karte</a></p>
+      <h1>Kennst du einen Defi, der auf der Karte fehlt?</h1>
+      <p class="lead">
+        Dann trag ihn ein! Die meisten Defis auf unserer Karte stammen aus <b>OpenStreetMap</b>, einer freien Karte, an der
+        alle mitarbeiten können. Was dort steht, nutzen auch andere Karten, zum Beispiel OpenAEDMap.
+      </p>
+
+      <h2>So geht es</h2>
+      <ol class="steps">
+        <li>
+          <h3>Schau dir das Gerät an</h3>
+          <p>
+            Notiere die vier Angaben aus dem Kasten unten. Trag nur Defis ein, die du selbst gesehen hast oder die dir die
+            Betreiber bestätigt haben.
+          </p>
+        </li>
+        <li>
+          <h3>Trag es bei OpenAEDMap ein</h3>
+          <p>
+            Such dort die Stelle auf der Karte. Fehlt der Defi, füg ihn hinzu. Ist er schon da, kannst du fehlende Angaben
+            ergänzen. Du brauchst dafür ein kostenloses Konto bei OpenStreetMap.
+          </p>
+          <p><a class="btn" href="https://openaedmap.org" target="_blank" rel="noopener noreferrer">OpenAEDMap öffnen</a></p>
+        </li>
+        <li>
+          <h3>Warte auf die nächste Auswertung</h3>
+          <p>
+            Neue Einträge erscheinen erst nach der nächsten Auswertung auf unserer Karte.
+            <span data-live hidden>Zurzeit zeigt sie den Stand vom <b data-n="date"></b>.</span>
+          </p>
+        </li>
+      </ol>
+
+      <section class="facts" aria-labelledby="facts-title">
+        <h2 id="facts-title">Diese vier Angaben sind am wichtigsten</h2>
+        <dl>
+          <div>
+            <dt>Wo hängt der Defi genau?</dt>
+            <dd>Zum Beispiel „im Eingang des Rathauses, links neben der Tür“</dd>
+          </div>
+          <div>
+            <dt>Wann kommt man heran?</dt>
+            <dd>Rund um die Uhr oder nur zu bestimmten Zeiten (dann welche?)</dd>
+          </div>
+          <div>
+            <dt>Innen oder außen?</dt>
+            <dd>Im Gebäude oder draußen, zum Beispiel an der Außenwand</dd>
+          </div>
+          <div>
+            <dt>Dürfen alle ihn benutzen?</dt>
+            <dd>Öffentlich zugänglich oder nur für Leute im Betrieb</dd>
+          </div>
+        </dl>
+        <p>Vor allem die Zeiten fehlen oft. Ohne sie wissen wir nicht, ob ein Defi auch nachts erreichbar ist.</p>
+      </section>
+
+      <h2>Lieber direkt in OpenStreetMap?</h2>
+      <p>
+        Such auf
+        <a href="https://www.openstreetmap.org" target="_blank" rel="noopener noreferrer">openstreetmap.org</a> den Ort, wähle
+        „Bearbeiten“ und setz einen Punkt mit <code>emergency=defibrillator</code>. Die vier Angaben heißen dort:
+      </p>
+      <ul>
+        <li><code>defibrillator:location</code> für den genauen Ort</li>
+        <li><code>opening_hours</code> für die Zeiten, <code>24/7</code> heißt rund um die Uhr</li>
+        <li><code>indoor</code> mit <code>yes</code> für innen oder <code>no</code> für außen</li>
+        <li><code>access</code> mit <code>yes</code> für öffentlich oder <code>private</code> für nicht öffentlich</li>
+      </ul>
+      <p class="hint">Diese Seite hat kein Formular und speichert nichts von dir.</p>
+      <p class="page-end">
+        <a class="btn btn-secondary" href="index.html">Zur Karte</a>
+        <a class="btn btn-secondary" href="methodik.html">So rechnet Defi-Lücke</a>
+      </p>
     </main>
     <script type="module" src="/src/page.ts"></script>
   </body>

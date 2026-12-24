@@ -56,7 +56,8 @@ export interface RegionData {
 
 export async function loadRegions(): Promise<RegionIndexEntry[]> {
   const idx = await loadJson<{ regions: RegionIndexEntry[] }>(`${DATA_BASE}regions.json`);
-  return idx.regions ?? [];
+  // Entries without a name are not district analyses (data/de belongs to the Germany map).
+  return (idx.regions ?? []).filter((r) => r.name);
 }
 
 export async function loadRegion(key: string): Promise<RegionData> {
