@@ -37,6 +37,7 @@ from pipeline import aed_sources, brand, extra_sources, fetch_osm
 from pipeline import national as N
 from pipeline.config import PROJECT_ROOT, RAW_DIR, load_config
 from pipeline.coverage import filter_scenario, weighted_median
+from pipeline.figures import SCENARIO_LABELS, scenario_bars
 from pipeline.national_cells import decode_cells
 from pipeline.optimize import build_cover_matrix, greedy
 from pipeline.plausibility import find_duplicates
@@ -387,6 +388,7 @@ def stadt_land(d: Data) -> dict[str, Any]:
                 "median_m": round(weighted_median(day[cells], d.pop[cells])),
                 "menschen_im_umkreis_je_geraet": around_dev[dev_size == i].mean(),
                 "erreichte_je_geraet": d.pop[cells][day[cells] <= R].sum() / devices,
+                "gemeinden_ohne_geraet": int((n_dev[g] == 0).sum()),
                 "anteil_gemeinden_ohne_geraet": (n_dev[g] == 0).mean(),
                 "anteil_einwohner_ohne_geraet": pop_gem[g & (n_dev == 0)].sum() / people,
             }
@@ -1171,7 +1173,7 @@ def bridge(old: float, old_list: float, new: float, new_list: float) -> dict[str
     }
 
 
-def pilotkreis(d: Data) -> dict[str, Any]:
+def pilotkreis(d: Data, names: pd.Series) -> dict[str, Any]:
     """District Bernkastel-Wittlich: OSM of 15.11. and 24.12.2026, with and without the list."""
     region, params = load_config("bernkastel-wittlich")
     tags = list(params.osm["aed_tags_to_keep"])
@@ -1212,6 +1214,18 @@ def pilotkreis(d: Data) -> dict[str, Any]:
     order = ("alt", "alt_mit_liste", "neu", "neu_mit_liste")
     people = bridge(*(staende[s]["erreicht_300"] for s in order))
 
+    # largest municipalities and where the suggestions are
+    towns = pd.DataFrame({"einwohner": people_gem[people_gem > 0].astype(int)})
+    ags = d.gem_ags[np.flatnonzero(people_gem > 0)]
+    towns.insert(0, "name", names.loc[ags].to_numpy())
+    towns["geraete"] = d.count_devices(d.public, 8).reindex(ags, fill_value=0).to_numpy()
+    near = np.bincount(gem, weights=pop * (d.dist["all"][sel] <= R))
+    towns["erreicht_300"] = near[people_gem > 0].astype(int)
+    towns["abdeckung"] = towns["erreicht_300"] / towns["einwohner"]
+    web = [f["properties"] for f in _read_json(N.OUT / "kreise.geojson")["features"]]
+    recs = pd.DataFrame(next(p["recs"] for p in web if p["ags"] == PILOT))
+    recs = recs.groupby("label")["added"].agg(["size", "sum"]).sort_values("sum", ascending=False)
+
     old, new = elements["alt"], elements["neu"]
     points = fetch_osm.parse_aed_elements(list(new.values()), tags, excluded).to_crs(N.CRS)
     points.index = [f"{a}/{b}" for a, b in zip(points["osm_type"], points["osm_id"], strict=True)]
@@ -1243,6 +1257,11 @@ def pilotkreis(d: Data) -> dict[str, Any]:
             "geaendert_im_rechteck": len(changed),
         },
         "liste_standorte": len(entries),
+        "groesste_gemeinden": towns.nlargest(5, "einwohner").to_dict("records"),
+        "vorschlaege_je_ort": [
+            {"ort": ort, "vorschlaege": n, "neu_erreicht": added}
+            for ort, n, added in recs.itertuples()
+        ],
     }
 
 
@@ -1316,8 +1335,8 @@ LITERATURE = [
     },
     {
         "thema": "Schweiz, Register Defikarte.ch",
-        "quelle": "Jerjen und Gemperli 2025, Resuscitation Plus, doi 10.1016/j.resplu.2025.101135",
-        "geraete_ueber": 14_000,
+        "quelle": "Jerjen und Gemperli 2026, Swiss Medical Weekly 156:4928",
+        "geraete": 14_446,
         "radius_m": 300,
         "rund_um_die_uhr": 0.289,
         "wenn_alle_rund_um_die_uhr": 0.516,
@@ -1332,13 +1351,6 @@ LITERATURE = [
         "quelle": "definetz.online",
         "geraete": 89_619,
         "oeffentlich_sichtbar": 53_153,
-    },
-    {
-        "thema": "Frankreich, gesetzliches Register Géo’DAE",
-        "quelle": "Public access defibrillators: The stark reality, Resuscitation 2025, "
-        "PII S0300-9572(25)00014-0",
-        "geraete": 138_608,
-        "anteil_am_geschaetzten_bestand": 0.28,
     },
     {
         "thema": "Projekt AED-Netz für Düsseldorf",
@@ -1440,11 +1452,7 @@ KIND = {"gemischt": "verschiedene Betreiber", "eigene": "nur Gebäude der Verwal
 
 
 def _source(res: dict[str, Any], extra: str = "") -> str:
-    day = pd.Timestamp(res["stand"]["daten"]).strftime("%d.%m.%Y")
-    return (
-        f"{extra}Stand {day}. Daten: OpenStreetMap-Mitwirkende (ODbL), amtliche Listen, "
-        "Zensus 2022 (Destatis), VG250 (BKG). Luftlinie × 1,3."
-    )
+    return extra + brand.source_line(res["parameter"]["umwegfaktor"], res["stand"]["daten"])
 
 
 def abb_karte(res: dict[str, Any]) -> Any:
@@ -1513,25 +1521,7 @@ def _box(x: float, y: float, facecolor: str, **kwargs: Any) -> Any:
 def abb_tag_nacht(res: dict[str, Any]) -> Any:
     fig, ax = brand.page_figure(3.1)
     sz, radii = res["ueberblick"]["szenarien"], res["parameter"]["radien_m"]
-    series = (
-        ("all", "Tag: alle öffentlichen Defis", brand.NEAR[0]),
-        (
-            "night_optimistic",
-            "Nacht, optimistisch: auch Außengeräte ohne Zeitangabe",
-            brand.NEAR[1],
-        ),
-        ("night_strict", "Nacht, sicher: nur mit Angabe „rund um die Uhr“", brand.NEAR[2]),
-    )
-    for i, (name, label, color) in enumerate(series):
-        x = np.arange(len(radii)) + (i - 1) * 0.29
-        bars = ax.bar(x, sz[name]["anteil"], 0.27, color=color, label=label)
-        ax.bar_label(bars, [brand.percent(v) for v in sz[name]["anteil"]], padding=2, fontsize=8.5)
-    ax.set_xticks(range(len(radii)), [f"bis {r} m" for r in radii])
-    ax.tick_params(axis="x", length=0)
-    ax.set_yticks([])
-    ax.spines["left"].set_visible(False)
-    ax.grid(False)
-    ax.legend(loc="upper left", borderaxespad=0, handlelength=1.1)
+    scenario_bars(ax, radii, {name: sz[name]["anteil"] for name in SCENARIO_LABELS})
     brand.headline(
         fig,
         f"Nachts haben nur {brand.percent(sz['night_strict']['anteil'][2])} der Menschen sicher "
@@ -1890,7 +1880,7 @@ def run() -> dict[str, Any]:
         "neue_geraete": lambda: neue_geraete(d, lists),
         "oeffnen_oder_kaufen": lambda: oeffnen_oder_kaufen(d),
         "alter_risiko": lambda: alter_risiko(d),
-        "pilotkreis": lambda: pilotkreis(d),
+        "pilotkreis": lambda: pilotkreis(d, gem.set_index("ags")["name"]),
         "listen_zugang": lambda: listen_zugang(d),
         "vergleich": lambda: vergleich(d, res["osm_vollstaendigkeit"]["gepoolt"]),
         "falscher_datensatz": lambda: (

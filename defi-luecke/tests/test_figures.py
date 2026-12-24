@@ -7,7 +7,9 @@ import pandas as pd
 import pytest
 from shapely.geometry import Point, box
 
+from pipeline import brand
 from pipeline.figures import (
+    SCENARIO_COLORS,
     coverage_rate_from_distances,
     make_all,
     normalize_cell_coverage,
@@ -93,11 +95,26 @@ def test_make_all_creates_files(processed):
         "d_sensitivitaet_radius_umwegfaktor",
         "e_optimierer_abdeckungskurve",
         "f_validierung_recall_precision",
+        "karte_abdeckung_300m",
     ):
         assert f"{stem}.png" in names and f"{stem}.svg" in names
     assert (p / "figures" / "kennzahlen_gemeinden.csv").is_file()
     header = (p / "figures" / "kennzahlen_gemeinden.csv").read_text(encoding="utf-8-sig")
     assert "Abdeckungsquote" in header.splitlines()[0]
+
+
+def test_source_line_names_date_factor_and_licence(processed):
+    p, gpkg = processed
+    make_all(p, gpkg, 1.3, stand="2026-12-24")
+    line = brand.source_line(1.3, "2026-12-24")
+    assert line.startswith("Stand 24.12.2026.") and line.endswith("Luftlinie × 1,3.")
+    assert "OpenStreetMap-Mitwirkende (ODbL)" in line
+    assert not brand.source_line(1.0).startswith("Stand")
+
+
+def test_colours_come_from_the_design():
+    colors = list(SCENARIO_COLORS.values())
+    assert colors == list(brand.NEAR[:3]) and brand.ORANGE not in colors  # orange = missing
 
 
 def test_missing_inputs_skip_gracefully(tmp_path, capsys):

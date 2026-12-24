@@ -163,11 +163,21 @@ def _wrap(fig, text: str, **font) -> str:
     return "\n".join(best)
 
 
-def headline(fig, text: str, subtitle: str = "", source: str = "") -> None:
-    """Headline (= message), muted subtitle above and source line below the whole figure."""
+def headline(
+    fig, text: str, subtitle: str = "", source: str = "", legend_of: object = None
+) -> None:
+    """Headline (= message), muted subtitle above and source line below the whole figure.
+
+    ``legend_of``: axes whose legend goes in one row between the subtitle and the plot.
+    """
+    height, y = fig.get_figheight(), 1.0
+    if legend_of is not None:
+        place = {"bbox_to_anchor": (0, 1), "bbox_transform": fig.transFigure, "borderaxespad": 0.2}
+        entries = legend_of.get_legend_handles_labels()
+        fig.legend(*entries, loc="lower left", ncols=3, borderpad=0, handlelength=1.5, **place)
+        y += 0.24 / height
     if _compact:
         return
-    height, y = fig.get_figheight(), 1.0
     small = {"family": BODY_FONT, "size": 9.5}
     big = {"family": HEAD_FONT, "size": 13.5, "weight": "bold"}
     for content, gap, color, font in ((subtitle, 0.1, MUTED, small), (text, 0.05, NAVY, big)):
@@ -197,3 +207,12 @@ def percent_axis(ax, axis: str = "y", digits: int = 0) -> None:
     from matplotlib.ticker import FuncFormatter
 
     getattr(ax, f"{axis}axis").set_major_formatter(FuncFormatter(lambda v, _: percent(v, digits)))
+
+
+def source_line(detour: float, stand: str | None = None) -> str:
+    """Date, data sources and meaning of the distances, for the end of a figure."""
+    date = "" if not stand else "Stand {2}.{1}.{0}. ".format(*str(stand).split("-"))
+    return (
+        f"{date}Daten: OpenStreetMap-Mitwirkende (ODbL), amtliche Listen, Zensus 2022 (Destatis), "
+        f"VG250 (BKG). Luftlinie × {number(detour, 1)}."
+    )

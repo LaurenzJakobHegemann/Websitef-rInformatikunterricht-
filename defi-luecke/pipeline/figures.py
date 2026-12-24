@@ -1,8 +1,8 @@
-"""Evaluation figures for the written report (SPEC section 8).
+"""Evaluation figures of one region for the written report (SPEC section 8).
 
 Reads the processed outputs in ``data/processed/<region>/`` and writes PNG (200 dpi) and SVG
-with German labels to ``figures/``. Every figure is skipped with a German message when its
-input is missing.
+with German labels to ``figures/``, 16 cm wide and in the design of the project (brand.py).
+Every figure is skipped with a German message when its input is missing.
 
 Assumed format of ``cell_coverage`` (the contract only says "distance per cell and scenario"):
 long format with ``cell_id``, ``population``, ``scenario`` and an effective-distance column
@@ -14,43 +14,26 @@ Distance = straight line x current detour factor; missing/NaN = no AED reachable
 from __future__ import annotations
 
 import json
+from collections.abc import Iterable
 from pathlib import Path
 from typing import Any
 
-import matplotlib
+import numpy as np
+import pandas as pd
 
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt  # noqa: E402
-import numpy as np  # noqa: E402
-import pandas as pd  # noqa: E402
+from pipeline import brand
+from pipeline.config import PROJECT_ROOT, Params, RegionConfig
 
-from pipeline.config import PROJECT_ROOT, Params, RegionConfig  # noqa: E402
-
-# Okabe-Ito colour-blind-safe palette
-OI = {
-    "blue": "#0072B2",
-    "orange": "#E69F00",
-    "green": "#009E73",
-    "vermillion": "#D55E00",
-    "sky": "#56B4E9",
-    "purple": "#CC79A7",
-    "yellow": "#F0E442",
-    "black": "#000000",
-}
 SCENARIO_LABELS = {
-    "all": "Alle öffentlichen AEDs",
-    "night_strict": "Nachts (strikt, 24/7)",
-    "night_optimistic": "Nachts (optimistisch)",
+    "all": "Tag: alle öffentlichen Defis",
+    "night_optimistic": "Nacht, optimistisch: auch Außengeräte ohne Zeitangabe",
+    "night_strict": "Nacht, sicher: nur mit Angabe „rund um die Uhr“",
 }
-SCENARIO_COLORS = {
-    "all": OI["blue"],
-    "night_strict": OI["vermillion"],
-    "night_optimistic": OI["orange"],
-}
-RADIUS_COLORS = [OI["blue"], OI["orange"], OI["green"], OI["vermillion"], OI["purple"], OI["sky"]]
+SCENARIO_COLORS = dict(zip(SCENARIO_LABELS, brand.NEAR, strict=False))
 DISTANCE_COLUMNS = ("effective_distance_m", "distance_m", "dist_m", "nearest_distance_m")
 DETOUR_FACTORS = [1.0, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6]
 DEFAULT_RADIUS = 300
+CLASSES = (0.2, 0.4, 0.6, 0.8)  # upper limits of the colour classes, as on the district web page
 
 CSV_HEADERS_DE = {
     "level": "Ebene",
@@ -77,12 +60,9 @@ def _skip(name: str, reason: str) -> list[Path]:
 
 def _save(fig, fig_dir: Path, name: str) -> list[Path]:
     fig_dir.mkdir(parents=True, exist_ok=True)
-    paths = []
-    for ext in ("png", "svg"):
-        path = fig_dir / f"{name}.{ext}"
+    paths = [fig_dir / f"{name}.{ext}" for ext in ("png", "svg")]
+    for path in paths:
         fig.savefig(path, dpi=200, bbox_inches="tight")
-        paths.append(path)
-    plt.close(fig)
     return paths
 
 
@@ -90,48 +70,82 @@ def _read_csv(path: Path) -> pd.DataFrame | None:
     return pd.read_csv(path, dtype={"id": str}) if path.is_file() else None
 
 
-def _scenario_label(s: str) -> str:
-    return SCENARIO_LABELS.get(s, s)
+def _main_radius(radii: Iterable[float], wanted: int | None = None) -> float:
+    """Radius named in the headline: ``wanted``, else 300 m, else the middle one."""
+    radii = sorted(radii)
+    for r in (wanted, DEFAULT_RADIUS):
+        if r in radii:
+            return r
+    return radii[len(radii) // 2]
 
 
-def _pct_axis(ax, axis: str = "y") -> None:
-    from matplotlib.ticker import PercentFormatter
+def _bare(ax, side: str) -> None:
+    """Bars with a number on each of them need no value axis and no grid."""
+    ax.grid(False)
+    ax.spines["left" if side == "y" else "bottom"].set_visible(False)
+    ax.set_yticks([]) if side == "y" else ax.set_xticks([])
+    ax.tick_params(length=0)
 
-    # decimals=None lets matplotlib pick enough decimals so tick labels stay distinct.
-    getattr(ax, f"{axis}axis").set_major_formatter(PercentFormatter(1.0, decimals=None))
+
+def scenario_bars(ax, radii: list[float], shares: dict[str, list[float]]) -> None:
+    """Share of people reached per radius, one bar per scenario."""
+    width = 0.87 / len(shares)
+    for i, (name, values) in enumerate(shares.items()):
+        x = np.arange(len(radii)) + (i - (len(shares) - 1) / 2) * width
+        label, color = SCENARIO_LABELS[name], SCENARIO_COLORS[name]
+        bars = ax.bar(x, values, width - 0.02, label=label, color=color)
+        ax.bar_label(bars, [brand.percent(v) for v in values], padding=2, fontsize=8.5)
+    _bare(ax, "y")
+    ax.set_xticks(range(len(radii)), [f"bis {int(r)} m" for r in radii])
+    ax.legend(loc="upper left", borderaxespad=0, handlelength=1.1)
 
 
 # ------------------------------------------------------------------ figures
 
 
-def fig_histogram(processed: Path, fig_dir: Path) -> list[Path]:
+def fig_histogram(processed: Path, fig_dir: Path, source: str = "") -> list[Path]:
     name = "a_verteilung_abdeckung_gemeinden"
     df = _read_csv(processed / "metrics_municipality.csv")
     if df is None:
         return _skip(name, "metrics_municipality.csv fehlt")
-    df = df[df["scenario"] == "all"]
+    df = df[(df["scenario"] == "all") & df["coverage_rate"].notna()]
     radii = sorted(df["radius_m"].unique())
     if not radii:
         return _skip(name, "keine Daten für Szenario 'all'")
-    ncols = min(2, len(radii))
-    nrows = -(-len(radii) // ncols)
-    fig, axes = plt.subplots(nrows, ncols, figsize=(6 * ncols, 3.6 * nrows), squeeze=False)
-    bins = np.linspace(0, 1, 11)
+    rows = -(-len(radii) // 2)
+    fig, axes = brand.page_figure(0.6 + 1.6 * rows, rows, 2, squeeze=False, sharey=True)
+    labels = ["0 %", "bis 20", "bis 40", "bis 60", "bis 80", "bis 100 %"]
     for ax, r in zip(axes.flat, radii, strict=False):
-        sub = df[df["radius_m"] == r]["coverage_rate"].dropna()
-        ax.hist(sub, bins=bins, color=OI["blue"], edgecolor="white")
-        ax.set_title(f"Radius {int(r)} m (n = {len(sub)} Gemeinden)")
-        ax.set_xlabel("Abdeckungsquote")
-        ax.set_ylabel("Anzahl Gemeinden")
-        _pct_axis(ax, "x")
+        rate = df.loc[df["radius_m"] == r, "coverage_rate"]
+        group = np.where(rate <= 0, 0, np.digitize(rate, CLASSES, right=True) + 1)
+        count = np.bincount(group, minlength=len(labels))
+        bars = ax.bar(
+            labels, count, 0.8, color=[brand.ORANGE] + [brand.NEAR[2]] * len(CLASSES + (1,))
+        )
+        ax.bar_label(bars, padding=2)
+        ax.set_title(f"Umkreis {int(r)} m", fontsize=9.5)
+        _bare(ax, "y")
+        ax.tick_params(axis="x", labelsize=8.5)
+    axes[0, 0].set_ylim(0, 1.2 * max(p.get_height() for ax in axes.flat for p in ax.patches))
     for ax in list(axes.flat)[len(radii) :]:
         ax.axis("off")
-    fig.suptitle("Verteilung der Abdeckungsquoten über die Gemeinden (alle öffentlichen AEDs)")
-    fig.tight_layout()
+    for ax in axes[-1]:
+        ax.set_xlabel("Anteil der Menschen mit Defi im Umkreis")
+    fig.supylabel("Zahl der Gemeinden", size=9.5, color=brand.MUTED)
+    rate = df.loc[df["radius_m"] == radii[-1], "coverage_rate"]
+    brand.headline(
+        fig,
+        f"Selbst bei {int(radii[-1])} m Umkreis hat in {(rate <= 0).sum()} von {len(rate)} "
+        "Gemeinden niemand einen eingetragenen Defi in Reichweite",
+        "Gemeinden nach dem Anteil ihrer Menschen, die tagsüber einen Defi im Umkreis haben",
+        source,
+    )
     return _save(fig, fig_dir, name)
 
 
-def fig_density(processed: Path, fig_dir: Path, gpkg: Path, radius_m: int | None = None):
+def fig_density(
+    processed: Path, fig_dir: Path, gpkg: Path, radius_m: int | None = None, source: str = ""
+) -> list[Path]:
     name = "b_abdeckung_vs_bevoelkerungsdichte"
     df = _read_csv(processed / "metrics_municipality.csv")
     if df is None:
@@ -143,67 +157,83 @@ def fig_density(processed: Path, fig_dir: Path, gpkg: Path, radius_m: int | None
     munis = gpd.read_file(gpkg, layer="municipalities")[["ags", "area_km2"]]
     munis["ags"] = munis["ags"].astype(str)
     df = df[df["scenario"] == "all"]
-    radii = sorted(df["radius_m"].unique())
-    if not radii:
+    if df.empty:
         return _skip(name, "keine Daten für Szenario 'all'")
-    radius = (
-        radius_m
-        if radius_m in radii
-        else (DEFAULT_RADIUS if DEFAULT_RADIUS in radii else radii[len(radii) // 2])
-    )
+    radius = _main_radius(df["radius_m"].unique(), radius_m)
     sub = df[df["radius_m"] == radius].merge(munis, left_on="id", right_on="ags", how="inner")
     sub = sub[(sub["area_km2"] > 0) & (sub["population"] > 0)]
     if sub.empty:
         return _skip(name, "keine Gemeinden mit Fläche und Einwohnern")
-    density = sub["population"] / sub["area_km2"]
-    fig, ax = plt.subplots(figsize=(6.5, 4.5))
-    ax.scatter(
-        density,
-        sub["coverage_rate"],
-        s=20 + 80 * sub["population"] / sub["population"].max(),
-        color=OI["blue"],
-        alpha=0.7,
-        edgecolor="white",
-    )
+    sub = sub.assign(density=sub["population"] / sub["area_km2"], none=sub["coverage_rate"] <= 0)
+    fig, ax = brand.page_figure(3.4)
+    for none, color, label in (
+        (False, brand.BLUE, "mit eingetragenem Defi in der Nähe"),
+        (True, brand.ORANGE, "niemand im Umkreis eines Defis"),
+    ):
+        t = sub[sub["none"] == none]
+        size = 14 + 110 * t["population"] / sub["population"].max()
+        ax.scatter(
+            t["density"],
+            t["coverage_rate"],
+            s=size,
+            color=color,
+            edgecolor=brand.WHITE,
+            lw=0.6,
+            label=f"{label} ({len(t)})",
+            clip_on=False,
+            zorder=3,
+        )
     ax.set_xscale("log")
-    ax.set_xlabel("Bevölkerungsdichte (Einwohner je km², logarithmisch)")
-    ax.set_ylabel(f"Abdeckungsquote (Radius {int(radius)} m)")
-    _pct_axis(ax)
-    ax.set_ylim(-0.02, 1.02)
-    ax.set_title(
-        "Abdeckungsquote und Bevölkerungsdichte der Gemeinden\n(Punktgröße ~ Einwohnerzahl)"
+    ax.xaxis.set_major_formatter(lambda v, _: brand.number(v))
+    ax.set_xlabel("Einwohner je km² (logarithmisch); Punktgröße = Einwohnerzahl der Gemeinde")
+    ax.set_ylabel(f"Menschen mit Defi in {int(radius)} m")
+    brand.percent_axis(ax)
+    ax.set_ylim(0, 1)
+    big = sub.loc[sub["population"].idxmax()]
+    ax.annotate(
+        f"{big['name']}: {brand.number(big['population'])} Menschen,\n"
+        f"davon {brand.percent(big['coverage_rate'])} mit Defi in der Nähe",
+        (big["density"], big["coverage_rate"]),
+        (0.99, 0.9),
+        textcoords="axes fraction",
+        arrowprops={"arrowstyle": "-", "color": brand.MUTED, "linewidth": 0.8, "relpos": (0.9, 0)},
+        ha="right",
+        va="top",
+        linespacing=0.95,
     )
-    ax.grid(alpha=0.3)
-    fig.tight_layout()
+    middle = sub.groupby("none")["density"].median()
+    message = "Abdeckung und Bevölkerungsdichte der Gemeinden"
+    if len(middle) == 2:
+        word = "dünner" if middle[True] < middle[False] else "dichter"
+        message = (
+            f"Gemeinden ohne erreichbaren Defi sind meist {word} besiedelt: im Mittel "
+            f"{brand.number(middle[True])} statt {brand.number(middle[False])} Menschen je km²"
+        )
+    subtitle = "Jeder Punkt ist eine Gemeinde (Tag, Mittel = Median)."
+    brand.headline(fig, message, subtitle, source, legend_of=ax)
     return _save(fig, fig_dir, name)
 
 
-def fig_scenarios(processed: Path, fig_dir: Path) -> list[Path]:
+def fig_scenarios(processed: Path, fig_dir: Path, source: str = "") -> list[Path]:
     name = "c_szenarien_tag_nacht"
     df = _read_csv(processed / "metrics_district.csv")
     if df is None:
         return _skip(name, "metrics_district.csv fehlt")
-    radii = sorted(df["radius_m"].unique())
-    scenarios = [s for s in SCENARIO_LABELS if s in set(df["scenario"])]
-    if not radii or not scenarios:
+    t = df.pivot_table(index="scenario", columns="radius_m", values="coverage_rate")
+    t = t.loc[[s for s in SCENARIO_LABELS if s in t.index]]
+    if t.empty:
         return _skip(name, "keine Szenariodaten")
-    fig, ax = plt.subplots(figsize=(7, 4.5))
-    width = 0.8 / len(scenarios)
-    for i, s in enumerate(scenarios):
-        vals = [
-            df[(df["radius_m"] == r) & (df["scenario"] == s)]["coverage_rate"].mean() for r in radii
-        ]
-        xs = np.arange(len(radii)) + (i - (len(scenarios) - 1) / 2) * width
-        ax.bar(xs, vals, width, label=_scenario_label(s), color=SCENARIO_COLORS[s])
-    ax.set_xticks(np.arange(len(radii)), [f"{int(r)} m" for r in radii])
-    ax.set_xlabel("Radius")
-    ax.set_ylabel("Abdeckungsquote (Landkreis)")
-    _pct_axis(ax)
-    ax.set_ylim(0, 1)
-    ax.set_title("Abdeckung tagsüber und nachts im Vergleich")
-    ax.legend()
-    ax.grid(axis="y", alpha=0.3)
-    fig.tight_layout()
+    fig, ax = brand.page_figure(3.1)
+    scenario_bars(ax, list(t.columns), {s: list(row) for s, row in t.iterrows()})
+    main = _main_radius(t.columns)
+    message = "Abdeckung am Tag und in der Nacht"
+    if "night_strict" in t.index:
+        message = (
+            f"Nachts haben nur {brand.percent(t.loc['night_strict', main])} der Menschen im Kreis "
+            f"sicher einen Defi im Umkreis von {int(main)} m"
+        )
+    subtitle = "Anteil der Menschen, in deren Umkreis ein Defi eingetragen ist"
+    brand.headline(fig, message, subtitle, source)
     return _save(fig, fig_dir, name)
 
 
@@ -258,7 +288,9 @@ def coverage_rate_from_distances(
     return float(covered.sum() / total)
 
 
-def fig_sensitivity(processed: Path, fig_dir: Path, current_factor: float) -> list[Path]:
+def fig_sensitivity(
+    processed: Path, fig_dir: Path, current_factor: float, source: str = ""
+) -> list[Path]:
     name = "d_sensitivitaet_radius_umwegfaktor"
     metrics = _read_csv(processed / "metrics_district.csv")
     if metrics is None:
@@ -271,38 +303,63 @@ def fig_sensitivity(processed: Path, fig_dir: Path, current_factor: float) -> li
     m = metrics[metrics["scenario"] == "all"].sort_values("radius_m")
     if m.empty:
         return _skip(name, "keine Daten für Szenario 'all'")
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11, 4.5))
-    ax1.plot(m["radius_m"], m["coverage_rate"], marker="o", color=OI["blue"])
-    ax1.set_xlabel("Radius (m)")
-    ax1.set_ylabel("Abdeckungsquote (Landkreis)")
-    ax1.set_title(f"Radius (Umwegfaktor {current_factor:g})")
-    _pct_axis(ax1)
-    ax1.set_ylim(0, 1)
-    ax1.grid(alpha=0.3)
+    fig, (ax1, ax2) = brand.page_figure(3.2, 1, 2, sharey=True)
+    ax1.plot(m["radius_m"], m["coverage_rate"], color=brand.BLUE, lw=2, marker="o", ms=6)
+    for r, rate in zip(m["radius_m"], m["coverage_rate"], strict=True):
+        ax1.annotate(
+            brand.percent(rate), (r, rate), (-3, 6), textcoords="offset points", ha="right"
+        )
+    ax1.set_title(f"Radius (Umwegfaktor {brand.number(current_factor, 1)})", fontsize=9.5)
+    ax1.set_xlabel("Radius in m")
+    ax1.set_ylabel("Menschen mit Defi im Umkreis")
+    ax1.set_xlim(0, m["radius_m"].max() * 1.06)
+    brand.percent_axis(ax1)
+    top = m["coverage_rate"].max()
+    message = "So stark hängt die Abdeckung vom Radius ab"
     if cells is None or cells[cells["scenario"] == "all"].empty:
         ax2.text(0.5, 0.5, "cell_coverage fehlt", ha="center", transform=ax2.transAxes)
         ax2.axis("off")
         print("Info: Umwegfaktor-Panel in Grafik d ohne cell_coverage leer.")
     else:
         sub = cells[cells["scenario"] == "all"]
-        for color, r in zip(RADIUS_COLORS, sorted(m["radius_m"].unique()), strict=False):
-            rates = [
-                coverage_rate_from_distances(sub, r, f / current_factor) for f in DETOUR_FACTORS
-            ]
-            ax2.plot(DETOUR_FACTORS, rates, marker="o", color=color, label=f"{int(r)} m")
+        rates = {
+            r: [coverage_rate_from_distances(sub, r, f / current_factor) for f in DETOUR_FACTORS]
+            for r in m["radius_m"]
+        }
+        shades = brand.NEAR if len(rates) <= len(brand.NEAR) else (brand.BLUE,) * len(rates)
+        for color, (r, values) in zip(shades, rates.items(), strict=False):
+            ax2.plot(DETOUR_FACTORS, values, color=color, lw=2)
+            ax2.text(1.62, values[-1], f"{int(r)} m", va="center")
+        ax2.axvline(current_factor, color=brand.NAVY, lw=1, ls=(0, (4, 3)))
+        ax2.annotate(
+            "unsere\nAnnahme",
+            (current_factor, 1),
+            (4, -2),
+            xycoords=("data", "axes fraction"),
+            textcoords="offset points",
+            va="top",
+            linespacing=0.95,
+        )
+        ax2.set_title("Umwegfaktor (eine Linie je Radius)", fontsize=9.5)
         ax2.set_xlabel("Umwegfaktor")
-        ax2.set_ylabel("Abdeckungsquote (Landkreis)")
-        ax2.set_title("Umwegfaktor (Radius als Linie)")
-        _pct_axis(ax2)
-        ax2.set_ylim(0, 1)
-        ax2.grid(alpha=0.3)
-        ax2.legend(title="Radius")
-    fig.suptitle("Sensitivität der Abdeckung gegenüber Radius und Umwegfaktor")
-    fig.tight_layout()
+        ax2.set_xlim(1, 1.75)
+        ax2.xaxis.set_major_formatter(lambda v, _: brand.number(v, 1))
+        ax2.set_xticks([1, 1.2, 1.4, 1.6])
+        top = max(map(max, rates.values()))
+        by_radius = m["coverage_rate"].max() - m["coverage_rate"].min()
+        by_factor = np.ptp(rates[_main_radius(rates)])
+        first, second = "Radius", "Umwegfaktor"
+        if by_factor > by_radius:
+            first, second = second, first
+        message = f"Der {first} verändert das Ergebnis stärker als der {second}"
+    ax1.set_ylim(0, 1.1 * top)
+    brand.headline(
+        fig, message, "Anteil der Menschen im Kreis mit eingetragenem Defi im Umkreis (Tag)", source
+    )
     return _save(fig, fig_dir, name)
 
 
-def fig_optimizer(processed: Path, fig_dir: Path) -> list[Path]:
+def fig_optimizer(processed: Path, fig_dir: Path, source: str = "") -> list[Path]:
     name = "e_optimierer_abdeckungskurve"
     frames = {}
     for variant in ("A", "B"):
@@ -313,71 +370,201 @@ def fig_optimizer(processed: Path, fig_dir: Path) -> list[Path]:
             frames[variant] = df
     if not frames:
         return _skip(name, "optimize_A_district.csv / optimize_B_district.csv fehlen")
+    today = _read_csv(processed / "metrics_district.csv")
+    if today is not None:
+        today = today[today["scenario"] == "all"].set_index("radius_m")["coverage_rate"]
     radii = sorted(set().union(*[set(d["radius_m"]) for d in frames.values()]))
-    ncols = min(2, len(radii))
-    nrows = -(-len(radii) // ncols)
-    fig, axes = plt.subplots(nrows, ncols, figsize=(6 * ncols, 3.8 * nrows), squeeze=False)
+    cols = min(2, len(radii))
+    rows = -(-len(radii) // cols)
+    fig, axes = brand.page_figure(0.7 + 1.7 * rows, rows, cols, squeeze=False)
     style = {
-        "A": (OI["blue"], "o", "Variante A (Mittelpunkte bewohnter Zellen)"),
-        "B": (OI["orange"], "s", "Variante B (OSM-Orte)"),
+        "A": (brand.BLUE, "Mitte bewohnter Zellen"),
+        "B": (brand.NEAR[2], "echte Orte aus OpenStreetMap"),
     }
+    curves: dict[tuple[str, float], tuple[list[float], list[float]]] = {}
     for ax, r in zip(axes.flat, radii, strict=False):
         for variant, df in frames.items():
             sub = df[df["radius_m"] == r].sort_values("rank")
             if sub.empty:
                 continue
-            color, marker, label = style[variant]
-            ax.plot(
-                sub["rank"], sub["cumulative_rate"], marker=marker, ms=4, color=color, label=label
+            start = [] if today is None or r not in today.index else [(0, today[r])]
+            points = start + list(zip(sub["rank"], sub["cumulative_rate"], strict=True))
+            x, y = (list(v) for v in zip(*points, strict=True))
+            curves[variant, r] = x, y
+            color, label = style[variant]
+            ax.plot(x, y, color=color, lw=2, label=label)
+        ends = sorted(((x[-1], y[-1]) for (_, q), (x, y) in curves.items() if q == r), reverse=True)
+        for (x, y), va in zip(ends, ("bottom", "top"), strict=False):  # upper line, lower line
+            ax.annotate(
+                brand.percent(y, 0),
+                (x, y),
+                (4, 0),
+                textcoords="offset points",
+                va=va if len(ends) > 1 else "center",
+                fontsize=8.5,
             )
-        ax.set_title(f"Radius {int(r)} m")
-        ax.set_xlabel("Anzahl zusätzlicher AEDs (k)")
-        from matplotlib.ticker import MaxNLocator
-
-        ax.xaxis.set_major_locator(MaxNLocator(integer=True))
-        ax.set_ylabel("Abdeckungsquote")
-        _pct_axis(ax)
-        ax.grid(alpha=0.3)
-        ax.legend()
+        ax.set_title(f"Umkreis {int(r)} m", fontsize=9.5)
+        ax.set_xlim(0, 1.12 * ends[0][0])
+        ax.set_ylim(0, 1.12 * ends[0][1])
+        ax.locator_params(axis="x", integer=True)
+        brand.percent_axis(ax)
     for ax in list(axes.flat)[len(radii) :]:
         ax.axis("off")
-    fig.suptitle("Abdeckungskurve des Optimierers (Landkreis, Greedy)")
-    fig.tight_layout()
+    for ax in axes[-1]:
+        ax.set_xlabel("Zahl der neuen Defis")
+    fig.supylabel("Menschen mit Defi im Umkreis", size=9.5, color=brand.MUTED)
+    main = _main_radius(radii)
+    x, y = curves[next(v for v, r in curves if r == main), main]
+    k = min(10, len(x) - 1)
+    brand.headline(
+        fig,
+        f"{x[k]} gut gewählte neue Defis würden die Abdeckung im Kreis von "
+        f"{brand.number(100 * y[0], 1)} auf {brand.percent(y[k])} heben ({int(main)} m)",
+        "Anteil der Menschen mit Defi im Umkreis (Tag). Mögliche Standorte:",
+        source,
+        legend_of=axes[0, 0],
+    )
     return _save(fig, fig_dir, name)
 
 
-def fig_validation(processed: Path, fig_dir: Path) -> list[Path]:
+def fig_validation(processed: Path, fig_dir: Path, source: str = "") -> list[Path]:
     name = "f_validierung_recall_precision"
-    results = []
-    for path in sorted(processed.glob("validation_*.json")):
-        results.append(json.loads(path.read_text(encoding="utf-8")))
+    results = [
+        json.loads(path.read_text(encoding="utf-8"))
+        for path in sorted(processed.glob("validation_*.json"))
+    ]
     if not results:
         return _skip(name, "keine validation_<gebiet>.json vorhanden (keine Erhebung)")
-    fig, ax = plt.subplots(figsize=(7, 1.6 + 1.1 * len(results)))
+    fig, ax = brand.page_figure(0.9 + 0.8 * len(results))
     ypos = np.arange(len(results))
     for key, label, color, off in (
-        ("recall", "Recall (in OSM vorhanden)", OI["blue"], -0.12),
-        ("precision", "Precision (vor Ort bestätigt)", OI["orange"], 0.12),
+        ("recall", "vor Ort gefunden und in OSM eingetragen (Recall)", brand.BLUE, -0.15),
+        ("precision", "in OSM eingetragen und vor Ort bestätigt (Precision)", brand.NEAR[2], 0.15),
     ):
-        ys, vals, lo, hi = [], [], [], []
-        for y, res in zip(ypos, results, strict=True):
+        for y, res in zip(ypos + off, results, strict=True):
             d = res.get(key) or {}
             if d.get("value") is None:
                 continue
-            ys.append(y + off)
-            vals.append(d["value"])
-            lo.append(d["value"] - d["ci_low"])
-            hi.append(d["ci_high"] - d["value"])
-        ax.errorbar(vals, ys, xerr=[lo, hi], fmt="o", capsize=4, color=color, label=label)
-    ax.set_yticks(ypos, [r.get("area", "?") for r in results])
-    ax.set_xlim(0, 1.02)
-    _pct_axis(ax, "x")
-    ax.set_xlabel(f"Anteil (mit Wilson-Intervall, {results[0].get('confidence_level', 0.95):.0%})")
-    ax.set_title("Vollständigkeit der OSM-AED-Daten gegenüber eigener Erhebung")
-    ax.legend(loc="lower left")
-    ax.grid(axis="x", alpha=0.3)
-    fig.tight_layout()
+            ax.plot([d["ci_low"], d["ci_high"]], [y, y], color=color, lw=2, label=label)
+            ax.plot(d["value"], y, "o", color=color, ms=7, clip_on=False, zorder=3)
+            ax.annotate(
+                brand.percent(d["value"], 0),
+                (d["value"], y),
+                (0, 6),
+                textcoords="offset points",
+                ha="center",
+            )
+            label = None
+    ax.set_yticks(ypos, [r.get("area", "?") for r in results], color=brand.NAVY)
+    ax.set(xlim=(0, 1), ylim=(len(results) - 0.4, -0.6))
+    ax.tick_params(axis="y", length=0)
+    ax.grid(False, axis="y")
+    brand.percent_axis(ax, "x")
+    level = brand.percent(results[0].get("confidence_level", 0.95), 0)
+    brand.headline(
+        fig,
+        "So vollständig und verlässlich ist OpenStreetMap laut eigener Erhebung",
+        f"Anteile mit Wilson-Intervall ({level})",
+        source,
+        legend_of=ax,
+    )
     return _save(fig, fig_dir, name)
+
+
+def _free_point(area, things) -> tuple[float, float]:
+    """Point in ``area`` with the most room to its edge and to ``things`` (for a label)."""
+    import shapely
+
+    flat = np.array([0.3, 1])  # a label is wide, so distances in x count less
+    area, things = (shapely.transform(v, lambda xy: xy * flat) for v in (area, things))
+    x0, y0, x1, y1 = area.bounds
+    grid = np.meshgrid(np.linspace(x0, x1, 40), np.linspace(y0, y1, 40))
+    points = shapely.points(*(v.ravel() for v in grid))
+    room = np.fmin(shapely.distance(points, area.boundary), shapely.distance(points, things))
+    best = points[np.where(shapely.contains(area, points), room, -1).argmax()]
+    return best.x / flat[0], best.y
+
+
+def fig_map(processed: Path, fig_dir: Path, gpkg: Path, source: str = "") -> list[Path]:
+    """Map of the municipalities without background tiles, with the existing devices."""
+    df = _read_csv(processed / "metrics_municipality.csv")
+    if df is None:
+        return _skip("karte_abdeckung", "metrics_municipality.csv fehlt")
+    if not Path(gpkg).is_file():
+        return _skip("karte_abdeckung", f"{Path(gpkg).name} fehlt (Gemeindegrenzen)")
+    import geopandas as gpd
+    from matplotlib.patches import Rectangle
+    from matplotlib.patheffects import withStroke
+
+    df = df[df["scenario"] == "all"]
+    if df.empty:
+        return _skip("karte_abdeckung", "keine Daten für Szenario 'all'")
+    radius = _main_radius(df["radius_m"].unique())
+    munis = gpd.read_file(gpkg, layer="municipalities")[["ags", "geometry"]]
+    munis["ags"] = munis["ags"].astype(str)
+    df = df.loc[df["radius_m"] == radius, ["id", "name", "population", "coverage_rate"]]
+    g = munis.merge(df, left_on="ags", right_on="id", how="left")
+    aeds = gpd.read_file(gpkg, layer="aeds")
+    for flag in ("is_public", "in_coverage"):
+        if flag in aeds:
+            aeds = aeds[aeds[flag].astype(bool)]
+
+    fig, (ax, key) = brand.page_figure(5.2, 1, 2, width_ratios=(4.5, 1.8))
+    rate = g["coverage_rate"].to_numpy(dtype=float)
+    none = rate <= 0
+    cls = np.digitize(rate, CLASSES, right=True)
+    edge = {"edgecolor": brand.WHITE, "linewidth": 0.6}
+    dots = {"edgecolor": brand.WHITE, "hatch": "....", "linewidth": 0.6}  # for grey print
+    g.plot(ax=ax, color=brand.NO_DATA, **edge)
+    legend = [(brand.COVERAGE[0], dots, "niemand", none)]
+    low = 0
+    for i, color in enumerate(brand.COVERAGE):
+        high = 100 if i == len(CLASSES) else round(100 * CLASSES[i])
+        label = f"bis {high} %" if i == 0 else f"{low} bis {high} %"
+        legend.append((color, edge, label, ~none & (cls == i)))
+        low = high
+    for color, look, _, part in legend:
+        if part.any():
+            g[part].plot(ax=ax, color=color, **look)
+    ax.scatter(
+        aeds.geometry.x,
+        aeds.geometry.y,
+        s=20,
+        color=brand.NAVY,
+        edgecolor=brand.WHITE,
+        lw=0.8,
+        zorder=4,
+    )
+    ax.set_axis_off()
+    halo = [withStroke(linewidth=2.5, foreground=brand.WHITE)]
+    for town in g.nlargest(2, "population").itertuples():
+        place = _free_point(town.geometry, aeds.geometry.union_all())
+        look = {"ha": "center", "va": "center", "fontsize": 8.5, "zorder": 5}
+        ax.text(*place, town.name, weight="bold", path_effects=halo, **look)
+    x0, y0, x1, y1 = g.total_bounds
+    ax.set(xlim=(x0 - 1500, x1 + 1500), ylim=(y0 - 1500, y1 + 1500))
+    ax.plot([x1 - 10_000, x1], [y0, y0], color=brand.NAVY, lw=1.5, solid_capstyle="butt")
+    ax.text(x1 - 5_000, y0 + 500, "10 km", ha="center", va="bottom", fontsize=8.5)
+
+    key.set(xlim=(0, 1), ylim=(0, 10))
+    key.set_axis_off()
+    head = f"Menschen mit Defi\nin {int(radius)} m"
+    key.text(0, 8.9, head, va="bottom", weight="bold", linespacing=0.95)
+    for row, (color, look, label, part) in enumerate(reversed(legend)):
+        y = 8.2 - 0.62 * row
+        key.add_patch(Rectangle((0, y), 0.17, 0.42, facecolor=color, **look))
+        key.text(0.24, y + 0.2, f"{label} ({part.sum()} Gemeinden)", va="center", fontsize=9)
+    key.plot(0.085, 3.9, "o", color=brand.NAVY, ms=5)
+    inside = int(aeds["in_region"].sum()) if "in_region" in aeds else len(aeds)
+    key.text(0.24, 3.9, f"eingetragener Defi\n({inside} im Gebiet)", va="center", fontsize=9)
+    brand.headline(
+        fig,
+        f"In {none.sum()} von {len(g)} Gemeinden wohnt niemand im Umkreis ({int(radius)} m) eines "
+        "eingetragenen Defis",
+        "Anteil der Menschen je Gemeinde (Tag)",
+        source,
+    )
+    return _save(fig, fig_dir, f"karte_abdeckung_{int(radius)}m")
 
 
 def write_municipality_csv(processed: Path, fig_dir: Path) -> list[Path]:
@@ -400,18 +587,22 @@ def make_all(
     gpkg: Path | str,
     detour_factor: float,
     fig_dir: Path | str | None = None,
+    stand: str | None = None,
 ) -> list[Path]:
-    """Create all figures. Returns the written files."""
-    processed = Path(processed)
+    """Create all figures. ``stand``: date of the data (YYYY-MM-DD) for the source line."""
+    processed, gpkg = Path(processed), Path(gpkg)
     fig_dir = Path(fig_dir) if fig_dir else processed / "figures"
+    source = brand.source_line(detour_factor, stand)
+    brand.use_print_style()
     written: list[Path] = []
     for func in (
-        lambda: fig_histogram(processed, fig_dir),
-        lambda: fig_density(processed, fig_dir, Path(gpkg)),
-        lambda: fig_scenarios(processed, fig_dir),
-        lambda: fig_sensitivity(processed, fig_dir, detour_factor),
-        lambda: fig_optimizer(processed, fig_dir),
-        lambda: fig_validation(processed, fig_dir),
+        lambda: fig_histogram(processed, fig_dir, source),
+        lambda: fig_density(processed, fig_dir, gpkg, source=source),
+        lambda: fig_scenarios(processed, fig_dir, source),
+        lambda: fig_sensitivity(processed, fig_dir, detour_factor, source),
+        lambda: fig_optimizer(processed, fig_dir, source),
+        lambda: fig_validation(processed, fig_dir, source),
+        lambda: fig_map(processed, fig_dir, gpkg, source),
         lambda: write_municipality_csv(processed, fig_dir),
     ):
         written += func()
@@ -424,4 +615,5 @@ def run(region_cfg: RegionConfig, params: Params) -> Any:
         PROJECT_ROOT / "data" / "processed" / region_cfg.key,
         PROJECT_ROOT / "data" / "interim" / f"{region_cfg.key}.gpkg",
         float(params.coverage.get("detour_factor", 1.3)),
+        stand=params.osm.get("snapshot_date"),
     )

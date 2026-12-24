@@ -50,8 +50,8 @@ Reanimationsregisters. Neue Standorte wählt ein Greedy-Verfahren für das *Maxi
 Problem*.
 
 **Ergebnisse:** Am Tag erreichen 8,2 % der Einwohner in 300 m einen eingetragenen AED, nachts sicher
-1,5 %. Ein Teil der Lücke ist eine Datenlücke: Von 758 Geräten auf 16 amtlichen Listen standen nur
-14 % in OSM. Gäbe es in Deutschland in Wirklichkeit 50.000 öffentliche Geräte, also mehr als doppelt so
+1,5 %. Ein Teil der Lücke ist eine Datenlücke: Von 758 Geräten auf amtlichen Listen aus 16 Orten standen
+nur 14 % in OSM. Gäbe es in Deutschland in Wirklichkeit 50.000 öffentliche Geräte, also mehr als doppelt so
 viele wie eingetragen, läge die Abdeckung trotzdem nur bei etwa 15 %. Zehn gut gewählte neue Geräte je
 Kreis könnten die Abdeckung fast verdoppeln; sie erreichen fast dreimal so viele Menschen wie zufällig
 verteilte. Das Greedy-Verfahren kommt dabei auf 99,4 % der exakt berechneten besten Lösung. Im
@@ -242,7 +242,7 @@ Die Berechnung ist in Python geschrieben (GeoPandas, SciPy), die Karte in TypeSc
 Code ist öffentlich, die Rechnung für ganz Deutschland dauert etwa eine Minute. Kontrolliert haben
 wir auf vier Wegen:
 
-- Über 140 automatische Tests; das Greedy-Verfahren wird dabei an kleinen Beispielen mit der
+- Über 160 automatische Tests; das Greedy-Verfahren wird dabei an kleinen Beispielen mit der
   vollständigen Suche verglichen.
 - Die Auswertung für den Landkreis und die für Deutschland sind getrennt programmiert und liefern
   für Bernkastel-Wittlich dieselben Werte.
@@ -297,15 +297,14 @@ Tabelle 4: Versorgung nach Größe der Gemeinde (Tag, 300 m)
 
 Daran sieht man auch, warum die übliche Kennzahl „Geräte je Einwohner“ täuscht: Der Kreis
 Weißenburg-Gunzenhausen hat 17,3 Geräte je 10.000 Einwohner und erreicht 28 %, Heidelberg hat 10,5
-und erreicht 36 %. Abbildung 1 zeigt
-alle Kreise. Die Spanne reicht von 0 bis 37 %.
+und erreicht 36 %. Abbildung 1 zeigt alle Kreise. Die Spanne reicht von 0 bis 37 %.
 
 ![Abbildung 1: Anteil der Einwohner, die am Tag in 300 m einen eingetragenen AED erreichen, nach Kreisen. In den 81 schraffierten Kreisen ist weniger als ein Gerät je 10.000 Einwohner eingetragen; dort zeigt die Karte vor allem Datenlücken.](abbildungen/druck_karte_kreise.png)
 
 ### 4.3 Wie viel der Lücke liegt an den Daten?
 
-Von 758 Geräten auf 16 amtlichen Listen standen nur **109 in OSM, also 14 %** (95-%-Bereich 9 bis
-22 %). Die Spanne zwischen den Orten ist groß: In Gelsenkirchen und Moers fanden wir keines der
+Von 758 Geräten auf 17 amtlichen Listen aus 16 Orten standen nur **109 in OSM, also 14 %**
+(95-%-Bereich 9 bis 22 %). Die Spanne zwischen den Orten ist groß: In Gelsenkirchen und Moers fanden wir keines der
 Listengeräte in OSM, in Düsseldorf standen 7 von 11 AED-Säulen darin. Nicht mitgezählt ist der Kreis
 Kleve, dessen 411 Geräte offensichtlich schon in OSM übernommen wurden. Die Listen enthalten vor allem
 Geräte in Verwaltungsgebäuden und Schulen, die seltener eingetragen werden als frei zugängliche
@@ -325,7 +324,7 @@ Tabelle 5: Geschätzte wahre Abdeckung (Tag, 300 m) je nach tatsächlicher Zahl 
 | Öffentliche Geräte in Deutschland | 21.755 (eingetragen) | 34.000 | 50.000 | 100.000 |
 |---------------------------|----------------|----------|----------|----------|
 | geschätzte Abdeckung | 8,2 % | 11 % | 15 % | 28 % |
-| höchstens | 8,2 % | 13 % | 19 % | 38 % |
+| höchstens | 8,2 % | 13 % | 19 % | 37 % |
 
 Die 14 % aus dem Listenvergleich dürfen wir nicht auf alle Geräte übertragen: Dann müsste es rund
 146.000 öffentliche Geräte geben, und dafür kennen wir keinen Beleg. **Die Lücke ist also zum Teil eine
@@ -366,7 +365,7 @@ worden sein muss.
 [**Eigene Erhebung vor Ort eintragen,** falls sie bis zur Abgabe stattfindet: Teilgebiete, Zahl der
 gefundenen Geräte, Anteil davon in OSM mit Vertrauensbereich.]
 
-### 4.5 Neue Standorte: gut gewählt bringt mehr als doppelt so viel wie zufällig
+### 4.5 Neue Standorte: gut gewählt bringt fast dreimal so viel wie zufällig
 
 Zehn neue Geräte je Kreis, zusammen 4.000, würden die Abdeckung in Deutschland von 8,2 % auf
 **16,5 %** verdoppeln und 6,9 Millionen Menschen zusätzlich erreichen, im Mittel 1.729 je Gerät. Das
@@ -410,10 +409,12 @@ den Eintrag zu ergänzen, und das kostet nichts.
 
 ### 4.7 Wie stark hängen die Ergebnisse von unseren Annahmen ab?
 
-- **Umwegfaktor:** Er hat den größten Einfluss. Mit 1,0 (Luftlinie) wären es 12,5 %, mit 1,6 nur
-  5,7 %. Die Reihenfolge der Kreise bleibt dabei fast gleich (Rangkorrelation 0,996).
+- **Umwegfaktor:** Mit 1,0 (Luftlinie) wären es 12,5 %, mit 1,6 nur 5,7 %. Die Reihenfolge der
+  Kreise bleibt dabei fast gleich (Rangkorrelation 0,996).
 - **Abgleich der Listen:** Ob wir Geräte im Abstand von 25, 50 oder 100 m für dasselbe halten, ändert
   das Ergebnis um höchstens 0,002 Prozentpunkte.
+- **Wer zählt als „öffentlich“?** Bei vielen Geräten fehlt die Angabe, wer an sie herandarf. Am Tag
+  zählen wir alle ohne Verbot mit. Nur mit ausdrücklich öffentlichen Geräten wären es 3,5 %.
 - **Nacht:** Wären alle Geräte ohne Zeitangabe rund um die Uhr offen, käme man auf 6,9 %. Wären es so
   viele wie unter den Geräten mit Angabe (55 %), wären es 4,7 %.
 - **Risikogewichte:** Drei andere Gewichtungen nach Todesursachen führen zu 7,6 bis 7,7 %, also
@@ -428,8 +429,8 @@ Land unterscheiden sich im Ergebnis kaum, aber in der Ursache. Auf dem Land wohn
 Umkreis eines Geräts, in Großstädten gibt es zu wenige Geräte.
 
 **2. Wie vollständig sind die Daten?** Lückenhaft und von Ort zu Ort sehr verschieden. Im Vergleich mit
-amtlichen Listen fehlte in OSM der größte Teil der Geräte. Die 8,2 % sind deshalb eine **untere
-Grenze**. Je nachdem, wie viele Geräte es wirklich gibt, liegt der wahre Wert vermutlich eher zwischen
+amtlichen Listen fehlte in OSM der größte Teil der Geräte. Die 8,2 % sind deshalb eher eine
+**untere Grenze**. Je nachdem, wie viele Geräte es wirklich gibt, liegt der wahre Wert vermutlich eher zwischen
 11 und 15 %. Datenlücken allein erklären die niedrigen Werte also nicht.
 
 **3. Wo bringt ein neues Gerät am meisten?** Dort, wo viele Menschen dicht beieinander wohnen und noch
@@ -450,6 +451,7 @@ Tabelle 8: Probleme, ihre Wirkung und unser Umgang damit
 | Geräte fehlen in den Daten | groß: nur 14 % der Listengeräte in OSM | amtliche Listen ergänzt, Ausdünnungsversuch | wahre Zahl der Geräte |
 | Ungleich gut erfasst | groß: 81 Kreise fast ohne Einträge, Osten besonders | Hinweis auf der Karte, Schraffur bei bekannten Geräten ohne Ort | Kreise nicht vergleichbar |
 | Zugang unbekannt | groß: bei 67 % der OSM-Geräte keine Zeitangabe | Szenarien als Grenzen (1,5 bis 6,9 % in der Nacht) | echte Öffnungszeiten |
+| „Öffentlich“ nicht eindeutig | groß: nur ausdrücklich öffentliche Geräte ergeben 3,5 % | alles ohne Verbot zählt am Tag mit | Angaben der Betreiber |
 | Umweg geschätzt | mittel: Faktor 1,0 bis 1,6 ergibt 12,5 bis 5,7 % | Faktor 1,3, Rechnung mit anderen Werten | echte Fußwege, Flüsse, Steigungen |
 | Nur Wohnorte | mittel: 16,6 % der Fälle in der Öffentlichkeit [@register] | Einschränkung genannt | Arbeit, Schule, Tourismus, Feste |
 | Risiko nur nach Alter | klein: 7,6 bis 7,7 % je nach Gewichtung | Register als Grundlage | Orte früherer Herzstillstände |
@@ -464,13 +466,13 @@ wer sich kümmert, muss vor Ort geklärt werden.
 
 ### 5.3 Fehler auf dem Weg und was wir daraus gelernt haben
 
-- **Eine Liste war keine Defi-Liste.** Ein amtlicher Kartendienst der Stadt Dresden heißt
-  „Defibrillatoren“, liefert aber 44 kühle Orte für Hitzetage. 38 davon standen kurz in unserer
-  Auswertung. Aufgefallen ist es beim Lesen der einzelnen Einträge. Seitdem prüfen wir bei jeder
-  Quelle den Inhalt und nicht nur den Namen.
-- **Unsere ersten Risikogewichte waren falsch.** Wir hatten Sterbefälle durch Herzinfarkt verwendet.
-  Danach wären 52 % der Fälle 80 Jahre oder älter gewesen, das Reanimationsregister nennt 32 % [@register].
-  Wir haben die Gewichte deshalb an das Register angepasst.
+- **Eine Liste war keine Defi-Liste.** Die KI hatte einen amtlichen Kartendienst der Stadt Dresden
+  eingebaut, der „Defibrillatoren“ heißt, aber 44 kühle Orte für Hitzetage liefert. 38 davon standen
+  kurz in unserer Auswertung. Aufgefallen ist es erst, als die einzelnen Einträge gelesen wurden.
+  Seitdem wird bei jeder Quelle der Inhalt geprüft und nicht nur der Name.
+- **Die ersten Risikogewichte waren falsch.** Auch sie kamen von der KI und beruhten auf Sterbefällen
+  durch Herzinfarkt. Danach wären 52 % der Fälle 80 Jahre oder älter gewesen, das Reanimationsregister
+  nennt 32 % [@register]. Die Gewichte sind deshalb jetzt an das Register angepasst.
 - **Server und Dateien.** Der öffentliche OSM-Server war mehrfach überlastet, die Zensus-Seite zog
   während des Projekts um, und eine Datei hatte eine unerwartete Zeichenkodierung [Problem vom
   25.11.2026 kurz beschreiben]. Wir speichern deshalb jede Eingabedatei mit Datum und können jede
@@ -583,7 +585,7 @@ Rettungsdienst eintragen. Genau angeben, wobei geholfen wurde.]
 
 | Bereich | Eigene Leistung des Teams | Beitrag der KI |
 |--------|-----------------------------|-----------------------------|
-| Idee und Fragestellung | Idee „Wo fehlen Defis?“, Wahl des Landkreises, Regeln für das Projekt | keiner |
+| Idee und Fragestellung | Idee „Wo fehlen Defis?“, Wahl des Landkreises, Regeln für das Projekt | [Eintragen: Hat eine KI beim Aufschreiben der Projektbeschreibung geholfen?] |
 | Daten | Eigener Abruf der ersten OSM-Daten, Recherche der Verzeichnisse, Liste der Verbandsgemeinde Traben-Trarbach aufbereitet | ChatGPT: Hilfe bei der Recherche; Claude Code: Suche und Einbau weiterer Listen |
 | Programmcode | Anforderungen, Prüfung der Ergebnisse, Fehlermeldungen | Claude Code hat den Code geschrieben |
 | Entscheidungen | Annahmen des Modells, Szenarien, Gewichtung nach Herzrisiko [bestätigen] | Vorschläge und Umsetzung |

@@ -65,7 +65,7 @@ def statements() -> dict[str, str]:
         ),
         "Tabelle Nacht sicher": row("Nacht, sicher", "night_strict", t["aeds"]["night_strict"]),
         "Gemeinden ohne": f"In {num(no_one['gemeinden'])} von 10.837 Gemeinden",
-        "Listen": f"Von {num(lists['standorte'])} Geräten auf {lists['orte']} amtlichen Listen",
+        "Listen": f"Geräten auf 17 amtlichen Listen aus {lists['orte']} Orten standen nur",
         "Listen in OSM": f"{lists['treffer']} in OSM, also {pct(lists['recall'], 0)}",
         "Kreis": f"{pct(pilot['cov']['all'][R300])} der {num(pilot['pop'])} Einwohner",
         "Kreis Rang": f"unter den {len(kreise)} Kreisen liegt er auf Rang {rank}",
