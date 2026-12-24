@@ -302,6 +302,27 @@ def test_access_from_text(text, hours, indoor):
     assert A.access_from_text(text) == (hours, indoor)
 
 
+@pytest.mark.parametrize(
+    ("text", "shown"),
+    [
+        ("Eingang links, Tel. 0831 5550-123", "Eingang links"),
+        ("Vorraum der Halle.\n0162 5550123", "Vorraum der Halle."),
+        ("Foyer, wart@example.org", "Foyer"),
+        ("Halle 02, Neubau 2020 - 2021", "Halle 02, Neubau 2020 - 2021"),
+        ("0162 5550123", None),
+        (None, None),
+    ],
+)
+def test_website_shows_no_contact_data(text, shown):
+    assert A.without_contact(text) == shown
+
+
+def test_operator_with_contact_data_is_hidden():
+    assert A.public_operator("wart@example.org") is None
+    assert A.public_operator("Erika Beispiel 05407 555-0") is None
+    assert A.public_operator("Gemeinde Musterdorf") == "Gemeinde Musterdorf"
+
+
 def test_fill_access_only_fills_gaps_and_prefers_closest():
     def frame(hours, key):
         g = gpd.GeoDataFrame(

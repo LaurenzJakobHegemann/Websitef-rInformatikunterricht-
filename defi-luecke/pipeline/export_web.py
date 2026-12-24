@@ -33,6 +33,7 @@ import pandas as pd
 import shapely
 from shapely.geometry import mapping
 
+from pipeline.aed_sources import public_operator, without_contact
 from pipeline.config import PROJECT_ROOT, Params, RegionConfig
 
 MILESTONE = "M4"
@@ -314,6 +315,9 @@ def _aeds_geojson(aeds: gpd.GeoDataFrame, excluded: tuple[str, ...]) -> dict[str
         for col in AED_TAG_COLUMNS:
             val = row.get(col)
             props[col] = None if _clean(val) in (None, "") else str(val)
+        props["operator"] = public_operator(props["operator"])
+        for col in ("defibrillator_location", "description"):
+            props[col] = without_contact(props[col])
         features.append(_feature(row.geometry, props))
     return {"type": "FeatureCollection", "features": features}
 

@@ -228,6 +228,23 @@ def _text(v: Any) -> str | None:
     return s or None
 
 
+# E-mail addresses and phone numbers that somebody typed into a free text
+CONTACT = re.compile(
+    r"[\w.+-]+@[\w.-]+\.\w{2,}"
+    r"|(?:Tel(?:efon|\.)?:?\s*)?(?:\+49|\b0)[ /()-]?[1-9]\d{1,4}[ /()-]+\d[\d /-]{3,}…?"
+)
+
+
+def without_contact(text: str | None) -> str | None:
+    """Free text for the website: no e-mail addresses and phone numbers, None if nothing is left."""
+    return CONTACT.sub("", text).strip(" \n,;:-") or None if text else None
+
+
+def public_operator(text: str | None) -> str | None:
+    """Operator for the website; a name next to contact data may be a private person: hidden."""
+    return None if text and CONTACT.search(text) else text
+
+
 def access_from_text(text: str | None) -> tuple[str | None, str | None]:
     """(opening_hours, indoor) from the free text of an official list.
 

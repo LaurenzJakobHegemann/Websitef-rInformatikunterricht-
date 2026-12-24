@@ -434,11 +434,11 @@ def _aed_json(aeds: gpd.GeoDataFrame, source_keys: list[str]) -> dict[str, Any]:
                 idx[r.source_key],
                 int(bits[i]),
                 {"24/7": 2, "restricted": 1}.get(r.access_class, 0),
-                short(r.defibrillator_location),
+                short(aed_sources.without_contact(aed_sources._text(r.defibrillator_location))),
                 short(r.opening_hours, 90),
                 short(r.access, 20),
                 r.source_id if r.source_kind == "osm" else short(r.source_id, 30),
-                short(r.operator, 50),
+                short(aed_sources.public_operator(aed_sources._text(r.operator)), 50),
                 short(r.indoor, 10),
             ]
         )
