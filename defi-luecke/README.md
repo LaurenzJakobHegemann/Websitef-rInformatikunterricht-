@@ -15,7 +15,7 @@ Pilotregion A (Landkreis Bernkastel-Wittlich): **M0 bis M5 umgesetzt.** Aus M6 i
 Ergebnisse und offene Probleme: [docs/auswertung.md](docs/auswertung.md)
 
 - M0 Setup, M1 Daten, M2 Abdeckung, M3 Optimierer, M4 Web-App, M5 Validierung und Grafiken: umgesetzt
-- M6 Ausbau: bundesweite Auswertung umgesetzt; Fußweg im Wegenetz, exaktes Optimierungsverfahren und Pilotregion B offen, einzeln freizugeben
+- M6 Ausbau: bundesweite Auswertung und Vergleich mit dem exakten Optimum umgesetzt; Fußweg im Wegenetz und Pilotregion B offen, einzeln freizugeben
 
 ## Schnellstart
 
@@ -102,6 +102,14 @@ Die App lädt die Daten nur bei Bedarf: Länder und Kreise sofort, Gemeinden, 1-
 
 Die Methodik und die Grenzen stehen in `docs/methodik.md`. Die Datenverträge zwischen den Modulen beschreibt `docs/schnittstellen.md`.
 
+## Langfassung und Plakat als PDF
+
+```bash
+python scripts/build_druck.py                   # docs/druck/langfassung.pdf und plakat.pdf
+```
+
+Braucht `pandoc`, `node` und Playwright mit Chromium. Der Text steht in `docs/langfassung.md`, das Layout folgt den Vorgaben von Jugend forscht (Arial, 10 pt, 1,5 Zeilen, höchstens 15 gezählte Seiten; das Skript warnt, wenn es mehr sind). Offene Stellen `[…]` sind im PDF hell hinterlegt. Das Plakat liest alle Zahlen direkt aus den Daten.
+
 ## Tests und Linting
 
 ```bash
@@ -115,6 +123,7 @@ Die Methodik und die Grenzen stehen in `docs/methodik.md`. Die Datenverträge zw
 - [docs/auswertung.md](docs/auswertung.md): Ergebnisse, Unsicherheiten und Problemliste
 - [docs/methodik.md](docs/methodik.md): Methodik und Grenzen
 - [docs/langfassung.md](docs/langfassung.md): schriftliche Arbeit (Entwurf)
+- [docs/verbesserungsrunden.md](docs/verbesserungsrunden.md): Vorschläge der Verbesserungsrunden mit Entscheidung
 - [docs/design/README.md](docs/design/README.md): Gestaltungsregeln, Logo, Farben, Kartensprache
 - [docs/schnittstellen.md](docs/schnittstellen.md): Datenverträge zwischen den Pipeline-Schritten
 - [docs/entscheidungen.md](docs/entscheidungen.md): Entscheidungen mit Begründung und Status

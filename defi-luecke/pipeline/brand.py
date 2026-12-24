@@ -105,3 +105,95 @@ def draw_heart(ax, x: float, y: float, size: float, color: str = NAVY, missing: 
                 edgecolor="none",
             )
         )
+
+
+# ----------------------------------------------------------------- figures for the report
+
+PAGE_WIDTH = 6.3  # inches = 16 cm, text width of the report: 8 pt in a figure are 8 pt in print
+_compact = False
+
+
+def use_print_style(compact: bool = False) -> None:
+    """``use_style`` with font sizes for figures that are printed 16 cm wide.
+
+    ``compact``: lower figures without headline, subtitle and source, for a text with captions.
+    """
+    import matplotlib as mpl
+
+    global _compact
+    _compact = compact
+    use_style()
+    sizes = {"font.size": 9.5, "axes.titlesize": 10.5, "axes.titlepad": 6}
+    mpl.rcParams.update(sizes | {"ytick.alignment": "center"})
+
+
+def page_figure(height: float, rows: int = 1, cols: int = 1, **kwargs):
+    """New figure in the text width of the report; returns (figure, axes)."""
+    from matplotlib.backends.backend_agg import FigureCanvasAgg
+    from matplotlib.figure import Figure
+
+    height *= 0.78 if _compact else 1
+    fig = Figure(figsize=(PAGE_WIDTH, height), layout="constrained")
+    FigureCanvasAgg(fig)
+    return fig, fig.subplots(rows, cols, **kwargs)
+
+
+def _wrap(fig, text: str, **font) -> str:
+    """Break ``text`` to the width of the figure, all lines about equally long."""
+    from matplotlib.font_manager import FontProperties
+
+    prop, full = FontProperties(**font), fig.get_figwidth() * fig.dpi
+    measure = fig.canvas.get_renderer().get_text_width_height_descent
+
+    def lines(limit: float) -> list[str]:
+        out = [""]
+        for word in text.split(" "):
+            longer = f"{out[-1]} {word}".strip()
+            if out[-1] and measure(longer, prop, False)[0] > limit:
+                out.append(word)
+            else:
+                out[-1] = longer
+        return out
+
+    best = lines(full)
+    for share in (0.95, 0.9, 0.85, 0.8, 0.75, 0.7, 0.65, 0.6, 0.55):
+        if len(narrower := lines(share * full)) > len(best):
+            break
+        best = narrower
+    return "\n".join(best)
+
+
+def headline(fig, text: str, subtitle: str = "", source: str = "") -> None:
+    """Headline (= message), muted subtitle above and source line below the whole figure."""
+    if _compact:
+        return
+    height, y = fig.get_figheight(), 1.0
+    small = {"family": BODY_FONT, "size": 9.5}
+    big = {"family": HEAD_FONT, "size": 13.5, "weight": "bold"}
+    for content, gap, color, font in ((subtitle, 0.1, MUTED, small), (text, 0.05, NAVY, big)):
+        if content:
+            wrapped = _wrap(fig, content, **font)
+            place = {"va": "bottom", "linespacing": 0.95}
+            t = fig.text(0, y + gap / height, wrapped, color=color, **place, **font)
+            y = t.get_window_extent().y1 / fig.bbox.height
+    if source:
+        font = {"family": BODY_FONT, "size": 8}
+        place = {"va": "top", "linespacing": 0.95}
+        fig.text(0, -0.07 / height, _wrap(fig, source, **font), color=MUTED, **place, **font)
+
+
+def number(value: float, digits: int = 0) -> str:
+    """German number format: 1562 -> "1.562", 8.17 with one digit -> "8,2"."""
+    return f"{value:,.{digits}f}".translate(str.maketrans(",.", ".,"))
+
+
+def percent(share: float, digits: int = 1) -> str:
+    """Share of 1 as German percentage: 0.0817 -> "8,2 %" (no-break space)."""
+    return f"{number(100 * share, digits)}\u00a0%"
+
+
+def percent_axis(ax, axis: str = "y", digits: int = 0) -> None:
+    """Tick labels in percent for values from 0 to 1."""
+    from matplotlib.ticker import FuncFormatter
+
+    getattr(ax, f"{axis}axis").set_major_formatter(FuncFormatter(lambda v, _: percent(v, digits)))

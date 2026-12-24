@@ -530,6 +530,43 @@ def _district_sites(
     return items
 
 
+def opening_suggestions(
+    cell_xy: np.ndarray,
+    pop: np.ndarray,
+    night: np.ndarray,
+    krs_idx: np.ndarray,
+    sites: gpd.GeoDataFrame,
+    site_krs: np.ndarray,
+    n_krs: int,
+    detour: float,
+) -> list[list[dict[str, Any]]]:
+    """Existing AEDs that help most at night if they become accessible around the clock.
+
+    ``night``: distance of every cell to the nearest 24/7 device. ``sites``: public devices that
+    are not known to be accessible 24/7; ``aed`` in the result is their index (= row in
+    aeds.json). Greedy per district like the new sites, best device first; ``rate`` is the share
+    of the district's people reached at night afterwards.
+    """
+    total = np.bincount(krs_idx, weights=pop, minlength=n_krs)
+    reached = np.bincount(krs_idx, weights=pop * (night <= REC_RADIUS_M), minlength=n_krs)
+    unc = np.flatnonzero(night > REC_RADIUS_M)
+    xy = np.column_stack([sites.geometry.x, sites.geometry.y])
+    cover = build_cover_matrix(xy, cell_xy[unc], REC_RADIUS_M, detour)
+    out: list[list[dict[str, Any]]] = []
+    for k in range(n_krs):
+        cand = np.flatnonzero(site_krs == k)
+        # only people of this district count, as in all other figures of the district
+        cells = np.flatnonzero(krs_idx[unc] == k)
+        picks = greedy(cover[cand][:, cells], pop[unc[cells]].astype(float), REC_K)
+        cum, items = reached[k], []
+        for i, gain in picks:
+            cum += gain
+            row = {"aed": int(sites.index[cand[i]]), "added": int(gain)}
+            items.append(row | {"rate": round(cum / total[k], 4)})
+        out.append(items)
+    return out
+
+
 @functools.cache
 def _wgs84_transformer() -> pyproj.Transformer:
     return pyproj.Transformer.from_crs(CRS, "EPSG:4326", always_xy=True)
@@ -643,6 +680,13 @@ def build() -> Path:
     rec_args = (x, y, pop, dist["all"], krs_i, gem_i, gem["name"].to_numpy(), len(krs), detour)
     recs = recommendations(*rec_args)
     recs_risk = recommendations(*rec_args, weight=weights["risk"]) if weights else None
+    # which existing devices to open around the clock first
+    known = scenario_aeds(aeds, "all").index.difference(scenario_aeds(aeds, "night_strict").index)
+    closed = aeds.loc[known]
+    closed_krs = np.where(closed["gem"] >= 0, krs_of_gem[np.maximum(closed["gem"], 0)], -1)
+    opening = opening_suggestions(
+        cell_xy, pop, dist["night_strict"], krs_i, closed, closed_krs, len(krs), detour
+    )
 
     hints = load_hints()
     unknown = {h["ags"] for h in hints} - set(krs["ags"])
@@ -652,6 +696,7 @@ def build() -> Path:
 
     def krs_extra(i: int) -> dict[str, Any]:
         out = {"recs": recs[i], "hints": int(n_hints.get(krs["ags"].iloc[i], 0))}
+        out["open24"] = opening[i]
         return out | ({"recs_risk": recs_risk[i]} if recs_risk else {})
 
     def props(df: gpd.GeoDataFrame, m: dict[str, Any], extra=None) -> list[dict[str, Any]]:

@@ -72,7 +72,7 @@ Die Rohdaten und ihr Ablageort sind in `data/raw/SOURCES.md` beschrieben.
 - **Distanz v2 (optional):** Fußweg im OSM-Wegenetz, nicht umgesetzt (M6).
 - **Abgedeckt:** Eine Zelle gilt als abgedeckt, wenn die effektive Distanz (Luftlinie mal Umwegfaktor) zum nächsten zulässigen AED höchstens R beträgt. Der nächste AED wird per KD-Tree gesucht.
 - **Pufferzone:** AEDs im 2-km-Puffer um den Kreis zählen für die Distanzen, nicht aber für die Kennzahl „AEDs im Gebiet“.
-- **Radien (Platzhalter):** 100 m, 200 m, 300 m, 500 m. Die Hilfsfunktion rechnet eine maximale Hin-und-Rück-Zeit mit einer Gehgeschwindigkeit von **1,4 m/s (Platzhalter)** in einen Radius um. Sie ersetzt nicht die Festlegung der Radien, die das Team mit Fachliteratur begründen muss.
+- **Radien (Platzhalter):** 100 m, 200 m, 300 m, 500 m. Die Hilfsfunktion rechnet eine maximale Hin-und-Rück-Zeit mit einer Gehgeschwindigkeit von **1,4 m/s (Platzhalter)** in einen Radius um. Sie ersetzt nicht die Festlegung der Radien, die das Team begründen muss. Vorschlag für die Begründung: Im Mittel vergehen 6:40 Minuten bis zum ersten Rettungsfahrzeug (Reanimationsregister 2025, S. 11). Holen und Zurückbringen dauert bei 300 m 7:09 Minuten, bei 500 m reicht die Zeit nur für einen Weg (5:57 Minuten).
 
 ### Szenarien
 
@@ -108,7 +108,8 @@ Der **gewichtete Median** ist der kleinste Distanzwert, bei dem das kumulierte G
 - **Varianten:** Variante A (theoretisch) sind die Mittelpunkte aller bewohnten Zellen. Variante B (praxisnah) sind öffentlich zugängliche OSM-Orte, beschriftet mit Name oder Kategorie.
 - **Test:** Der Greedy-Algorithmus wird gegen das Brute-Force-Optimum an kleinen Beispielen geprüft und gegen die (1−1/e)-Schranke.
 - **Deutschlandkarte:** zehn Standorte je Kreis (300 m, Szenario `all`, Variante A), zusätzlich eine zweite Liste, die statt der Einwohner die erwarteten Fälle maximiert.
-- **Exaktes Verfahren (optional, M6):** Ganzzahliges lineares Programm für einzelne Gemeinden, bisher nicht umgesetzt.
+- **Vorhandene Geräte öffnen (Deutschlandkarte, Nacht):** Dasselbe Greedy-Verfahren wählt je Kreis bis zu zehn vorhandene Geräte, deren Zugang rund um die Uhr nicht belegt ist, und berechnet, wie viele Menschen man nachts zusätzlich erreicht, wenn genau diese Geräte rund um die Uhr zugänglich wären (`open24` in `kreise.geojson`, 300 m, Ausgangspunkt `night_strict`). Bei den meisten ist der Zugang nur unbekannt: Vielleicht genügt es, den Eintrag zu ergänzen.
+- **Exaktes Verfahren:** Für alle 400 Kreise ist das beste Ergebnis mit zehn Geräten zusätzlich als ganzzahliges lineares Programm berechnet (`scipy.optimize.milp`, `pipeline/auswertung.py`). Greedy erreicht zusammen 99,4 % davon, im schlechtesten Kreis 95,3 %.
 
 ---
 
@@ -181,6 +182,6 @@ Diese Punkte trifft das Team, nicht der Agent (SPEC Abschnitt 13):
 - Teilgebiete für die Erhebung vor Ort auswählen
 - Kandidaten-Datenstand (28.07.2026) akzeptieren oder neu abrufen
 - Zuordnung der Kandidaten-Tags Kirche und Sporthalle prüfen
-- Risikogewichte bestätigen oder durch Zahlen des Deutschen Reanimationsregisters ersetzen
+- Risikogewichte nach dem Deutschen Reanimationsregister bestätigen (`config/risk_weights.yaml`)
 - Lizenz der Listen aus Traben-Trarbach, Moers und Düsseldorf („HERZSICHER“) klären
 - Nutzungsbedingungen des Kachelanbieters für die Web-App prüfen

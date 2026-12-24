@@ -229,6 +229,25 @@ def test_recommendations_with_risk_prefer_older_cells():
     assert [r["rate"] for r in by_risk] == [0.8, 1.0]
 
 
+def test_opening_suggestions_rank_existing_devices_by_people_reached_at_night():
+    # district 0: cells A (100 people), B (30), C (70, already reached at night); district 1: D
+    cells = np.array([[0, 0], [2000, 0], [4000, 0], [6000, 0]], dtype=float) + 4_000_000
+    pop = np.array([100, 30, 70, 50])
+    night = np.array([np.inf, 900.0, 120.0, 5000.0])
+    krs = np.array([0, 0, 0, 1])
+    # device 7 beside B, 8 beside A, 9 beside C (no gain), 11 beside A as well (no gain left)
+    xy = cells[[1, 0, 2, 0]] + [50.0, 0.0]
+    sites = gpd.GeoDataFrame(
+        geometry=gpd.points_from_xy(xy[:, 0], xy[:, 1]), index=[7, 8, 9, 11], crs="EPSG:3035"
+    )
+    out = N.opening_suggestions(cells, pop, night, krs, sites, np.zeros(4, dtype=int), 2, 1.3)
+    assert out[0] == [
+        {"aed": 8, "added": 100, "rate": 0.85},
+        {"aed": 7, "added": 30, "rate": 1.0},
+    ]
+    assert out[1] == []  # nothing to open in the other district
+
+
 def test_hints_need_source_and_district_key(tmp_path):
     hints = N.load_hints()
     assert hints and all(h["quelle"].startswith("https://") for h in hints)

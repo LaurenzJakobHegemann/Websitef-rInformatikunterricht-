@@ -1,470 +1,594 @@
 ---
-title: "Defi-Lücke – Wo fehlen öffentliche Defibrillatoren? Eine datengestützte Analyse und Standortoptimierung für den Landkreis Bernkastel-Wittlich"
-subtitle: "Jugend forscht 2027 – schriftliche Arbeit (Langfassung), Entwurf 1"
+title: "Defi-Lücke"
+subtitle: "Wie gut ist die Bevölkerung mit öffentlich zugänglichen Defibrillatoren versorgt, und wo bringt ein zusätzliches Gerät am meisten?"
+wettbewerb: "Jugend forscht 2027"
+cover_foot:
+  - "Team Defi-Lücke"
+  - "[Schule]"
+  - "[Namen der Teilnehmenden]"
+  - "[Fachgebiet: Mathematik/Informatik oder Geo- und Raumwissenschaften]"
 lang: de
 ---
 
-> **Entwurf 1 vom 23.12.2026.** Erstellt mit KI-Unterstützung (Claude Code) aus der Projekt-
-> dokumentation, den berechneten Ergebnissen und dem Team-Chat. Stellen in eckigen Klammern
-> `[…]` muss das Team ausfüllen oder prüfen. Alle Zahlen stammen aus der Pipeline
-> (Datenstand OSM 15.11.2026) und gelten mit **vorläufigen Modellparametern**.
-> Vor der Abgabe: Umfang (höchstens 15 Seiten ohne Deckblatt, Inhalts- und Quellenverzeichnis)
-> und Formvorgaben im aktuellen Leitfaden von Jugend forscht prüfen.
+> **Entwurf 2 vom 24.12.2026, erstellt mit KI-Unterstützung (Claude Code).** Stellen in eckigen
+> Klammern muss das Team ausfüllen oder prüfen, den Text selbst überarbeiten und diesen Kasten vor
+> der Abgabe löschen. Alle Zahlen beruhen auf dem Datenstand 24.12.2026.
 
-**Deckblatt** (Formular von Jugend forscht verwenden)
+## Projektüberblick
 
-- Projekttitel: [endgültiger Titel, wie angemeldet]
-- Teilnehmende: [Name 1], [Name 2], [Name 3]
-- Fachgebiet: [Mathematik/Informatik **oder** Geo- und Raumwissenschaften – Team-Entscheidung]
-- Wettbewerbssparte: [Jugend forscht / Schüler experimentieren]
-- Schule, Bundesland: [Schule], Rheinland-Pfalz
-- Projektbetreuung: [Name]
+Bei einem Herzstillstand zählt jede Minute. Ein Defibrillator, den auch Laien bedienen können,
+hilft aber nur, wenn er nah genug hängt, wenn jemand weiß, wo er hängt, und wenn man in diesem
+Moment an ihn herankommt. Ein vollständiges Verzeichnis dieser Geräte gibt es in Deutschland noch
+nicht.
 
-<div class="pb"></div>
+Wir haben deshalb berechnet, wie weit es für die Menschen in Deutschland bis zum nächsten
+eingetragenen Defi ist. Dafür haben wir Standorte aus OpenStreetMap und 18 amtlichen Listen mit den
+Einwohnerzahlen des Zensus verbunden, und zwar für jedes bewohnte Quadrat von 100 mal 100 Metern.
+Am Tag erreichen nur 8,2 % der Menschen innerhalb von 300 m Fußweg ein Gerät, in der Nacht sicher
+nur 1,5 %. Ein Teil dieser Lücke liegt allerdings in den Daten: Viele Geräte, die in amtlichen
+Listen stehen, fehlen in OpenStreetMap.
 
-## Kurzfassung
+Unser Programm schlägt für jeden Kreis zehn Standorte vor, an denen ein neues Gerät den meisten
+Menschen hilft. Eine Karte im Internet zeigt die Ergebnisse für ganz Deutschland, auch auf dem
+Handy: wo Geräte fehlen, wo Einträge fehlen und wo der nächste bekannte Defi hängt. Genauer
+untersucht haben wir unseren eigenen Landkreis Bernkastel-Wittlich.
 
-Bei einem Herzstillstand zählt jede Minute. Ein öffentlich zugänglicher automatisierter
-externer Defibrillator (AED) kann Leben retten, aber nur, wenn er schnell erreichbar ist. Wir
-haben untersucht, welcher Anteil der Bevölkerung im Landkreis Bernkastel-Wittlich zu Fuß in
-kurzer Entfernung einen öffentlich eingetragenen AED erreicht, und wo zusätzliche Geräte den
-größten Nutzen brächten. Dazu haben wir AED-Standorte aus OpenStreetMap mit dem
-100-Meter-Bevölkerungsgitter des Zensus 2022 und den amtlichen Gemeindegrenzen verknüpft.
-Für jede bewohnte Gitterzelle berechnet unser Programm die Entfernung zum nächsten AED und
-daraus Abdeckungsquoten für Gemeinden, Verbandsgemeinden und den Kreis, getrennt für Tag und
-Nacht. Ein Greedy-Verfahren für das *Maximal Covering Location Problem* schlägt neue Standorte
-vor. Die Ergebnisse zeigt eine Web-App auf einer interaktiven Karte.
+## Inhaltsverzeichnis {.new-page}
 
-Mit den vorläufigen Annahmen (300 m Fußweg, Umwegfaktor 1,3) erreichen nur **9,9 %** der
-112.552 Einwohner einen der 53 öffentlich eingetragenen AEDs, nachts sicher nur **5,1 %**.
-In 68 von 107 Gemeinden ist niemand abgedeckt. 20 optimal platzierte zusätzliche Geräte würden
-die Abdeckung auf rund **24 %** steigern. Weil OpenStreetMap unvollständig ist, sind diese Werte
-eine untere Schranke; wie groß die Datenlücke ist, prüfen wir mit einer eigenen Erhebung vor Ort.
+{{TOC}}
 
-<div class="pb"></div>
+## Fachliche Kurzfassung {.new-page}
 
-## Inhaltsverzeichnis
+Wir untersuchen die räumliche Erreichbarkeit öffentlich zugänglicher automatisierter externer
+Defibrillatoren (AED) in Deutschland. Grundlage sind 21.755 öffentliche AED-Standorte aus
+OpenStreetMap, 18 amtlichen Listen und geprüften Webseiten sowie die Einwohnerzahlen des Zensus
+2022 in 3.088.037 bewohnten 100-m-Zellen. Für jede Zelle bestimmen wir mit einem k-d-Baum die
+Entfernung zum nächsten AED (Luftlinie mal Umwegfaktor 1,3) und daraus den Anteil der Einwohner,
+die in 100, 200, 300 oder 500 m ein Gerät erreichen. Drei Szenarien grenzen den unbekannten Zugang
+bei Nacht ein. Zusätzlich gewichten wir nach dem Alter mit Daten des Deutschen
+Reanimationsregisters. Neue Standorte wählt ein Greedy-Verfahren für das *Maximal Covering Location
+Problem*.
 
-1. Einleitung
-2. Vorgehensweise, Materialien und Methoden
-3. Ergebnisse
-4. Ergebnisdiskussion
-5. Fazit und Ausblick
-6. Quellen- und Literaturverzeichnis
-7. Unterstützungsleistungen und Einsatz von KI
+**Ergebnisse:** Am Tag erreichen 8,2 % der Einwohner in 300 m einen eingetragenen AED, nachts sicher
+1,5 %. Ein Teil der Lücke ist eine Datenlücke: Von 758 Geräten auf 16 amtlichen Listen standen nur
+14 % in OSM. Gäbe es in Deutschland in Wirklichkeit 50.000 öffentliche Geräte, also mehr als doppelt so
+viele wie eingetragen, läge die Abdeckung trotzdem nur bei etwa 15 %. Zehn gut gewählte neue Geräte je
+Kreis könnten die Abdeckung fast verdoppeln; sie erreichen fast dreimal so viele Menschen wie zufällig
+verteilte. Das Greedy-Verfahren kommt dabei auf 99,4 % der exakt berechneten besten Lösung. Im
+Landkreis Bernkastel-Wittlich sind es heute 13,0 % und mit zehn neuen Geräten bis zu 21,7 %.
 
-<div class="pb"></div>
-
-## 1. Einleitung
+## 1. Motivation und Fragestellung
 
 ### 1.1 Motivation
 
-[**Persönlicher Anlass – nur eintragen, wenn es ihn wirklich gibt.** Zum Beispiel ein
-Erste-Hilfe-Kurs, ein Erlebnis im Verein oder beim Sport, eine Frage, die euch beim Anblick
-eines Defi-Kastens gekommen ist. Eine erfundene Geschichte gehört nicht in die Arbeit: Die Jury
-fragt am Stand nach, und Jugend forscht bewertet die Eigenständigkeit und Ehrlichkeit der
-Arbeit.]
+[**Persönlicher Anlass, nur eintragen, wenn es ihn wirklich gibt:** ein Erste-Hilfe-Kurs, ein
+Erlebnis im Verein, eine Frage beim Anblick eines Defi-Kastens. Die Jury fragt am Stand nach.]
 
-Wer einen plötzlichen Herzstillstand außerhalb eines Krankenhauses erleidet, hat ohne
-sofortige Hilfe kaum eine Chance. Mit jeder Minute ohne Herzdruckmassage und Defibrillation
-sinkt die Überlebenswahrscheinlichkeit deutlich [Quelle: ERC-Leitlinien 2021, Zahl pro Minute
-prüfen und zitieren]. Der Rettungsdienst braucht, gerade im ländlichen Raum, oft länger als
-diese entscheidenden ersten Minuten [Quelle: Hilfsfrist Rheinland-Pfalz bzw. Deutsches
-Reanimationsregister]. Deshalb empfehlen die Leitlinien Programme, bei denen Laien einen
-öffentlich zugänglichen AED holen und einsetzen (*Public Access Defibrillation*) [Quelle].
+In Deutschland werden jedes Jahr mindestens 59.800 Menschen außerhalb eines Krankenhauses
+wiederbelebt. Von den genauer ausgewerteten Fällen verließen 10,9 % das Krankenhaus lebend [@register].
+Zwischen Alarm und Eintreffen des ersten Rettungsfahrzeugs vergehen im Mittel 6 Minuten und 40
+Sekunden [@register], und jede Minute ohne Defibrillation senkt die Überlebenswahrscheinlichkeit um etwa
+10 % [@erc25] [Zahl im Original prüfen]. Diese Zeit können nur Menschen in der Nähe überbrücken: mit
+Herzdruckmassage und mit einem AED, umgangssprachlich Defi.
 
-Ein Defibrillator nützt aber nur, wenn er nah genug ist, wenn man weiß, wo er hängt, und wenn
-er in dem Moment zugänglich ist. Ein Gerät in einer Bank, die nachts schließt, hilft um
-2 Uhr nachts nicht. Uns hat interessiert, wie gut ein ländlich geprägter Landkreis wie
-Bernkastel-Wittlich mit seinen vielen kleinen Ortsgemeinden versorgt ist.
+Ein AED nützt aber nur, wenn er nah genug hängt, wenn jemand weiß, wo er hängt, und wenn er gerade
+zugänglich ist. Ein Gerät in einer Bank, die nachts schließt, hilft um 2 Uhr niemandem. Wie gut
+Deutschland in diesem Sinn versorgt ist, weiß bisher niemand genau, denn ein vollständiges
+Verzeichnis fehlt. Erst die Notfallreform vom Dezember 2026 schreibt ein bundesweites AED-Kataster
+vor, das bis zum 1. Juli 2028 entstehen soll [@gesetz] [im Bundesgesetzblatt prüfen]. Bis dahin muss man
+mit verstreuten und lückenhaften Daten arbeiten. Genau das tun wir, und wir messen dabei auch, wie
+lückenhaft sie sind.
 
 ### 1.2 Fragestellung
 
-1. Welcher Anteil der Einwohner im Landkreis Bernkastel-Wittlich erreicht innerhalb einer
-   kurzen Fußstrecke einen öffentlich eingetragenen AED, tagsüber und nachts?
-2. Wie unterscheidet sich die Versorgung zwischen Gemeinden und Verbandsgemeinden?
-3. An welchen Standorten brächte ein zusätzlicher AED den größten Zugewinn an abgedeckten
-   Einwohnern, und wie viel ließe sich mit wenigen Geräten erreichen?
-4. Wie vollständig sind die frei verfügbaren AED-Daten, und wie stark beeinflusst das die
-   Ergebnisse?
+1. Welcher Anteil der Einwohner erreicht zu Fuß in kurzer Entfernung einen öffentlich zugänglichen
+   AED, am Tag und in der Nacht, in der Stadt und auf dem Land?
+2. Wie vollständig sind die frei verfügbaren AED-Daten, und wie stark verändert das die Ergebnisse?
+3. Wo bringt ein zusätzliches Gerät am meisten, und wie viel lässt sich mit wenigen Geräten
+   erreichen?
 
-**Hypothesen** [Vorschlag, vom Team zu prüfen und vor der Auswertung festzuhalten]:
+Wir beantworten die Fragen für ganz Deutschland und genauer für den Landkreis Bernkastel-Wittlich,
+einen ländlichen Kreis mit 107 Gemeinden. [Hypothesen nur aufführen, wenn das Team sie vor der
+Auswertung aufgeschrieben hat.]
 
-- H1: Weniger als ein Viertel der Einwohner erreicht tagsüber innerhalb von 300 m einen
-  eingetragenen AED.
-- H2: Nachts ist die Abdeckung deutlich geringer als tagsüber, weil viele Geräte in Gebäuden
-  hängen.
-- H3: Wenige zusätzliche, optimal platzierte Geräte erhöhen die Abdeckung stärker als die
-  gleiche Zahl zufällig platzierter Geräte.
-- H4: OpenStreetMap enthält nicht alle öffentlich zugänglichen AEDs.
+Unser Werkzeug richtet sich an Gemeinden, Vereine und Sponsoren, die entscheiden, wo ein neues Gerät
+hängen soll. Es ist **kein Notfall-Werkzeug**: Im Notfall gilt immer zuerst die 112.
 
-### 1.3 Abgrenzung
+## 2. Hintergrund und theoretische Grundlagen
 
-Unser Werkzeug richtet sich an Gemeinden, Vereine, Sponsoren und den Rettungsdienst, die
-entscheiden, wo ein neues Gerät hängen soll. Es ist **kein Notfall-Werkzeug**. Für den
-Notfall gibt es die 112 und Ersthelfer-Apps. Die Funktion „Defis in der Nähe“ in unserer Web-App
-ist ausdrücklich nur eine Information (siehe Abschnitt 2.7).
+### 2.1 Herzstillstand und Zeit
 
----
+Nach dem Jahresbericht des Deutschen Reanimationsregisters geschehen 68,3 % der Reanimationen in
+der Wohnung und 16,6 % in der Öffentlichkeit; 53,5 % der Betroffenen werden schon vor dem Eintreffen
+des Rettungsdienstes von Ersthelfenden wiederbelebt [@register]. Weil die meisten Fälle zu Hause geschehen,
+ist die Wohnbevölkerung eine sinnvolle Grundlage für unsere Rechnung. Die Fälle bei der Arbeit, beim
+Sport oder unterwegs erfasst sie nicht.
 
-## 2. Vorgehensweise, Materialien und Methoden
+Aus der mittleren Zeit von 6:40 Minuten leiten wir ab, welche Entfernungen überhaupt sinnvoll sind.
+Bei zügigem Gehen (1,4 m/s) schafft man in dieser Zeit 560 m. Wer den AED erst holen und dann
+zurücklaufen muss, darf also höchstens etwa 280 m entfernt sein. Bringt jemand das Gerät direkt mit,
+zum Beispiel weil eine App ihn alarmiert hat, reichen gut 500 m.
 
-### 2.1 Überblick
+Tabelle 1: Zeit für das Holen eines AED zu Fuß (1,4 m/s), verglichen mit 6:40 min bis zum ersten
+Rettungsfahrzeug
 
-Wir haben eine Datenpipeline in Python geschrieben, die mit einem einzigen Befehl
-(`python -m pipeline.cli run --region bernkastel-wittlich`) alle Schritte ausführt: Daten laden
-und prüfen, Abdeckung berechnen, neue Standorte optimieren, Grafiken erzeugen und die Daten für
-die Web-App exportieren. Jede Entscheidung, die wir dabei getroffen haben, steht mit Begründung
-in einem Entscheidungsprotokoll. Der Code ist mit 99 automatischen Tests abgesichert.
+| Fußweg bis zum AED | 100 m | 200 m | 300 m | 500 m |
+|---|---|---|---|---|
+| Hin- und Rückweg | 2:23 min | 4:46 min | 7:09 min | 11:54 min |
+| nur ein Weg | 1:11 min | 2:23 min | 3:34 min | 5:57 min |
 
-### 2.2 Datenquellen
+Wir verwenden deshalb **300 m als Hauptwert** (Holen und Zurückbringen) und geben 100, 200 und 500 m
+zum Vergleich an. [Vom Team zu bestätigen.]
 
-| Daten | Quelle | Stand | Lizenz |
-|---|---|---|---|
-| AED-Standorte | OpenStreetMap (OSM), Objekte mit `emergency=defibrillator`, abgerufen über overpass-turbo | 15.11.2026 | ODbL |
-| Bevölkerung | Zensus 2022, Einwohnerzahl im 100-m-Gitter (Statistische Ämter des Bundes und der Länder) | Stichtag 15.05.2022 | dl-de/by-2-0 |
-| Grenzen | Verwaltungsgebiete 1:250.000 mit Einwohnerzahlen (VG250-EW), Bundesamt für Kartographie und Geodäsie | 31.12.2025 | dl-de/by-2-0 |
-| Kandidatenorte | öffentlich zugängliche Orte aus OSM (Rathaus, Feuerwehr, Apotheke, Schule, Supermarkt, Bushaltestelle u. a.) | 28.07.2026 | ODbL |
+### 2.2 Wo stehen AED-Standorte?
 
-In OpenStreetMap tragen Freiwillige Defibrillatoren als Punkte ein, oft mit Zusatzangaben wie
-Öffnungszeiten (`opening_hours`), genauer Lage (`defibrillator:location`), innen oder außen
-(`indoor`) und Zugang (`access`). Dieselben Daten zeigt die Karte OpenAEDMap.
+Die größte freie Sammlung ist **OpenStreetMap** (OSM): Freiwillige tragen Defibrillatoren als Punkte
+ein, oft mit Öffnungszeiten, Lage und Zugang. Daneben veröffentlichen einzelne Städte und Kreise
+eigene Listen. Andere Verzeichnisse sind nur gegen Gebühr oder über eine Kooperation nutzbar
+(Definetz, DEFI-Map). Wie viele Geräte es wirklich gibt, weiß niemand genau; das
+Bundesgesundheitsministerium ging 2024 von mindestens rund 34.000 im öffentlichen und nicht
+öffentlichen Raum aus [@bmg] [im Original prüfen]. Das ist für unsere Arbeit entscheidend: Wir messen
+die Versorgung mit **bekannten** Geräten, nicht mit allen vorhandenen.
 
-Wir haben auch andere Quellen geprüft: Definetz e. V. bietet eine Schnittstelle nur gegen
-Gebühr an, die DEFI-Map der „Region der Lebensretter“ nur über eine Kooperation, und
-kommunale AED-Register sind regional sehr unterschiedlich. Eine einzige vollständige
-Schnittstelle gibt es nicht. Deshalb kann unser Programm zusätzlich eigene Listen einlesen
-(Abschnitt 2.6).
+### 2.3 Neue Standorte als Überdeckungsproblem
 
-### 2.3 Aufbereitung und Plausibilitätsprüfung
+Die Frage „Wo bringen *k* neue Geräte am meisten?“ ist als *Maximal Covering Location Problem* (MCLP)
+bekannt [@church]: Wähle aus einer Menge möglicher Orte *k* so aus, dass möglichst viele Menschen innerhalb
+eines festen Radius liegen. Das Problem ist NP-schwer, eine garantiert beste Lösung wird mit
+wachsender Größe also sehr aufwendig. Ein **Greedy-Verfahren** wählt stattdessen in jedem Schritt den
+Ort mit dem größten Zugewinn. Weil sich der Nutzen eines Geräts durch bereits gewählte nur
+verringern kann (Submodularität), erreicht es immer mindestens 1 − 1/e ≈ 63 % des Optimums [@nemhauser].
 
-Alle Berechnungen laufen im flächentreuen Koordinatensystem ETRS89-LAEA (EPSG:3035), in dem
-auch das Zensus-Gitter vorliegt. So lassen sich Entfernungen direkt in Metern berechnen.
+### 2.4 Verwandte Arbeiten
 
-Das Programm prüft die Daten automatisch:
+- **Toronto:** Chan u. a. wählten AED-Standorte mit dem MCLP anhand früherer Herzstillstände [@chan].
+  Sun u. a. berücksichtigten zusätzlich, zu welchen Zeiten die Geräte erreichbar sind [@sun]. Für
+  Deutschland sind Orte früherer Herzstillstände nicht frei verfügbar. Wir nutzen stattdessen, wo die
+  Menschen wohnen und wie alt sie sind.
+- **Schweiz:** Jerjen und Gemperli werteten ein freiwillig gepflegtes Verzeichnis mit 14.446 Geräten
+  aus. 28,9 % der Bevölkerung wohnen dort höchstens 300 m Luftlinie von einem AED entfernt, der rund um
+  die Uhr zugänglich ist; wären alle Geräte immer zugänglich, wären es 51,6 % [@jerjen].
+- **Leitlinien:** Der Europäische Rat für Wiederbelebung (ERC) empfahl 2021 zwei AED je
+  Quadratkilometer [@erc21]. Grundlage ist eine niederländische Studie, nach der eine höhere Dichte die
+  Zeit bis zum ersten Schock nicht weiter verkürzte [@stieglis].
+- **Düsseldorf:** Das offene Projekt „AED-Netz“ untersucht mit einem ähnlichen Zellenansatz, wo ein AED
+  vor dem Rettungsdienst beim Patienten sein kann [@aednetz].
 
-- **Einwohnersumme:** Die Summe des Zensus-Gitters im Kreis (112.552) weicht nur um −0,18 % von
-  der amtlichen Einwohnerzahl (112.751) ab. Die Stichtage sind verschieden.
-- **Kreisschlüssel:** Der amtliche Schlüssel 07231 gehört zu Bernkastel-Wittlich.
-- **Duplikate:** 3 AEDs lagen höchstens 5 m neben einem anderen und wurden als doppelt
-  eingetragen entfernt.
-- **Lage:** Alle 189 AED-Koordinaten lagen im Abfragegebiet.
+[Alle Angaben in 2.4 stammen aus Suchergebnissen und Zusammenfassungen: im Original lesen.] Eine
+Auswertung für ganz Deutschland, die auch misst, wie unvollständig die Daten sind, haben wir nicht
+gefunden. Genau dort setzt unsere Arbeit an.
 
-Damit Einwohner am Kreisrand nicht benachteiligt werden, zählen auch AEDs bis 2 km jenseits der
-Kreisgrenze für die Entfernungen mit.
+## 3. Vorgehensweise, Materialien und Methoden
 
-### 2.4 Abdeckungsmodell
+### 3.1 Daten
 
-Jede bewohnte 100-m-Gitterzelle wird durch ihren Mittelpunkt dargestellt und mit ihrer
-Einwohnerzahl gewichtet (6.474 bewohnte Zellen). Für jede Zelle sucht das Programm mit einem
-k-d-Baum den nächsten zulässigen AED. Weil man nicht in Luftlinie läuft, wird die Luftlinie mit
-einem **Umwegfaktor** von 1,3 multipliziert. Eine Zelle gilt als *abgedeckt*, wenn diese
-geschätzte Wegstrecke höchstens so lang ist wie der Radius *R*:
+Tabelle 2: Verwendete Daten
+
+| Daten | Quelle und Umfang | Stand | Lizenz |
+|----------|-----------------------------|--------|-------|
+| AED aus OpenStreetMap | Export von OpenAEDMap, 22.197 Einträge in Deutschland [@osm] | 24.12.2026 | ODbL |
+| Amtliche AED-Listen | 18 Listen von Städten, Kreisen und Verbänden mit 4 bis 411 Geräten [@listen] | Dezember 2026 | je Liste verschieden |
+| Webfunde | 69 Standorte von Seiten der Städte, des DRK und der Medien; 43 zählen mit | Dezember 2026 | Quelle je Standort |
+| Einwohner und Alter | Zensus 2022, 100-m-Gitter, 82.570.995 Einwohner [@zensus] | 15.05.2022 | dl-de/by-2-0 |
+| Grenzen | Verwaltungsgebiete VG250-EW [@vg250] | 31.12.2025 | dl-de/by-2-0 |
+| Reanimationen | Deutsches Reanimationsregister, Jahresbericht 2025 [@register] | 2025 | zitiert |
+| Mögliche neue Orte | Rathäuser, Feuerwehren, Apotheken, Bushaltestellen u. a. aus OSM, nur im Landkreis | 28.07.2026 | ODbL |
+
+### 3.2 Zusammenführen der Standorte
+
+Jede Liste hat ein anderes Format. Unser Programm liest sie ein, rechnet die Koordinaten in ein
+gemeinsames System um und vergleicht sie mit OSM: Liegt ein Gerät höchstens 50 m neben einem
+OSM-Eintrag, gilt es als dasselbe und zählt nur einmal. So kamen 661 Geräte aus den Listen hinzu.
+Geräte, die laut Eintrag nicht öffentlich sind (`access=private` oder `no`), zählen nicht. Funde aus
+der Web-Recherche zählen nur, wenn die Quellseite selbst gelesen wurde. Von 31 weiteren Geräten in
+neun Kreisen wissen wir nur, dass es sie gibt, aber nicht genau wo. Sie zählen nicht mit; ihre Kreise
+sind auf der Karte schraffiert, damit die Lücke sichtbar bleibt.
+
+### 3.3 Abdeckungsmodell
+
+Alle Berechnungen laufen im flächentreuen Koordinatensystem ETRS89-LAEA (EPSG:3035), in dem auch das
+Zensus-Gitter vorliegt. Jede bewohnte 100-m-Zelle wird durch ihren Mittelpunkt vertreten. Für jede
+Zelle sucht das Programm mit einem **k-d-Baum** den nächsten AED. Das ist eine Datenstruktur, die den
+Raum fortlaufend halbiert; so muss nicht jede der 3,1 Millionen Zellen mit jedem der 21.755 Geräte
+verglichen werden. Weil man nicht in Luftlinie läuft, multiplizieren wir die Luftlinie mit einem
+Umwegfaktor von 1,3. Eine Zelle gilt als abgedeckt, wenn
 
 $$ d_\text{Luftlinie} \cdot 1{,}3 \le R $$
 
-Wir rechnen mit *R* = 100, 200, 300 und 500 m. [Hier begründen, welcher Radius aus der
-Fachliteratur folgt, z. B. aus der Zeit, die für Hin- und Rückweg zum AED bleibt. Beispiel für
-die Rechnung: Bei 1,4 m/s Gehgeschwindigkeit und höchstens 5 Minuten für Hin- und Rückweg
-bleiben 1,4 · 300 / 2 = 210 m. Die Werte sind bisher Platzhalter.]
+gilt. Die **Abdeckung** eines Gebiets ist der Anteil seiner Einwohner in abgedeckten Zellen. Für die
+Kreise zählen auch Geräte jenseits der Kreisgrenze, damit niemand am Rand benachteiligt wird.
 
-Die **Abdeckungsquote** eines Gebiets ist der Anteil seiner Einwohner in abgedeckten Zellen.
+### 3.4 Tag und Nacht
 
-### 2.5 Szenarien für Tag und Nacht
+Bei vielen Geräten fehlt die Angabe, wann man an sie herankommt. Statt zu raten, rechnen wir mit
+Grenzen: **Tag** zählt alle öffentlichen Geräte (obere Grenze), **Nacht, sicher** nur Geräte mit der
+Angabe „24/7“ (untere Grenze), **Nacht, möglich** zusätzlich Geräte ohne Zeitangabe, die außen
+hängen. Die wahre Abdeckung bei Nacht liegt mit unseren Daten zwischen den beiden Nachtwerten.
 
-Fast die Hälfte der AEDs hat in OSM keine Öffnungszeiten. Statt zu raten, rechnen wir drei
-Szenarien, die die Wirklichkeit eingrenzen:
+### 3.5 Gewichtung nach Herzrisiko
 
-| Szenario | Gezählte AEDs | Bedeutung |
-|---|---|---|
-| tagsüber (`all`) | alle außer `access=private` und `access=no` | obere Schranke tagsüber |
-| nachts, streng | nur `opening_hours=24/7` | untere Schranke nachts |
-| nachts, optimistisch | zusätzlich AEDs ohne Zeitangabe, die außen hängen (`indoor=no`) | obere Schranke nachts |
+Ältere Menschen erleiden viel häufiger einen Herzstillstand als junge. In einer zweiten Rechnung
+zählt deshalb jede Zelle nicht mit ihren Einwohnern, sondern mit den geschätzten Reanimationen pro
+Jahr. Das Register nennt 71,6 Reanimationen je 100.000 Einwohner und Jahr, davon 1,4 % unter 18 und
+gut 45 % unter 70 Jahre [@register]. Weil es zwischen 18 und 69 Jahren keine feineren Anteile angibt,
+verteilen wir diese Fälle wie die Sterbefälle insgesamt [@destatis]. Zusammen mit den fünf Altersklassen des
+Zensus ergeben sich Gewichte von 4,4 (18 bis 29 Jahre) bis 228,6 (ab 65 Jahren) Reanimationen je
+100.000 Einwohner und Jahr.
 
-### 2.6 Zusätzliche Datenquellen
+### 3.6 Suche nach neuen Standorten
 
-Eigene Funde und Listen (etwa von Gemeinden oder Betreibern) kann das Team als Tabelle
-(CSV mit Breitengrad, Längengrad, Quelle und optional Öffnungszeiten) ablegen. Das Programm
-übernimmt nur Zeilen mit gültigen Koordinaten. Liegt ein Standort höchstens 50 m neben einem
-OSM-AED, gilt er als dasselbe Gerät und wird nicht doppelt gezählt. Jeder AED behält seine
-Quelle.
+Das Greedy-Verfahren aus Abschnitt 2.3 wählt für jeden der 400 Kreise zehn Standorte (300 m, Tag).
+Als mögliche Orte dienen die Mittelpunkte aller bewohnten Zellen (**Variante A**, theoretisch). Für
+den Landkreis Bernkastel-Wittlich rechnen wir bis zu 20 Geräte und zusätzlich mit echten,
+öffentlich zugänglichen Orten wie Rathaus, Feuerwehr, Apotheke oder Bushaltestelle (**Variante B**,
+praxisnah).
 
-Als erste zusätzliche Quelle haben wir die öffentliche AED-Liste der Verbandsgemeinde
-Traben-Trarbach aufbereitet (16 Standorte, Stand 19.12.2026). 4 davon standen schon in OSM,
-**12 waren neu**. Weil die Liste keine Öffnungszeiten enthält, nicht unabhängig geprüft ist und
-ihre Lizenz noch geklärt werden muss, zeigen wir diese Geräte in der Karte an, rechnen sie aber
-für die Hauptergebnisse noch nicht mit (siehe Abschnitt 3.6).
+### 3.7 Wie gut sind die Daten? Zwei Prüfungen
 
-### 2.7 Standortoptimierung
+**Vergleich mit amtlichen Listen.** Für jedes Gerät einer Liste prüfen wir, ob OSM im Umkreis von 50 m
+ein Gerät kennt; jedes OSM-Gerät darf nur einmal zugeordnet werden. Der Anteil der gefundenen Geräte
+heißt *Recall*. Für einzelne Orte geben wir den Vertrauensbereich nach Wilson [@wilson] an, für alle
+Orte zusammen einen Bereich, der durch wiederholtes zufälliges Ziehen ganzer Orte entsteht
+(Bootstrap).
 
-Die Frage „Wo bringen *k* neue Geräte am meisten?“ ist das *Maximal Covering Location Problem*
-(MCLP): Wähle aus einer Menge möglicher Standorte *k* aus, sodass die Zahl der zusätzlich
-abgedeckten Einwohner maximal wird. Das Problem ist NP-schwer. Wir lösen es mit einem
-**Greedy-Verfahren**: In jedem Schritt wird der Standort gewählt, der die meisten noch nicht
-abgedeckten Einwohner erreicht. Für diese Art Problem garantiert Greedy mindestens
-(1 − 1/e) ≈ 63 % des optimalen Werts [Quelle: Nemhauser, Wolsey, Fisher 1978]. Wir haben die
-Implementierung an kleinen Beispielen gegen eine vollständige Suche (Brute-Force) getestet.
+**Ausdünnungsversuch.** Wir nehmen Kreise mit besonders vielen Einträgen, löschen dort zufällig einen
+Teil der Geräte und berechnen die Abdeckung neu, jeweils viele Male. So sehen wir, wie stark fehlende
+Einträge das Ergebnis drücken, und können zurückrechnen, was die gemessenen 8,2 % bedeuten, wenn nur
+ein bestimmter Anteil aller Geräte eingetragen ist.
 
-Wir vergleichen zwei Kandidatenmengen:
+### 3.8 Umsetzung und Kontrolle
 
-- **Variante A (theoretisch):** die Mittelpunkte aller bewohnten Zellen.
-- **Variante B (praxisnah):** öffentlich zugängliche Orte aus OSM wie Rathaus, Feuerwehr,
-  Apotheke, Schule oder Bushaltestelle, an denen man ein Gerät tatsächlich aufhängen könnte.
+Die Berechnung ist in Python geschrieben (GeoPandas, SciPy), die Karte in TypeScript mit Leaflet. Der
+Code ist öffentlich, die Rechnung für ganz Deutschland dauert etwa eine Minute. Kontrolliert haben
+wir auf vier Wegen:
 
-### 2.8 Web-App
+- Über 140 automatische Tests; das Greedy-Verfahren wird dabei an kleinen Beispielen mit der
+  vollständigen Suche verglichen.
+- Die Auswertung für den Landkreis und die für Deutschland sind getrennt programmiert und liefern
+  für Bernkastel-Wittlich dieselben Werte.
+- Die Summe der Zensus-Zellen im Landkreis (112.552) weicht nur um 0,18 % von der amtlichen
+  Einwohnerzahl ab.
+- Jede inhaltliche Entscheidung steht mit Begründung in einem Protokoll.
 
-Die Ergebnisse zeigt eine Web-App (TypeScript, Leaflet), die auch auf dem Handy funktioniert
-[Adresse: https://defi-luecke.netlify.app/]. Sie zeigt die Gemeinden eingefärbt nach
-Abdeckung, alle AEDs mit ihrem Zugangsstatus (Kreis = rund um die Uhr, Raute = eingeschränkt,
-Quadrat mit „?“ = unbekannt), die nicht abgedeckten bewohnten Zellen und die empfohlenen neuen
-Standorte. Zu jeder Gemeinde gibt es einen Steckbrief. Eine Seite erklärt, wie man fehlende
-Defis in OSM einträgt.
+## 4. Ergebnisse
 
-Nach dem Testen haben wir die Farbskala geändert: Zuerst war die beste Abdeckung gelb, was wir
-eher als „mittelmäßig“ gelesen haben. Jetzt reicht die Skala von Rot (geringe Abdeckung) über
-Gelb nach Grün (hohe Abdeckung). Weil Rot und Grün bei Farbfehlsichtigkeit schwer zu
-unterscheiden sind, unterscheiden sich die Klassen auch in der Helligkeit und tragen
-Zahlenbereiche.
+### 4.1 Die meisten Menschen haben keinen eingetragenen AED in der Nähe
 
-Neu ist die Liste **„Defis in der Nähe“**: Nach Freigabe des Standorts oder Tippen auf die Karte
-nennt sie die drei nächsten öffentlichen AEDs mit Luftlinie, geschätztem Fußweg und
-Zugangsstatus und verlinkt die Fußweg-Route in OpenStreetMap. Darüber steht immer:
-„Zuerst 112 anrufen, Herzdruckmassage beginnen, eine zweite Person zum Defi schicken.“ Wir
-haben bewusst keine eigene Notfall-Navigation gebaut, weil unsere Daten unvollständig sind
-und fast die Hälfte der Geräte unbekannte Zugangszeiten hat.
+Am Tag erreichen **8,2 %** der Einwohner innerhalb von 300 m Fußweg einen eingetragenen AED. Zählen
+nur Geräte, die sicher rund um die Uhr zugänglich sind, bleiben **1,5 %** (Tabelle 3). Für die Hälfte
+der Menschen ist der nächste eingetragene AED am Tag mehr als 1,45 km entfernt, in der Nacht mehr als
+6,66 km. In 6.317 von 10.837 Gemeinden mit zusammen 15 Millionen Menschen wohnt niemand im Umkreis
+von 300 m um ein Gerät.
 
-### 2.9 Validierung durch eine Erhebung vor Ort
+Tabelle 3: Anteil der Einwohner, die einen eingetragenen AED erreichen (Deutschland, Stand 24.12.2026)
 
-Um zu schätzen, wie viele AEDs in OSM fehlen, [haben wir / werden wir] in ausgewählten
-Teilgebieten [Namen der Gebiete] alle öffentlich zugänglichen AEDs vor Ort erfasst. Erst wurde
-der OSM-Stand eingefroren, dann erhoben. Das Programm ordnet die gefundenen Geräte den
-OSM-Einträgen zu (Toleranz 50 m, optimale 1:1-Zuordnung) und berechnet:
+| Szenario | Geräte | 100 m | 200 m | 300 m | 500 m | mittlerer Weg (Median) |
+|----------------------|--------|------|------|------|------|-----------|
+| Tag | 21.755 | 1,0 % | 4,0 % | **8,2 %** | 17,8 % | 1.451 m |
+| Tag, nach Herzrisiko | 21.755 | 0,9 % | 3,7 % | **7,7 %** | 16,9 % | 1.541 m |
+| Nacht, möglich | 8.357 | 0,4 % | 1,4 % | **2,9 %** | 6,3 % | 4.129 m |
+| Nacht, sicher | 3.921 | 0,2 % | 0,7 % | **1,5 %** | 3,3 % | 6.662 m |
 
-- **Recall:** Anteil der real vorhandenen AEDs, die in OSM stehen,
-- **Precision:** Anteil der OSM-AEDs, die es vor Ort wirklich gibt,
+Nach dem Herzrisiko gewichtet ist der Wert etwas schlechter. Menschen ab 65 Jahren wohnen seltener in
+der Nähe eines Geräts (7,7 %) als Menschen zwischen 18 und 29 Jahren (10,4 %), obwohl sie viel
+häufiger einen Herzstillstand erleiden.
 
-jeweils mit 95-%-Konfidenzintervall nach Wilson. Liegt eine zweite unabhängige Liste vor,
-schätzt der Chapman-Schätzer (Capture-Recapture) die wahre Zahl der Geräte.
+**Einordnung.** Die ERC-Empfehlung von zwei AED je Quadratkilometer ist nach den eingetragenen Daten
+nur für 10,9 % der Menschen erfüllt (Geräte in der eigenen 1-km-Gitterzelle). Rechnen wir wie die
+Schweizer Studie mit 300 m Luftlinie, kommen wir auf 12,5 % für alle Geräte und 2,3 % für rund um die
+Uhr zugängliche; in der Schweiz sind es 51,6 % und 28,9 % [@jerjen].
 
----
+### 4.2 Stadt und Land: gleiche Lücke, verschiedene Gründe
 
-## 3. Ergebnisse
+In kleinen Gemeinden gibt es je Einwohner mehr Geräte als in Großstädten, trotzdem ist die Abdeckung
+nicht besser (Tabelle 4). Auf dem Land wohnen im Umkreis eines Geräts im Mittel nur etwa 160 Menschen,
+und 78 % der Gemeinden unter 2.000 Einwohnern haben gar keinen Eintrag. In Großstädten erreicht ein
+Gerät viel mehr Menschen, aber es gibt zu wenige.
 
-*Alle Werte: OSM-Stand 15.11.2026, Umwegfaktor 1,3, vorläufige Radien.*
+Tabelle 4: Versorgung nach Größe der Gemeinde (Tag, 300 m)
 
-### 3.1 AED-Bestand
+| Einwohner der Gemeinde | Geräte je 10.000 | Abdeckung | Median | Menschen im Umkreis je Gerät |
+|---------------------|----------|----------|---------|-------------|
+| unter 2.000 | 4,4 | 6,5 % | 4.125 m | 158 |
+| 2.000 bis 5.000 | 4,4 | 8,1 % | 2.808 m | 211 |
+| 5.000 bis 20.000 | 3,2 | 8,2 % | 1.965 m | 318 |
+| 20.000 bis 100.000 | 2,3 | 8,0 % | 1.350 m | 472 |
+| über 100.000 | 1,7 | 8,6 % | 1.111 m | 729 |
 
-Im Landkreis sind **53 öffentlich zugängliche AEDs** in OSM eingetragen, also etwa einer pro
-2.100 Einwohner. Davon sind 21 rund um die Uhr zugänglich, 7 eingeschränkt, und bei **25
-(47,2 %) ist der Zugang unbekannt**.
+Daran sieht man auch, warum die übliche Kennzahl „Geräte je Einwohner“ täuscht: Der Kreis
+Weißenburg-Gunzenhausen hat 17,3 Geräte je 10.000 Einwohner und erreicht 28 %, Heidelberg hat 10,5
+und erreicht 36 %. Abbildung 1 zeigt
+alle Kreise. Die Spanne reicht von 0 bis 37 %.
 
-### 3.2 Abdeckung im Kreis
+![Abbildung 1: Anteil der Einwohner, die am Tag in 300 m einen eingetragenen AED erreichen, nach Kreisen. In den 81 schraffierten Kreisen ist weniger als ein Gerät je 10.000 Einwohner eingetragen; dort zeigt die Karte vor allem Datenlücken.](abbildungen/druck_karte_kreise.png)
 
-| Radius | tagsüber | nachts, streng | nachts, optimistisch |
-|---|---|---|---|
-| 100 m | 1,5 % | 0,7 % | 1,3 % |
-| 200 m | 5,2 % | 2,6 % | 4,4 % |
-| 300 m | **9,9 %** | **5,1 %** | **8,3 %** |
-| 500 m | 19,1 % | 9,6 % | 15,4 % |
+### 4.3 Wie viel der Lücke liegt an den Daten?
 
-Bei 300 m sind tagsüber 11.124 von 112.552 Einwohnern abgedeckt. Die Hälfte der Einwohner hat
-mehr als rund 2 km Luftlinie bis zum nächsten eingetragenen AED (bevölkerungsgewichteter
-Median 1.977 m).
+Von 758 Geräten auf 16 amtlichen Listen standen nur **109 in OSM, also 14 %** (95-%-Bereich 9 bis
+22 %). Die Spanne zwischen den Orten ist groß: In Gelsenkirchen und Moers fanden wir keines der
+Listengeräte in OSM, in Düsseldorf standen 7 von 11 AED-Säulen darin. Nicht mitgezählt ist der Kreis
+Kleve, dessen 411 Geräte offensichtlich schon in OSM übernommen wurden. Die Listen enthalten vor allem
+Geräte in Verwaltungsgebäuden und Schulen, die seltener eingetragen werden als frei zugängliche
+Säulen. Der Wert gilt deshalb nicht für alle AED in Deutschland, zeigt aber, wie groß die Datenlücke
+sein kann.
 
-![Abdeckung je Gemeinde bei 300 m, tagsüber (Rot = gering, Grün = hoch). Kartengrundlage im Original: OpenStreetMap.](abbildungen/karte_abdeckung_300m.png)
+Was heißt das für die Abdeckung? Dazu haben wir den Versuch umgekehrt: In 27 Kreisen mit mindestens 8
+Geräten je 10.000 Einwohnern, die wir für gut erfasst halten, liegt die Abdeckung bei 24,1 %. Löschen
+wir dort zufällig Geräte, bis nur noch etwa jedes vierte übrig ist, sinkt sie auf die 8,2 %, die wir
+heute für ganz Deutschland messen (Abbildung 2). Damit lässt sich zurückrechnen, was unsere Messung
+bedeutet, je nachdem, wie viele öffentliche Geräte es wirklich gibt (Tabelle 5).
 
-![Abdeckungsquote tagsüber und nachts je Radius.](abbildungen/c_szenarien_tag_nacht.png)
+![Abbildung 2: Ausdünnungsversuch in den 27 am besten erfassten Kreisen: Abdeckung, wenn nur ein Teil der Geräte in den Daten steht (Mittel und 95-%-Bereich aus 200 Wiederholungen).](abbildungen/druck_ausduennung.png)
 
-### 3.3 Unterschiede zwischen Gemeinden
+Tabelle 5: Geschätzte wahre Abdeckung (Tag, 300 m) je nach tatsächlicher Zahl öffentlicher Geräte
 
-Bei 300 m ist in **68 der 107 Gemeinden niemand abgedeckt**; dort wohnen 41.257 Menschen.
-Hohe Quoten erreichen kleine Orte mit einem zentral hängenden Gerät, etwa Lückenburg (86 %,
-95 Einwohner) oder Minheim (72 %, 436 Einwohner).
+| Öffentliche Geräte in Deutschland | 21.755 (eingetragen) | 34.000 | 50.000 | 100.000 |
+|---------------------------|----------------|----------|----------|----------|
+| geschätzte Abdeckung | 8,2 % | 11 % | 15 % | 28 % |
+| höchstens | 8,2 % | 13 % | 19 % | 38 % |
 
-| Verbandsgemeinde | Einwohner | AEDs (öffentlich) | Abdeckung 300 m tagsüber | nachts, streng |
-|---|---|---|---|---|
-| Bernkastel-Kues | 27.498 | 22 | 19,8 % | 10,7 % |
-| Thalfang am Erbeskopf | 7.525 | 8 | 14,6 % | 2,4 % |
-| Wittlich-Land | 31.096 | 15 | 8,8 % | 4,7 % |
-| Traben-Trarbach | 17.137 | 5 | 7,8 % | 5,1 % |
-| Morbach | 10.542 | 2 | 4,5 % | 2,9 % |
+Die 14 % aus dem Listenvergleich dürfen wir nicht auf alle Geräte übertragen: Dann müsste es rund
+146.000 öffentliche Geräte geben, und dafür kennen wir keinen Beleg. **Die Lücke ist also zum Teil eine
+Datenlücke. Aber auch mit doppelt so vielen Geräten bliebe sie groß.**
+
+Besonders wenige Einträge gibt es in Ostdeutschland (1,2 Geräte je 10.000 Einwohner, im Westen 3,0).
+In 81 Kreisen mit 23 Millionen Menschen ist weniger als ein Gerät je 10.000 Einwohner eingetragen.
+Dort lässt sich aus der Karte nicht ablesen, ob Geräte fehlen oder nur Einträge.
+
+### 4.4 Landkreis Bernkastel-Wittlich
+
+Im Landkreis erreichen am Tag **13,0 %** der 112.552 Einwohner in 300 m einen AED (14.655 Menschen),
+in der Nacht sicher **5,1 %**. Das ist mehr als im Bundesschnitt; unter den 400 Kreisen liegt er auf
+Rang 93. Innerhalb des Kreises sind die Unterschiede groß (Tabelle 6). In der Stadt Wittlich, dem
+größten Ort, ist nur ein einziges öffentliches Gerät eingetragen, in 58 von 107 Gemeinden wohnt
+niemand im Umkreis eines Geräts. Abbildung 3 zeigt den Unterschied zwischen Wittlich und
+Bernkastel-Kues.
+
+![Abbildung 3: Bewohnte 100-m-Zellen in Wittlich und Bernkastel-Kues mit der Entfernung zum nächsten eingetragenen AED (Tag). Die Zahlen sind der Rang unserer zehn Vorschläge für den Landkreis.](abbildungen/kreis_zellen.svg)
+
+Tabelle 6: Landkreis Bernkastel-Wittlich nach Verbandsgemeinden (300 m)
+
+| Gebiet | Einwohner | Geräte | Tag | Nacht, sicher |
+|---------------------------|---------|-------|--------|--------|
+| VG Bernkastel-Kues | 27.498 | 22 | 19,8 % | 10,7 % |
+| Einheitsgemeinde Morbach | 10.542 | 2 | 4,5 % | 2,9 % |
+| VG Thalfang am Erbeskopf | 7.525 | 8 | 14,6 % | 2,4 % |
+| VG Traben-Trarbach | 17.137 | 17 | 23,5 % | 5,1 % |
 | Stadt Wittlich | 18.754 | 1 | 0,05 % | 0,0 % |
+| VG Wittlich-Land | 31.096 | 19 | 11,5 % | 4,7 % |
 
-Auffällig ist die **Stadt Wittlich**: Für die größte Stadt des Kreises mit 18.754 Einwohnern
-ist in OSM nur ein einziger öffentlicher AED eingetragen, mit eingeschränkten Zeiten. Das ist
-sehr wahrscheinlich eine Lücke in den Daten und nicht in der Wirklichkeit [vor Ort prüfen].
+Wie sehr die Daten das Ergebnis bestimmen, zeigt der Vergleich mit unserem ersten Datenstand vom
+15.11.2026. Damals kamen wir auf 9,9 %. In fünfeinhalb Wochen kamen in OSM acht öffentliche Geräte
+dazu, und wir haben die Liste der Verbandsgemeinde Traben-Trarbach mit 16 Geräten aufgenommen.
+Zusammen macht das 3,1 Prozentpunkte aus, ohne dass deswegen ein einziges Gerät neu aufgehängt
+worden sein muss.
 
-![Verteilung der Abdeckungsquoten der Gemeinden.](abbildungen/a_verteilung_abdeckung_gemeinden.png)
+[**Eigene Erhebung vor Ort eintragen,** falls sie bis zur Abgabe stattfindet: Teilgebiete, Zahl der
+gefundenen Geräte, Anteil davon in OSM mit Vertrauensbereich.]
 
-### 3.4 Empfohlene neue Standorte
+### 4.5 Neue Standorte: gut gewählt bringt mehr als doppelt so viel wie zufällig
 
-| Neue AEDs | Variante A (Zellmittelpunkte) | Variante B (öffentliche Orte) |
-|---|---|---|
-| 0 | 9,9 % | 9,9 % |
-| 1 | 11,2 % | 11,0 % |
-| 5 | 15,3 % | 13,6 % |
-| 10 | 18,6 % | 16,3 % |
-| 20 | **24,3 %** | **21,1 %** |
+Zehn neue Geräte je Kreis, zusammen 4.000, würden die Abdeckung in Deutschland von 8,2 % auf
+**16,5 %** verdoppeln und 6,9 Millionen Menschen zusätzlich erreichen, im Mittel 1.729 je Gerät. Das
+gilt, wenn jedes Gerät genau in der Mitte seiner Zelle hängt. Steht es an einer zufälligen Stelle
+innerhalb der Zelle, sind es 1.402 Menschen je Gerät und 15,0 %. Mit diesem vorsichtigeren Wert
+vergleichen wir: An zufällig gewählten Wohnorten erreicht ein neues Gerät nur 509 Menschen. In den
+Landkreisen ist unsere Auswahl auch deutlich besser als die einfache Regel „immer in die größten Orte“
+(1.144 gegen 767 Menschen je Gerät, Abbildung 4).
 
-(Radius 300 m, tagsüber.) Die ersten Vorschläge liegen fast alle in Wittlich: Ein einziges
-neues Gerät dort erreicht rund 1.500 zusätzliche Einwohner. Der Zugewinn pro Gerät nimmt mit
-jedem weiteren Standort ab (von 1.524 auf 590 Einwohner beim 20. Gerät in Variante A).
+![Abbildung 4: Zusätzlich erreichte Menschen je neuem Gerät nach Art der Auswahl (300 m, Tag, zehn Geräte je Kreis, 275 Kreise mit mindestens zehn Gemeinden).](abbildungen/druck_neue_geraete.png)
 
-![Abdeckung in Abhängigkeit von der Zahl neuer AEDs.](abbildungen/e_optimierer_abdeckungskurve.png)
+Ob das Greedy-Verfahren gut genug ist, haben wir geprüft, indem wir die beste Lösung für alle 400
+Kreise zusätzlich exakt berechnet haben (ganzzahlige lineare Optimierung). Greedy erreicht im Mittel
+**99,4 % des Optimums**, im schlechtesten Kreis 95,3 %. Die theoretische Garantie liegt nur bei 63 %.
 
-### 3.5 Empfindlichkeit gegenüber den Annahmen
+Im Landkreis Bernkastel-Wittlich steigt die Abdeckung mit zehn neuen Geräten von 13,0 % auf 21,7 %.
+Die ersten vier Vorschläge liegen in der Stadt Wittlich; schon der erste bringt 1.524 Menschen in
+Reichweite. Beschränkt man die Auswahl auf echte öffentliche Orte (Variante B), sind es mit zehn
+Geräten 19,4 %.
 
-![Abdeckung bei verschiedenen Umwegfaktoren (1,0 bis 1,6) und Radien.](abbildungen/d_sensitivitaet_radius_umwegfaktor.png)
+### 4.6 Neue Geräte kaufen oder vorhandene öffnen?
 
-Der Umwegfaktor beeinflusst die Ergebnisse stark: Bei 300 m und tagsüber liegt die Abdeckung
-mit Umwegfaktor 1,0 (reine Luftlinie) bei 14,1 %, mit 1,3 bei 9,9 % und mit 1,6 bei 7,2 %. Die
-Aussage „nur ein kleiner Teil der Bevölkerung ist abgedeckt“ gilt aber in allen Fällen. Genauso
-wichtig ist der Radius: Von 300 m auf 500 m verdoppelt sich die Quote fast (9,9 % → 19,1 %).
-Deshalb müssen wir den Radius gut begründen.
+Nachts zählen bei uns nur Geräte, deren Zugang rund um die Uhr belegt ist. Eine Gemeinde kann das auf
+zwei Wegen verbessern: ein neues, immer zugängliches Gerät aufstellen oder ein vorhandenes nach außen
+hängen. Tabelle 7 vergleicht beides mit höchstens zehn Geräten je Kreis.
 
-### 3.6 Datenqualität (Erhebung vor Ort)
+Tabelle 7: Sicher erreichte Einwohner in der Nacht (300 m; neue Geräte an zufälliger Stelle ihrer Zelle)
 
-Ein erster Hinweis auf die Datenlücke kommt aus der Liste der Verbandsgemeinde
-Traben-Trarbach: Von den 16 dort genannten Geräten standen nur 4 in OpenStreetMap. Würde man
-die 12 fehlenden mitzählen, stiege die Abdeckung (300 m, tagsüber) in der Verbandsgemeinde von
-**7,8 % auf 23,6 %** und im ganzen Kreis von 9,9 % auf 12,3 %. Für diese Verbandsgemeinde
-entspricht das einem Recall von OSM von nur 4 von 16 (25 %), wenn die Liste vollständig und
-richtig ist.
+| | heute | vorhandene öffnen | neue aufstellen |
+|--------------------------------|--------|-------------|-------------|
+| Deutschland | 1,5 % | 4,8 % | 8,6 % |
+| Landkreis Bernkastel-Wittlich | 5,1 % | 8,5 % | 12,3 % |
+| zusätzliche Menschen je Gerät (Deutschland) | | 742 | 1.472 |
 
-[Ergebnisse der eigenen Erhebung eintragen: Teilgebiete, Zahl der gefundenen AEDs, Recall und
-Precision mit Konfidenzintervall, ggf. Chapman-Schätzung.]
+Ein neues Gerät an der besten Stelle bringt etwa doppelt so viel wie ein geöffnetes. Es kostet aber
+auch etwa doppelt so viel: Die Stadt Sulzburg rechnete 2022 mit rund 980 € für ein Gerät und 899 € für
+einen beheizten Außenkasten [@sulzburg] [im Original prüfen, weitere Preise suchen]. Reicht zum Öffnen
+der Kasten, sind beide Wege je Euro ungefähr gleich gut. Außerdem ist bei 3.002 der 3.708 ausgewählten
+Geräte der Zugang nur unbekannt: Manche sind vielleicht schon jetzt immer zugänglich. Dort genügt es,
+den Eintrag zu ergänzen, und das kostet nichts.
 
----
+### 4.7 Wie stark hängen die Ergebnisse von unseren Annahmen ab?
 
-## 4. Ergebnisdiskussion
+- **Umwegfaktor:** Er hat den größten Einfluss. Mit 1,0 (Luftlinie) wären es 12,5 %, mit 1,6 nur
+  5,7 %. Die Reihenfolge der Kreise bleibt dabei fast gleich (Rangkorrelation 0,996).
+- **Abgleich der Listen:** Ob wir Geräte im Abstand von 25, 50 oder 100 m für dasselbe halten, ändert
+  das Ergebnis um höchstens 0,002 Prozentpunkte.
+- **Nacht:** Wären alle Geräte ohne Zeitangabe rund um die Uhr offen, käme man auf 6,9 %. Wären es so
+  viele wie unter den Geräten mit Angabe (55 %), wären es 4,7 %.
+- **Risikogewichte:** Drei andere Gewichtungen nach Todesursachen führen zu 7,6 bis 7,7 %, also
+  praktisch zum gleichen Ergebnis.
 
-**Die Versorgung ist nach den Daten sehr lückenhaft.** Selbst tagsüber erreicht nur etwa jeder
-zehnte Einwohner innerhalb von 300 m Fußweg einen eingetragenen AED. Nachts ist es, wenn man
-nur sicher zugängliche Geräte zählt, etwa jeder zwanzigste. Der Abstand zwischen Tag und Nacht
-zeigt, dass nicht nur die Zahl, sondern auch die Zugänglichkeit der Geräte zählt: Ein AED in
-einem Gebäude, das nachts schließt, hilft nachts niemandem.
+## 5. Ergebnisdiskussion
 
-**Die Datenlage ist selbst ein Ergebnis.** Bei fast der Hälfte der Geräte ist nicht bekannt,
-wann man an sie herankommt. Und die Stadt Wittlich mit nur einem eingetragenen Gerät zeigt,
-dass OSM in manchen Orten sehr unvollständig ist. Unsere Werte sind deshalb eine **untere
-Schranke** für die echte Abdeckung. Wie groß die Lücke ist, soll die Erhebung vor Ort zeigen.
-Dabei ist die Reihenfolge wichtig: Erst haben wir den Datenstand eingefroren, dann erhoben,
-und erst nach der Auswertung tragen wir neu gefundene Geräte in OSM nach. Sonst würden wir das
-Ergebnis unserer eigenen Messung verfälschen.
+### 5.1 Antworten auf unsere Fragen
 
-**Wenige gut platzierte Geräte bringen viel.** Das erste empfohlene Gerät bringt mehr als
-zweieinhalbmal so viele neue Einwohner in Reichweite wie das zwanzigste. Für Gemeinden heißt
-das: Zuerst lohnen sich Standorte in dicht bewohnten Ortskernen ohne Gerät.
+**1. Wie viele Menschen erreichen einen AED?** Nur wenige: am Tag 8,2 %, nachts sicher 1,5 %. Stadt und
+Land unterscheiden sich im Ergebnis kaum, aber in der Ursache. Auf dem Land wohnen wenige Menschen im
+Umkreis eines Geräts, in Großstädten gibt es zu wenige Geräte.
 
-**Variante A und B.** Bei 300 m liegt die theoretische Variante A über der praxisnahen
-Variante B, weil sie an jedem bewohnten Ort ein Gerät setzen darf. Der Abstand (24,3 % gegen
-21,1 % bei 20 Geräten) zeigt, wie viel man verliert, wenn man nur bestehende öffentliche Orte
-nutzt. Bei 100 m ist es umgekehrt: Dort liegt B vorn. Das liegt an unserem Modell: Bei
-100 m Weg bleiben nur 77 m Luftlinie, weniger als der Abstand zweier Zellmittelpunkte. Ein
-Gerät auf einem Zellmittelpunkt deckt dann nur seine eigene Zelle ab, ein Gerät an einem Ort
-zwischen mehreren Zellen dagegen mehrere. Das zeigt eine Grenze der 100-m-Rasterung.
+**2. Wie vollständig sind die Daten?** Lückenhaft und von Ort zu Ort sehr verschieden. Im Vergleich mit
+amtlichen Listen fehlte in OSM der größte Teil der Geräte. Die 8,2 % sind deshalb eine **untere
+Grenze**. Je nachdem, wie viele Geräte es wirklich gibt, liegt der wahre Wert vermutlich eher zwischen
+11 und 15 %. Datenlücken allein erklären die niedrigen Werte also nicht.
 
-**Grenzen des Modells.** Luftlinie mal Umwegfaktor ist eine Näherung; Steigungen, Flüsse
-(die Mosel) und Straßen ohne Gehweg fehlen. Wir betrachten nur die Wohnbevölkerung, nicht
-Arbeitsplätze, Weinfeste oder Tourismus. Ob ein Gerät funktioniert, steht in keinem
-Datensatz. Die Bevölkerungszahlen stammen von 2022, und kleine Zellwerte sind aus
-Datenschutzgründen leicht verändert. Die Radien sind noch nicht aus der Fachliteratur
-abgeleitet [nachholen].
+**3. Wo bringt ein neues Gerät am meisten?** Dort, wo viele Menschen dicht beieinander wohnen und noch
+kein Gerät eingetragen ist, im Landkreis zuerst in der Stadt Wittlich. Die Auswahl des Ortes ist
+wichtiger als die bloße Zahl der Geräte: Gut gewählte Standorte erreichen fast dreimal so viele
+Menschen wie zufällige.
 
-### 4.1 Probleme auf dem Weg und wie wir sie gelöst haben
+### 5.2 Was unsere Zahlen nicht zeigen
 
-- **Datenabruf:** Der öffentliche Overpass-Server, über den man OSM-Daten abfragt, war mehrfach
-  überlastet („Gateway Timeout … at capacity“) und aus unserer Programmierumgebung nicht
-  erreichbar. Wir haben die Abfrage deshalb von Hand über overpass-turbo ausgeführt, als
-  GeoJSON gespeichert und das Programm so erweitert, dass es diese Datei lesen kann. Der
-  Dateiname enthält das Abrufdatum, damit jede Auswertung reproduzierbar bleibt.
-- **Umgezogene Datenquelle:** Die Zensus-Website ist während des Projekts auf eine neue Adresse
-  umgezogen (von zensus2022.de zu destatis.de); die Download-Adresse mussten wir anpassen.
-- **Spaltennamen und Sonderzeichen:** In der Beschreibung des Zensus-Gitters heißt die
-  Wertspalte „Bevoelkerungszahl“, in der Datei aber „Einwohner“. Zellen mit „–“ bedeuten 0. Das
-  Programm prüft deshalb die Spaltennamen, statt sie zu raten.
-- **Zeichenkodierung:** [Problem vom 25.11.2026: Eine Datei wurde im Editor als UTF-16 geöffnet
-  und zeigte nur Zeichensalat. Welche Datei war es, und wie habt ihr es gelöst?]
-- **Doppelte Einträge:** Drei AEDs waren doppelt eingetragen und wurden automatisch entfernt.
-- **Fehlende Öffnungszeiten:** Statt die Lücke zu füllen, haben wir drei Szenarien als
-  Schranken gerechnet (Abschnitt 2.5).
-- **Missverständliche Karte:** Beim Testen haben wir ein Gebiet mit vielen AEDs, aber ohne
-  Farbe gefunden. Es lag außerhalb des Landkreises (u. a. Trier). Das Programm hatte alle AEDs
-  in einem Rechteck um den Kreis angezeigt. Jetzt zeigt die Karte nur noch AEDs im Kreis und bis
-  2 km dahinter, und die Legende sagt, dass nur der Landkreis ausgewertet wird. Die Ergebnisse
-  ändern sich dadurch nicht.
-- **Keine vollständige Datenquelle:** Siehe Abschnitt 2.2 und 2.6.
+Die wichtigste Einschränkung steckt schon im Wort „eingetragen“: Wir messen, wie weit es bis zum
+nächsten **bekannten** Defi ist. Tabelle 8 nennt alle Schwächen, die wir gefunden
+haben, wie stark sie wirken und wie wir damit umgehen.
 
----
+Tabelle 8: Probleme, ihre Wirkung und unser Umgang damit
 
-## 5. Fazit und Ausblick
+| Problem | Wie stark wirkt es? | Was wir tun | Was offen bleibt |
+|--------------|-----------------------|---------------------|-----------------|
+| Geräte fehlen in den Daten | groß: nur 14 % der Listengeräte in OSM | amtliche Listen ergänzt, Ausdünnungsversuch | wahre Zahl der Geräte |
+| Ungleich gut erfasst | groß: 81 Kreise fast ohne Einträge, Osten besonders | Hinweis auf der Karte, Schraffur bei bekannten Geräten ohne Ort | Kreise nicht vergleichbar |
+| Zugang unbekannt | groß: bei 67 % der OSM-Geräte keine Zeitangabe | Szenarien als Grenzen (1,5 bis 6,9 % in der Nacht) | echte Öffnungszeiten |
+| Umweg geschätzt | mittel: Faktor 1,0 bis 1,6 ergibt 12,5 bis 5,7 % | Faktor 1,3, Rechnung mit anderen Werten | echte Fußwege, Flüsse, Steigungen |
+| Nur Wohnorte | mittel: 16,6 % der Fälle in der Öffentlichkeit [@register] | Einschränkung genannt | Arbeit, Schule, Tourismus, Feste |
+| Risiko nur nach Alter | klein: 7,6 bis 7,7 % je nach Gewichtung | Register als Grundlage | Orte früherer Herzstillstände |
+| Geräte in Räumen, die nicht jeder betreten darf | klein: 123 Geräte, 0,04 Prozentpunkte | gezählt, obere Grenze am Tag | Kontrolle vor Ort |
+| Zustand der Geräte | unbekannt: nur 22 % der OSM-Einträge in zwei Jahren geprüft | in der App genannt | Batterie, Elektroden, Diebstahl |
 
-Mit frei verfügbaren Daten lässt sich die AED-Versorgung eines ganzen Landkreises auf 100 m
-genau berechnen und verständlich auf einer Karte zeigen. Für Bernkastel-Wittlich zeigen die
-eingetragenen Daten eine große Lücke, besonders nachts und in der Stadt Wittlich. Gleichzeitig
-zeigt die Arbeit, wie unvollständig die Datengrundlage ist. Das Werkzeug hilft damit doppelt:
-Es zeigt, wo neue Geräte am meisten bringen, und es zeigt, wo zuerst Daten gesammelt werden
-sollten.
+Zwei Punkte sind uns besonders wichtig. Erstens darf man aus der Karte **keine Rangliste der Kreise**
+ablesen. Ein orangefarbener Kreis kann schlecht versorgt sein oder nur schlecht erfasst; die Karte
+sagt das deshalb ausdrücklich dazu. Zweitens sind unsere vorgeschlagenen Standorte **Suchräume und
+keine fertigen Adressen**. Ob dort schon ein nicht eingetragenes Gerät hängt, ob es Strom gibt und
+wer sich kümmert, muss vor Ort geklärt werden.
 
-Nächste Schritte:
+### 5.3 Fehler auf dem Weg und was wir daraus gelernt haben
 
-1. Erhebung vor Ort abschließen und Datenqualität auswerten.
-2. Eigene Standortliste und weitere Quellen einlesen (z. B. Gemeinden, Betreiber, ggf. Definetz
-   oder DEFI-Map über eine Kooperation; parkrun-Standorte, falls im Kreis vorhanden).
-3. Radien mit der Fachliteratur begründen.
-4. Echte Fußwege über ein Wegenetz statt Luftlinie mal Umwegfaktor berechnen.
-5. Eine zweite Region (Region B) vergleichen.
-6. Ergebnisse mit dem Kreis, den Gemeinden und dem Rettungsdienst besprechen und fehlende
-   Geräte in OSM nachtragen.
+- **Eine Liste war keine Defi-Liste.** Ein amtlicher Kartendienst der Stadt Dresden heißt
+  „Defibrillatoren“, liefert aber 44 kühle Orte für Hitzetage. 38 davon standen kurz in unserer
+  Auswertung. Aufgefallen ist es beim Lesen der einzelnen Einträge. Seitdem prüfen wir bei jeder
+  Quelle den Inhalt und nicht nur den Namen.
+- **Unsere ersten Risikogewichte waren falsch.** Wir hatten Sterbefälle durch Herzinfarkt verwendet.
+  Danach wären 52 % der Fälle 80 Jahre oder älter gewesen, das Reanimationsregister nennt 32 % [@register].
+  Wir haben die Gewichte deshalb an das Register angepasst.
+- **Server und Dateien.** Der öffentliche OSM-Server war mehrfach überlastet, die Zensus-Seite zog
+  während des Projekts um, und eine Datei hatte eine unerwartete Zeichenkodierung [Problem vom
+  25.11.2026 kurz beschreiben]. Wir speichern deshalb jede Eingabedatei mit Datum und können jede
+  Rechnung wiederholen.
+- **Missverständliche Karte.** Beim Testen sahen wir ein Gebiet mit vielen Geräten, aber ohne Farbe.
+  Es lag außerhalb des ausgewerteten Kreises. Die Karte zeigt jetzt klar, welches Gebiet gemeint ist.
+- [**Weitere eigene Erfahrungen des Teams ergänzen:** Was hat nicht geklappt? Wo habt ihr der KI
+  widersprochen oder einen Fehler gefunden?]
 
-### 5.1 Was wir gelernt haben
+## 6. Fazit und Ausblick
 
-[Von euch selbst zu schreiben, ehrlich und konkret. Mögliche Fragen: Was wusstet ihr vorher
-nicht über Koordinatensysteme, Zensusdaten oder Optimierung? Wo habt ihr der KI widersprochen
-oder einen Fehler gefunden? Wie habt ihr euch im Team aufgeteilt, obwohl ihr euch oft nur per
-Videoanruf getroffen habt? Was würdet ihr beim nächsten Projekt anders machen?]
+Mit frei verfügbaren Daten lässt sich für jede bewohnte Hektarzelle in Deutschland berechnen, wie weit
+der nächste eingetragene Defi entfernt ist. Das Ergebnis ist deutlich: Mehr als neun von zehn
+Menschen haben keinen eingetragenen Defi in 300 m, und nachts sind es fast alle. Ebenso wichtig ist die zweite
+Erkenntnis: Viele vorhandene Geräte stehen in keinem öffentlichen Verzeichnis und sind damit im Notfall
+für Fremde kaum zu finden.
 
-<div class="pb"></div>
+Daraus ergeben sich drei einfache Empfehlungen: **eintragen** (jedes Gerät mit genauem Ort und
+Zugangszeiten), **öffnen** (vorhandene Geräte nach außen hängen) und **gezielt ergänzen** (neue Geräte
+dort, wo sie die meisten Menschen erreichen). Unser Werkzeug zeigt für jeden Kreis, womit man anfangen
+kann.
 
-## 6. Quellen- und Literaturverzeichnis
+Als Nächstes wollen wir
 
-Daten:
+1. in ausgewählten Orten alle Geräte vor Ort zählen und so messen, wie vollständig die Daten wirklich
+   sind (das Auswertungsprogramm dafür ist fertig und getestet),
+2. echte Fußwege statt Luftlinie mal 1,3 berechnen,
+3. die Vorschläge mit Gemeinden, Feuerwehr und Rettungsdienst besprechen und
+4. das geplante AED-Kataster einlesen, sobald es veröffentlicht ist. Dann lässt sich prüfen, wie gut
+   unsere Schätzung der Datenlücke war.
 
-- OpenStreetMap-Mitwirkende: Kartendaten, abgerufen über overpass-turbo.eu am 15.11.2026.
-  Lizenz ODbL. https://www.openstreetmap.org/copyright
-- Statistische Ämter des Bundes und der Länder: Zensus 2022, Bevölkerung im 100-m-Gitter.
-  dl-de/by-2-0. https://www.zensus2022.de
-- Bundesamt für Kartographie und Geodäsie: VG250-EW, Stand 31.12.2025. dl-de/by-2-0.
-- OpenAEDMap. https://openaedmap.org
+[**Was wir gelernt haben:** vom Team in eigenen Worten schreiben, konkret und ehrlich.]
 
-Literatur [ergänzen und prüfen]:
+## Quellen- und Literaturverzeichnis {.new-page}
 
-- European Resuscitation Council: Leitlinien Reanimation 2021 (deutsche Fassung, German
-  Resuscitation Council).
-- Church, R.; ReVelle, C. (1974): The maximal covering location problem. *Papers of the
-  Regional Science Association* 32, S. 101–118.
-- Nemhauser, G. L.; Wolsey, L. A.; Fisher, M. L. (1978): An analysis of approximations for
-  maximizing submodular set functions. *Mathematical Programming* 14, S. 265–294.
-- Wilson, E. B. (1927): Probable inference, the law of succession, and statistical inference.
-  *Journal of the American Statistical Association* 22, S. 209–212.
-- Chapman, D. G. (1951): Some properties of the hypergeometric distribution with applications
-  to zoological sample censuses. *University of California Publications in Statistics* 1.
-- [Deutsches Reanimationsregister, Jahresbericht]
-- [Studien zur AED-Abdeckung bzw. Standortoptimierung, z. B. zu Public Access Defibrillation]
+[@register] Fischer, M., Wnent, J., Gräsner, J.-T., Seewald, S., Rück, L., Hoffmann, H., Bein, B.,
+Ramshorn-Zimmer, A., Bohn, A. & die teilnehmenden Rettungsdienste (2026): *Öffentlicher Jahresbericht
+2025 des Deutschen Reanimationsregisters: Außerklinische Reanimation 2025.*
+www.reanimationsregister.de/berichte.html, gelesen am 24.12.2026. Verwendet: S. 6, 7, 9 bis 15.
 
-Software: Python (pandas, GeoPandas, Shapely, SciPy, Matplotlib), TypeScript, Vite, Leaflet.
+[@erc25] European Resuscitation Council (2025): *Leitlinien Reanimation 2025.* [Fassung und Seite
+ergänzen; Aussage „etwa 10 % je Minute“ im Original prüfen.]
 
----
+[@gesetz] Gesetz zur Reform der Notfallversorgung (2026): § 133h SGB V, bundesweites AED-Kataster.
+Bundesgesetzblatt 2026 I Nr. 383. [Fundstelle und Fristen im Original prüfen.]
 
-## 7. Unterstützungsleistungen und Einsatz von KI
+[@bmg] Bundesministerium für Gesundheit (2024): *Referentenentwurf zur Neufassung der
+Medizinprodukte-Betreiberverordnung*, Bearbeitungsstand 27.11.2024. [Seite ergänzen, im Original
+prüfen.]
 
-[Betreuung, Schule, ggf. Kontakte (parkrun, Gemeinden) nennen.]
+[@church] Church, R. & ReVelle, C. (1974): The maximal covering location problem. *Papers of the
+Regional Science Association* 32, S. 101–118.
 
-Wir haben KI-Werkzeuge eingesetzt und legen das offen. Den Programmcode der Pipeline und der
-Web-App hat überwiegend das KI-Werkzeug Claude Code (Anthropic) nach unseren Vorgaben
-geschrieben. Wir haben die Fragestellung, die Region und die Anforderungen festgelegt, die
-AED-Daten selbst abgerufen, weitere Datenquellen recherchiert (dabei half ChatGPT), die
-Ergebnisse geprüft, Fehler gefunden, die Darstellung verbessert und über neue Funktionen
-entschieden. Den ersten Entwurf dieser Langfassung hat Claude Code aus unserer Dokumentation
-erstellt; wir haben ihn überarbeitet [ergänzen, was ihr geändert habt]. Eine genaue Aufstellung
-steht im KI-Protokoll (`docs/ki-protokoll.md`).
+[@nemhauser] Nemhauser, G. L., Wolsey, L. A. & Fisher, M. L. (1978): An analysis of approximations for
+maximizing submodular set functions. *Mathematical Programming* 14, S. 265–294.
+
+[@chan] Chan, T. C. Y. u. a. (2013): Identifying locations for public access defibrillators using
+mathematical optimization. *Circulation* 127(17), S. 1801–1809. doi:10.1161/CIRCULATIONAHA.113.001953
+
+[@sun] Sun, C. L. F. u. a. (2016): Overcoming spatial and temporal barriers to public access
+defibrillators via optimization. *Journal of the American College of Cardiology* 68(8), S. 836–845.
+doi:10.1016/j.jacc.2016.03.609
+
+[@jerjen] Jerjen, S. M. E. & Gemperli, A. (2026): Automated external defibrillator accessibility and
+overcoverage across the urban-rural gradient: a national cross-sectional geospatial analysis. *Swiss
+Medical Weekly* 156:4928. https://smw.ch/index.php/smw/article/view/4928
+
+[@erc21] European Resuscitation Council (2021): European Resuscitation Council Guidelines 2021:
+Systems saving lives. *Resuscitation* 161, S. 80–97.
+
+[@stieglis] Stieglis, R. u. a. (2020): AED and text message responders density in residential areas for
+rapid response in out-of-hospital cardiac arrest. *Resuscitation* 150, S. 170–177.
+
+[@aednetz] AED-Netz (2026): *Ist ein öffentlicher AED vor dem Rettungsdienst beim Patienten?*
+https://github.com/2708Tom/AED-Netz, gefunden am 24.12.2026.
+
+[@sulzburg] Stadt Sulzburg (2022): *Beratungsvorlage zu TOP III-6: Kauf von drei Defibrillatoren*,
+Gemeinderatssitzung GR 2022-03. https://sulzburg.de [im Original prüfen, genaue Adresse ergänzen]
+
+[@wilson] Wilson, E. B. (1927): Probable inference, the law of succession, and statistical inference.
+*Journal of the American Statistical Association* 22, S. 209–212.
+
+[@osm] OpenStreetMap-Mitwirkende: AED-Einträge für Deutschland, Export von OpenAEDMap, abgerufen am
+24.12.2026. Lizenz ODbL. https://openaedmap.org, https://www.openstreetmap.org/copyright
+
+[@listen] Amtliche AED-Listen der Städte Amberg, Bochum, Bretten, Düsseldorf (zwei Listen), Erlangen,
+Gelsenkirchen, Grevenbroich, Leipzig, Meerbusch, Moers, Oldenburg, Rothenburg ob der Tauber und
+Schwerin, der Kreise Kleve und Cham, des Regionalverbands Ruhr und der Verbandsgemeinde
+Traben-Trarbach, abgerufen am 24.12.2026. Adresse und Lizenz jeder Liste sowie die Quelle jedes
+Webfunds: `docs/quellen_deutschland.md` im Projektordner.
+
+[@zensus] Statistische Ämter des Bundes und der Länder (2024): Zensus 2022, Bevölkerungszahl und Alter
+in fünf Altersklassen im 100-m-Gitter. Lizenz dl-de/by-2-0. https://www.destatis.de
+
+[@vg250] Bundesamt für Kartographie und Geodäsie (2026): Verwaltungsgebiete 1:250 000 mit
+Einwohnerzahlen (VG250-EW), Stand 31.12.2025. Lizenz dl-de/by-2-0.
+
+[@destatis] Statistisches Bundesamt (2026): *Todesursachen in Deutschland 2025*, Tabelle 23211-b11,
+Zeile „A00–U85: Insgesamt“, erschienen am 09.10.2026.
+
+**Software:** Python mit pandas, GeoPandas, Shapely, SciPy und Matplotlib; TypeScript mit Vite und
+Leaflet; Schriften Barlow und Source Sans 3 (SIL Open Font License).
+
+## Unterstützungsleistungen {.new-page}
+
+**Betreuung und Hilfe:** [Name der Betreuungsperson, Schule, Gespräche mit Gemeinden, Feuerwehr oder
+Rettungsdienst eintragen. Genau angeben, wobei geholfen wurde.]
+
+**Einsatz von KI.** Wir haben KI-Werkzeuge eingesetzt und legen das offen:
+
+| Bereich | Eigene Leistung des Teams | Beitrag der KI |
+|--------|-----------------------------|-----------------------------|
+| Idee und Fragestellung | Idee „Wo fehlen Defis?“, Wahl des Landkreises, Regeln für das Projekt | keiner |
+| Daten | Eigener Abruf der ersten OSM-Daten, Recherche der Verzeichnisse, Liste der Verbandsgemeinde Traben-Trarbach aufbereitet | ChatGPT: Hilfe bei der Recherche; Claude Code: Suche und Einbau weiterer Listen |
+| Programmcode | Anforderungen, Prüfung der Ergebnisse, Fehlermeldungen | Claude Code hat den Code geschrieben |
+| Entscheidungen | Annahmen des Modells, Szenarien, Gewichtung nach Herzrisiko [bestätigen] | Vorschläge und Umsetzung |
+| Karte und Design | Designvorschlag [wer, womit?], Tests auf dem Handy, Rückmeldungen, Veröffentlichung | Umsetzung |
+| Schriftliche Arbeit | [Eintragen, welche Teile das Team selbst geschrieben und was es geändert hat] | Claude Code: Entwurf aus Methodik und Ergebnissen |
+
+Eine Aufstellung mit Datum führt unser KI-Protokoll (`docs/ki-protokoll.md` im Projektordner). [Vor
+der Abgabe ausfüllen, wer welches Ergebnis geprüft hat.]
