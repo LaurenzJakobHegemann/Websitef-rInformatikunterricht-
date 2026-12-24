@@ -165,7 +165,13 @@ const map = L.map('map', { preferCanvas: true, zoomControl: true, minZoom: 5, ma
   [51.1, 10.4],
   6,
 );
-L.tileLayer(TILE_URL, { attribution: TILE_ATTRIBUTION, maxZoom: TILE_MAX_ZOOM }).addTo(map);
+const tiles = L.tileLayer(TILE_URL, { attribution: TILE_ATTRIBUTION, maxZoom: TILE_MAX_ZOOM }).addTo(map);
+// Some hosts (e.g. sandboxed previews) block the basemap: say so instead of a silent grey map.
+tiles.once('tileerror', () => {
+  const note = L.DomUtil.create('div', 'de-tilenote');
+  note.textContent = 'Hintergrundkarte hier nicht verfügbar – Flächen, Defis und Raster werden trotzdem angezeigt.';
+  map.getContainer().appendChild(note);
+});
 map.attributionControl.addAttribution('Defis: © OpenStreetMap-Mitwirkende (ODbL) + amtliche Quellen · Zensus 2022 © Destatis · VG250 © GeoBasis-DE/BKG');
 const canvas = L.canvas({ padding: 0.3 });
 map.createPane('grid').style.zIndex = '350';
@@ -620,7 +626,8 @@ function setupLocate() {
   const btn = $('btn-locate') as HTMLButtonElement;
   btn.addEventListener('click', () => {
     if (!('geolocation' in navigator)) {
-      alert('Dein Browser kann den Standort nicht bestimmen.');
+      $('info').insertAdjacentHTML('afterbegin', '<p class="de-warn">Dein Browser kann den Standort nicht bestimmen. Tipp: lange auf die Karte drücken (bzw. rechts klicken), um einen Ort zu wählen.</p>');
+      openPanel();
       return;
     }
     btn.disabled = true;

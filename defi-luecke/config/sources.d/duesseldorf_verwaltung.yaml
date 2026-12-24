@@ -1,0 +1,14 @@
+duesseldorf_verwaltung:
+  name: "Stadt Düsseldorf – AED-Geräte in Verwaltungsgebäuden"
+  kind: official
+  # Erzeugt mit scripts/convert_duesseldorf_verwaltung.py (CSV mit WKT-Spalte); Datenstand 2023-03-22
+  file: "data/raw/sources/duesseldorf_verwaltung/duesseldorf_verwaltung_2026-12-24.geojson"
+  source_url_original: "https://opendata.duesseldorf.de/sites/default/files/AED-Ger%C3%A4te%20Stadtverwaltung%20D%C3%BCsseldorf.csv"
+  page: "https://opendata.duesseldorf.de/dataset/e70cff74-6928-49e8-a476-d5b53de20513"
+  format: geojson
+  parser: geojson
+  fields: {location: [einrichtung, beschreibung], description: [adresse, plz, stadtteil], id: FID}
+  license: "Datenlizenz Deutschland – Namensnennung – Version 2.0"
+  attribution: "Landeshauptstadt Düsseldorf - Feuerwehr, dl-de/by-2-0"
+  area: "Düsseldorf"
+  count_in_coverage: false
