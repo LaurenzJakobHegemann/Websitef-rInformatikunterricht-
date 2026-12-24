@@ -10,9 +10,9 @@ Zielgruppe: Gemeinden, Vereine, Sponsoren, Rettungsdienste.
 
 ## Projektstand
 
-Pilotregion A (Landkreis Bernkastel-Wittlich): **M0 bis M5 umgesetzt.** Aus M6 ist die Deutschlandkarte dazugekommen (24.12.2026). Die Erhebung vor Ort steht noch aus. Pilotregion B ist noch nicht festgelegt.
+Pilotregion A (Landkreis Bernkastel-Wittlich): **M0 bis M5 umgesetzt.** Aus M6 ist die Deutschlandkarte dazugekommen (24.12.2026). Die Erhebung vor Ort steht noch aus, das Formular dafür ist fertig (`validation/begehung_wittlich.xlsx`). Pilotregion B ist noch nicht festgelegt.
 
-Ergebnisse und offene Probleme: [docs/auswertung.md](docs/auswertung.md)
+Ergebnisse und offene Probleme: [docs/auswertung.md](docs/auswertung.md) · Was das Team noch tun muss: [docs/aufgaben_team.md](docs/aufgaben_team.md)
 
 - M0 Setup, M1 Daten, M2 Abdeckung, M3 Optimierer, M4 Web-App, M5 Validierung und Grafiken: umgesetzt
 - M6 Ausbau: bundesweite Auswertung und Vergleich mit dem exakten Optimum umgesetzt; Fußweg im Wegenetz und Pilotregion B offen, einzeln freizugeben
@@ -102,13 +102,15 @@ Die App lädt die Daten nur bei Bedarf: Länder und Kreise sofort, Gemeinden, 1-
 
 Die Methodik und die Grenzen stehen in `docs/methodik.md`. Die Datenverträge zwischen den Modulen beschreibt `docs/schnittstellen.md`.
 
-## Langfassung und Plakat als PDF
+## Langfassung und Plakate
 
 ```bash
-python scripts/build_druck.py                   # docs/druck/langfassung.pdf und plakat.pdf
+python scripts/build_druck.py                   # docs/druck/langfassung.pdf
+python scripts/build_plakate.py                 # drei Plakate in A1: plakat_1_frage.pdf, …
+python scripts/build_word.py                    # docs/druck/langfassung.docx zum Weiterschreiben
 ```
 
-Braucht `pandoc`, `node` und Playwright mit Chromium. Der Text steht in `docs/langfassung.md`, das Layout folgt den Vorgaben von Jugend forscht (Arial, 10 pt, 1,5 Zeilen, höchstens 15 gezählte Seiten; das Skript warnt, wenn es mehr sind). Offene Stellen `[…]` sind im PDF hell hinterlegt. Das Plakat liest alle Zahlen direkt aus den Daten.
+Braucht `pandoc`, `node` und Playwright mit Chromium. Der Text steht in `docs/langfassung.md`, das Layout folgt den Vorgaben von Jugend forscht (Arial, 10 pt, 1,5 Zeilen, höchstens 15 gezählte Seiten; das Skript warnt, wenn es mehr sind). Offene Stellen `[…]` sind im PDF hell und in Word gelb hinterlegt. Die Plakate lesen ihre Zahlen direkt aus den Daten. Die Word-Fassung braucht zusätzlich `pip install python-docx`.
 
 ## Tests und Linting
 
@@ -120,6 +122,7 @@ Braucht `pandoc`, `node` und Playwright mit Chromium. Der Text steht in `docs/la
 ## Dokumentation
 
 - [SPEC.md](SPEC.md): Ziel, Forschungsfragen, Datenquellen, Meilensteine
+- [docs/aufgaben_team.md](docs/aufgaben_team.md): was das Team noch selbst machen muss
 - [docs/auswertung.md](docs/auswertung.md): Ergebnisse, Unsicherheiten und Problemliste
 - [docs/methodik.md](docs/methodik.md): Methodik und Grenzen
 - [docs/langfassung.md](docs/langfassung.md): schriftliche Arbeit (Entwurf)

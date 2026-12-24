@@ -6,9 +6,11 @@ from pathlib import Path
 
 import geopandas as gpd
 import numpy as np
+import pandas as pd
 import pytest
 from shapely.geometry import Point, box
 
+from pipeline import validate
 from pipeline.validate import (
     ValidationError,
     chapman_estimate,
@@ -66,6 +68,43 @@ def test_read_survey_missing_columns(tmp_path):
     p.write_text("region,lat\na,1\n", encoding="utf-8")
     with pytest.raises(ValidationError, match="fehlende Spalten"):
         read_survey(p)
+
+
+def test_read_survey_accepts_files_from_german_excel(tmp_path):
+    p = tmp_path / "x.csv"
+    rows = [
+        ";".join(validate.SURVEY_COLUMNS),
+        "r;49,985;6,889;Turnhalle Süd;24/7;02.01.2027;Begehung;;",
+        ";;;;;;;;",
+    ]
+    p.write_bytes("\r\n".join(rows).encode("cp1252"))
+    df = read_survey(p)
+    assert len(df) == 1
+    assert (df["lat"][0], df["lon"][0]) == (49.985, 6.889)
+    assert df["location_description"][0] == "Turnhalle Süd"
+
+
+def _workbook(path: Path, *rows: dict[str, str]) -> Path:
+    columns = ["Nr.", validate.COORDINATES, *validate.GERMAN_COLUMNS]
+    with pd.ExcelWriter(path) as writer:
+        pd.DataFrame({"Text": ["Anleitung"]}).to_excel(writer, sheet_name="Anleitung", index=False)
+        pd.DataFrame(rows, columns=columns).to_excel(writer, sheet_name=validate.SHEET, index=False)
+    return path
+
+
+def test_read_survey_accepts_the_excel_form(tmp_path):
+    found = {"Nr.": "1", "Koordinaten": "49.98512, 6.88934", "Beschreibung": "Foyer"}
+    path = _workbook(tmp_path / "x.xlsx", found | {"Zugang": "24/7"}, {"Nr.": "2"})
+    df = read_survey(path)
+    assert len(df) == 1  # row 2 is an empty line of the form
+    assert (df["lat"][0], df["lon"][0], df["access_type"][0]) == (49.98512, 6.88934, "24/7")
+
+
+@pytest.mark.parametrize("text", ["6.88934, 49.98512", "neben dem Rathaus", ""])
+def test_read_survey_names_the_row_with_a_wrong_coordinate(tmp_path, text):
+    path = _workbook(tmp_path / "x.xlsx", {"Koordinaten": text, "Beschreibung": "Foyer"})
+    with pytest.raises(ValidationError, match="Zeile 2"):
+        read_survey(path)
 
 
 def _synthetic_gpkg(path: Path) -> None:

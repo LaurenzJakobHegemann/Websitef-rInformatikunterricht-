@@ -13,6 +13,7 @@ OSM AEDs with ``is_public`` enter precision.
 
 from __future__ import annotations
 
+import io
 import json
 import math
 from pathlib import Path
@@ -37,6 +38,19 @@ SURVEY_COLUMNS = [
     "photo_ref",
     "notes",
 ]
+# Columns of the sheet for the team (scripts/build_begehung.py); lat and lon are one text there,
+# because German Excel turns a single "49.985" into a date or a number in the millions
+SHEET = "Funde"
+COORDINATES = "Koordinaten"
+GERMAN_COLUMNS = {
+    "Beschreibung": "location_description",
+    "Zugang": "access_type",
+    "Gefunden am": "found_on",
+    "Methode": "method",
+    "Foto": "photo_ref",
+    "Notiz": "notes",
+}
+GERMANY = {"lat": (47.0, 55.2), "lon": (5.7, 15.2)}
 NON_PUBLIC = "nicht öffentlich"
 LIST2_SUFFIX = "_list2"
 _BIG = 1e9
@@ -131,37 +145,63 @@ def match_points(
 # ------------------------------------------------------------------ reading
 
 
+def _read_table(path: Path) -> pd.DataFrame:
+    """All cells as text, from Excel or CSV (also as saved by German Excel: cp1252 and ``;``)."""
+    if path.suffix == ".xlsx":
+        sheets = pd.read_excel(path, sheet_name=None, dtype=str, keep_default_na=False)
+        df = sheets.get(SHEET, next(iter(sheets.values()))).rename(columns=GERMAN_COLUMNS)
+        if COORDINATES in df.columns:
+            parts = df[COORDINATES].str.extract(r"^\s*(\d+[.,]\d+)\s*[,;\s]\s*(\d+[.,]\d+)\s*$")
+            df["lat"], df["lon"] = parts[0].fillna(""), parts[1].fillna("")
+        return df if "region" in df.columns else df.assign(region="")
+    raw = path.read_bytes()
+    try:
+        text = raw.decode("utf-8-sig")
+    except UnicodeDecodeError:
+        text = raw.decode("cp1252")
+    head = text.partition("\n")[0]
+    sep = ";" if head.count(";") > head.count(",") else ","
+    return pd.read_csv(io.StringIO(text), dtype=str, keep_default_na=False, sep=sep)
+
+
 def read_survey(path: Path | str) -> pd.DataFrame:
-    """Read a survey CSV and check the columns (template: validation/field_survey_template.csv)."""
+    """Read a survey file and check it (template: validation/field_survey_template.csv).
+
+    Rows without coordinates and description are empty lines of the form and are dropped.
+    """
     path = Path(path)
-    df = pd.read_csv(path, dtype=str, keep_default_na=False, encoding="utf-8-sig")
+    df = _read_table(path)
     missing = [c for c in SURVEY_COLUMNS if c not in df.columns]
     if missing:
         raise ValidationError(
             f"Erhebungsdatei {path.name}: fehlende Spalten: {', '.join(missing)}. "
             f"Erwartet werden: {', '.join(SURVEY_COLUMNS)}"
         )
-    for col in ("lat", "lon"):
+    used = [c for c in ("lat", "lon", "location_description", COORDINATES) if c in df.columns]
+    df = df[(df[used] != "").any(axis=1)].copy()
+    for col, limits in GERMANY.items():
         converted = pd.to_numeric(df[col].str.replace(",", ".", regex=False), errors="coerce")
-        bad = df.index[converted.isna()].tolist()
+        bad = df.index[~converted.between(*limits)].tolist()
         if bad:
             rows = ", ".join(str(i + 2) for i in bad[:10])
             raise ValidationError(
-                f"Erhebungsdatei {path.name}: Spalte '{col}' enthält ungültige Werte "
-                f"(Zeile(n) {rows} in der Datei)."
+                f"Erhebungsdatei {path.name}: ungültige Koordinate ({col}) in Zeile {rows}. "
+                "Erwartet wird zuerst die Breite, dann die Länge, z. B. 49.98512, 6.88934."
             )
         df[col] = converted
-    return df
+    return df.reset_index(drop=True)
 
 
 def find_survey_files(survey_dir: Path | str, region: str) -> dict[str, Path]:
-    """Survey files ``<region>_<area>.csv`` as {area: path}; ``*_list2.csv`` are excluded."""
+    """Survey files ``<region>_<area>.csv`` or ``.xlsx`` as {area: path}, without ``*_list2``."""
     survey_dir = Path(survey_dir)
     found: dict[str, Path] = {}
     if not survey_dir.is_dir():
         return found
     prefix = f"{region}_"
-    for path in sorted(survey_dir.glob(f"{prefix}*.csv")):
+    for path in sorted(survey_dir.glob(f"{prefix}*")):
+        if path.suffix not in (".csv", ".xlsx"):
+            continue
         area = path.stem[len(prefix) :]
         if area and not area.endswith(LIST2_SUFFIX):
             found[area] = path
@@ -299,7 +339,8 @@ def run_validation(
     files = find_survey_files(survey_dir, region)
     if not files:
         print(
-            f"Info: Keine Erhebungsdateien (validation/surveys/{region}_<gebiet>.csv) gefunden. "
+            f"Info: Keine Erhebungsdateien (validation/surveys/{region}_<gebiet>.xlsx oder .csv) "
+            "gefunden. "
             "Validierung wird übersprungen."
         )
         return []

@@ -244,22 +244,27 @@ nav.toc a {
 .poster-head {
   background: var(--navy);
   color: #fff;
-  padding: 29mm 37mm 27mm;
+  padding: 25mm 37mm 23mm;
 }
 .poster-head .top {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 27mm;
+  margin-bottom: 23mm;
 }
 .poster-head .top img {
   height: 33mm;
 }
 .poster-head h1 {
-  font-size: 152pt;
+  font-size: 150pt;
   line-height: 1.07;
   letter-spacing: -0.01em;
   margin: 0;
+}
+.poster h2 small {
+  display: block;
+  font: 400 27pt/1.3 'Source Sans 3', sans-serif;
+  color: var(--muted);
 }
 .poster-map {
   background: var(--map-bg);
@@ -270,18 +275,13 @@ nav.toc a {
   grid-template-columns: 1fr 1fr;
   gap: 16mm;
 }
-.poster-map svg {
+.poster-map .maps > div > svg {
   display: block;
   width: 100%;
 }
 .poster-map h2 {
   font-size: 36pt;
   margin: 0;
-}
-.poster-map h2 small {
-  display: block;
-  font: 400 27pt/1.3 'Source Sans 3', sans-serif;
-  color: var(--muted);
 }
 .legend {
   display: flex;
@@ -291,12 +291,20 @@ nav.toc a {
   line-height: 1.2;
   white-space: nowrap;
 }
+.legend.column {
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 5mm;
+  margin: 0;
+  white-space: normal;
+}
 .legend span {
   display: inline-flex;
   align-items: center;
   gap: 4mm;
 }
-.legend svg {
+.legend svg,
+.side li svg {
   width: 11mm;
   height: 11mm;
   flex: none;
@@ -310,6 +318,10 @@ nav.toc a {
   display: flex;
   flex-direction: column;
 }
+.poster-body h2.wide {
+  font-size: 48pt;
+  margin: 0 0 6mm;
+}
 .numbers {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -321,14 +333,21 @@ nav.toc a {
   font: 700 92pt/1 Barlow, sans-serif;
   color: var(--blue);
 }
-.numbers .gap b {
-  color: var(--navy);
-}
 .numbers span {
   display: block;
   margin-top: 3mm;
   font-size: 27pt;
   line-height: 1.3;
+}
+.numbers.three {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 9mm 18mm;
+}
+.numbers.three b {
+  font-size: 58pt;
+}
+.numbers.three span {
+  margin-top: 1.5mm;
 }
 .columns {
   display: grid;
@@ -342,9 +361,165 @@ nav.toc a {
 .columns p {
   margin: 0 0 5mm;
 }
+/* map of Germany next to numbers and legend */
+.split {
+  display: grid;
+  grid-template-columns: 240mm 1fr;
+  gap: 26mm;
+  align-items: center;
+}
+.germany {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+.numbers.one {
+  grid-template-columns: 1fr;
+  gap: 7mm;
+}
+.numbers.one b {
+  font-size: 84pt;
+}
+.numbers.one span {
+  margin-top: 1.5mm;
+}
+.side h3 {
+  font: 700 29pt/1.25 Barlow, sans-serif;
+  margin: 0 0 4mm;
+}
+.side ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 26pt;
+  line-height: 1.2;
+}
+.side li {
+  display: flex;
+  align-items: center;
+  gap: 5mm;
+  margin-bottom: 2.6mm;
+}
+.side em {
+  margin-left: auto;
+  font-style: normal;
+  color: var(--muted);
+}
+/* charts */
+.charts > div {
+  display: flex;
+  flex-direction: column;
+}
+.charts h2 {
+  font-size: 38pt;
+  line-height: 1.15;
+  margin-bottom: 6mm;
+}
+.charts h2 small {
+  font-size: 24pt;
+  margin-top: 2mm;
+}
+.charts p {
+  margin: 6mm 0 0;
+  font-size: 28pt;
+}
+.bar {
+  display: grid;
+  grid-template-columns: 1fr;
+  position: relative;
+  margin-bottom: 4mm;
+  font-size: 25pt;
+  line-height: 1.2;
+}
+.bar i {
+  height: 9mm;
+  margin-top: 1.2mm;
+  width: calc((100% - 30mm) * var(--w));
+  border-radius: 0 1.4mm 1.4mm 0;
+}
+.bar b {
+  position: absolute;
+  bottom: -0.4mm;
+  left: calc((100% - 30mm) * var(--w) + 3mm);
+  font-size: 28pt;
+}
+.compare {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 25pt;
+  line-height: 1.2;
+}
+.compare th {
+  font: 600 25pt/1.2 Barlow, sans-serif;
+  text-align: right;
+  padding: 0 0 2mm 4mm;
+  border-bottom: 1.6pt solid var(--navy);
+}
+.compare td {
+  padding: 3.4mm 0 3.4mm 4mm;
+  border-bottom: 0.8pt solid var(--line);
+  text-align: right;
+  white-space: nowrap;
+}
+.compare td:first-child {
+  text-align: left;
+  padding-left: 0;
+  white-space: normal;
+}
+.columns.steps h2 {
+  font-size: 38pt;
+  margin-bottom: 2mm;
+}
+.poster-map .waffle-row p {
+  margin: -1.5mm 0 auto;
+  line-height: 1.38;
+}
+.waffle-row {
+  display: flex;
+  gap: 12mm;
+  margin-top: 8mm;
+}
+.waffle {
+  width: 150mm;
+  flex: none;
+}
+.meter {
+  display: grid;
+  grid-template-columns: 1fr 29mm;
+  align-items: center;
+  column-gap: 5mm;
+  margin-top: 5mm;
+  font-size: 25pt;
+  line-height: 1.2;
+}
+.meter span {
+  grid-column: 1 / 3;
+}
+.meter div {
+  position: relative;
+  height: 9mm;
+  margin-top: 1.2mm;
+  background: #fff;
+  outline: 0.8pt solid var(--line);
+}
+.meter i {
+  position: absolute;
+  inset: 0 auto 0 0;
+}
+.meter b {
+  font-size: 30pt;
+}
+.poster-map p {
+  margin: 7mm 0 0;
+  font-size: 27pt;
+}
 .poster-foot {
   margin-top: auto;
-  padding: 6mm 37mm 18mm;
+  padding: 6mm 37mm 15mm;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 16mm;
+  align-items: end;
 }
 .poster-foot .names {
   display: flex;
@@ -356,4 +531,14 @@ nav.toc a {
   line-height: 1.35;
   color: var(--muted);
   margin-bottom: 7mm;
+}
+.poster-foot .qr {
+  display: flex;
+  align-items: flex-end;
+  gap: 5mm;
+  font-size: 24pt;
+  line-height: 1.25;
+}
+.poster-foot .qr svg {
+  width: 40mm;
 }

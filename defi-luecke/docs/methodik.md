@@ -117,13 +117,13 @@ Der **gewichtete Median** ist der kleinste Distanzwert, bei dem das kumulierte G
 
 Die Validierung prüft die Datenvollständigkeit der OSM-AEDs in einem Teilgebiet (F2).
 
-- **Vorgehen:** Das Team erhebt in klar abgegrenzten Teilgebieten alle tatsächlich vorhandenen AEDs. Erhebungsvorlage: `validation/field_survey_template.csv`.
+- **Vorgehen:** Das Team erhebt in klar abgegrenzten Teilgebieten alle tatsächlich vorhandenen AEDs. Formular mit Suchliste: `validation/begehung_wittlich.xlsx`; einfache Vorlage für andere Orte: `validation/field_survey_template.csv`.
 - **Zuordnung:** Erhobene AEDs werden 1:1 per `linear_sum_assignment` den OSM-AEDs zugeordnet, Toleranz **50 m** (`validation.match_tolerance_m`).
 - **Recall:** Anteil der real vorhandenen AEDs, die in OSM stehen. Zeilen mit `access_type` „nicht öffentlich“ zählen nicht.
 - **Precision:** Anteil der OSM-AEDs, die vor Ort bestätigt wurden. Berücksichtigt werden nur öffentliche OSM-AEDs.
 - **Intervalle:** Wilson-Konfidenzintervall, Konfidenzniveau 0,95.
 - **Optional:** Schätzung der wahren AED-Zahl nach Chapman, wenn eine zweite unabhängige Liste vorliegt (Dateiname `<region>_<gebiet>_list2.csv`).
-- **Teilgebiete:** `validation.areas` ist in `config/params.yaml` derzeit leer. Es liegen noch keine Erhebungsergebnisse vor. Die Auswahl der Teilgebiete ist offen (Team).
+- **Teilgebiete:** In `config/params.yaml` steht unter `validation.areas` die Stadt Wittlich als Vorschlag. Es liegen noch keine Erhebungsergebnisse vor. Die Auswahl trifft das Team.
 - **Reihenfolge (wichtig):** Zuerst wird der OSM-Snapshot eingefroren, dann erhoben. Neu gefundene AEDs werden erst nach der Auswertung in OSM nachgetragen.
 
 ---

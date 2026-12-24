@@ -1,15 +1,14 @@
-"""Druckunterlagen im Projektdesign: Langfassung mit Titelblatt und Plakat als PDF.
+"""Langfassung mit Titelblatt im Projektdesign als PDF.
 
-Aufruf:  python scripts/build_druck.py [langfassung] [plakat]
-Ergebnis: docs/druck/langfassung.pdf, docs/druck/plakat.pdf
+Aufruf:  python scripts/build_druck.py   ->  docs/druck/langfassung.pdf
 
-Braucht pandoc und node mit Playwright (Chromium). Die Karte auf dem Plakat entsteht aus den
-echten Zellen in data/interim/de/ (python -m pipeline.national build).
+Braucht pandoc und node mit Playwright (Chromium). Die Ortskarten entstehen aus den echten
+Zellen in data/interim/de/ (python -m pipeline.national build). Plakate: build_plakate.py,
+Word-Fassung: build_word.py; beide nutzen die Funktionen von hier.
 """
 
 from __future__ import annotations
 
-import argparse
 import json
 import re
 import subprocess
@@ -372,97 +371,11 @@ def cover(meta: dict) -> str:
     )
 
 
-# ----------------------------------------------------------------------------- poster
-
-POSTER_CSS = "@page { size: 594mm 841mm; margin: 0; }"
-
-
-def legend() -> str:
-    def icon(body: str, width: int = 14) -> str:
-        return f'<svg viewBox="0 0 {width} 14">{body}</svg>'
-
-    ramp, gap, aed, site = legend_icons(len(b.NEAR))
-    return (
-        f'<div class="legend"><span class="ramp">{icon(ramp, 51)} bis 100, 200, 300, '
-        f"500 m Fußweg</span><span>{icon(gap)} Lücke: weiter als 500 m</span>"
-        f"<span>{icon(aed)} eingetragener Defi</span>"
-        f"<span>{icon(site)} berechneter Vorschlag</span></div>"
-    )
-
-
-def build_plakat() -> Path:
-    meta = json.loads((DE / "meta.json").read_text(encoding="utf-8"))
-    germany, kreis = meta["totals"], district(PILOT)
-    r300 = meta["radii_m"].index(300)
-    with_ten = kreis["recs"][-1]["rate"]
-    lists = sum(s["kind"] == "official" for s in meta["sources"])
-    evaluation = json.loads((DE / "auswertung.json").read_text(encoding="utf-8"))
-    lists_osm = evaluation["osm_vollstaendigkeit"]["gepoolt"]
-    compared = evaluation["neue_geraete"]["vergleich_alle_kreise"]
-    factor = compared["optimiert"]["menschen_je_geraet"]
-    factor /= compared["zufall_einwohner"]["menschen_je_geraet"]
-    factor = f"{factor:.1f}".replace(".", ",")
-    maps = "".join(
-        f"<div><h2>{name}<small>{text}</small></h2>{svg}</div>"
-        for name, text, svg in town_maps(500)
-    )
-    facts = [
-        (
-            pct(germany["cov"]["all"][r300]),
-            "der Menschen in Deutschland erreichen in 300 m Fußweg einen eingetragenen Defi",
-        ),
-        (
-            pct(germany["cov"]["night_strict"][r300]),
-            "sind es nachts, wenn nur sicher rund um die Uhr zugängliche Geräte zählen",
-        ),
-        (pct(kreis["cov"]["all"][r300]), "sind es im Landkreis Bernkastel-Wittlich am Tag"),
-        (pct(with_ten), "wären es dort mit zehn gut gewählten zusätzlichen Geräten"),
-    ]
-    numbers = "".join(f"<div><b>{value}</b><span>{text}</span></div>" for value, text in facts)
-    columns = {
-        "Frage": "<p>Welcher Anteil der Einwohner erreicht zu Fuß rechtzeitig einen öffentlich "
-        "zugänglichen Defibrillator? Und wo bringt ein zusätzliches Gerät am meisten?</p>",
-        "Methode": f"<p>{number(germany['cells'])} bewohnte 100-m-Zellen, gewichtet mit der "
-        f"Einwohnerzahl. Dazu {number(germany['aeds']['all'])} Defis aus OpenStreetMap und "
-        f"{lists} amtlichen Listen. Fußweg: Luftlinie mal 1,3. Neue Standorte wählt ein "
-        "Greedy-Verfahren.</p>",
-        "Ergebnis": "<p>Die meisten Menschen haben keinen eingetragenen Defi in der Nähe. Zum "
-        f"Teil liegt das an den Daten: Von {number(lists_osm['standorte'])} Geräten amtlicher "
-        f"Listen standen nur {pct(lists_osm['recall'], 0)} in OpenStreetMap. Gut gewählte Orte "
-        f"erreichen {factor}-mal so viele Menschen wie zufällige.</p>",
-    }
-    text = "".join(f"<div><h2>{h}</h2>{p}</div>" for h, p in columns.items())
-    body = (
-        f'<div class="poster"><header class="poster-head"><div class="top">'
-        f'<img src="{brand_file("logo-invers.svg")}" alt=""><span>Jugend forscht 2027</span></div>'
-        f"<h1>Wo fehlt der<br>nächste Defi?</h1></header>"
-        f'<section class="poster-map"><div class="maps">{maps}</div>{legend()}</section>'
-        f'<section class="poster-body"><div class="numbers">{numbers}</div>'
-        f'<div class="columns">{text}</div></section>'
-        f'<footer class="poster-foot"><small>Echte Daten, Stand 24.12.2026. © OpenStreetMap-'
-        "Mitwirkende (ODbL), Städte und Kreise laut Quellenverzeichnis; Zensus 2022, "
-        "© Statistisches Bundesamt (Destatis), dl-de/by-2-0; © BKG (2026) dl-de/by-2-0. "
-        "Die Abdeckung zeigt eingetragene Geräte, nicht alle vorhandenen.</small>"
-        '<div class="names"><span>Team Defi-Lücke</span><span class="todo">[Schule]</span></div>'
-        "</footer></div>"
-    )
-    target = OUT / "plakat.pdf"
-    to_pdf(page(body, POSTER_CSS, "Wo fehlt der nächste Defi?"), target)
-    return target
-
-
 def main() -> None:
-    parts = {"langfassung": build_langfassung, "plakat": build_plakat}
-    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("teile", nargs="*", help="langfassung, plakat (ohne Angabe: beide)")
-    names = parser.parse_args().teile or list(parts)
-    for name in names:
-        if name not in parts:
-            parser.error(f"unbekannt: {name}")
-        target = parts[name]()
-        info = subprocess.run(["pdfinfo", str(target)], capture_output=True, text=True).stdout
-        pages = re.search(r"Pages:\s+(\d+)", info)
-        print(f"{target.relative_to(ROOT)}: {pages.group(1) if pages else '?'} Seite(n)")
+    target = build_langfassung()
+    info = subprocess.run(["pdfinfo", str(target)], capture_output=True, text=True).stdout
+    pages = re.search(r"Pages:\s+(\d+)", info)
+    print(f"{target.relative_to(ROOT)}: {pages.group(1) if pages else '?'} Seite(n)")
 
 
 if __name__ == "__main__":
