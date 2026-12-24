@@ -1,13 +1,16 @@
 """Altersgewichte für die Ansicht „nach Herzrisiko gewichtet“ (config/risk_weights.yaml).
 
-Quelle: Statistisches Bundesamt, Statistischer Bericht „Todesursachen in Deutschland 2025“,
-Tabelle 23211-b11 (Sterbefälle nach Todesursache und Altersgruppe). Gewicht einer Altersklasse =
-Sterbefälle je 100.000 Einwohner, Einwohner je Klasse aus dem Zensus 2022 (dieselben Klassen wie im
-100-m-Gitter).
+Gewicht einer Altersklasse = erwartete Reanimationen außerhalb des Krankenhauses je 100.000
+Einwohner und Jahr. Zwei Quellen werden kombiniert:
 
-NÄHERUNG: Zahlen zum Herzstillstand außerhalb des Krankenhauses nach Alter liegen uns nicht vor.
-Verwendet wird deshalb der akute Herzinfarkt (I21) als häufiger Auslöser. Zum Vergleich werden alle
-ischämischen Herzkrankheiten (I20-I25) mitgeführt.
+1. Deutsches Reanimationsregister, Öffentlicher Jahresbericht 2025: Reanimationen je 100.000
+   Einwohner sowie die Anteile der unter 18- und der unter 70-Jährigen.
+2. Statistisches Bundesamt, Tabelle 23211-b11: Der Registerbericht nennt keine feineren Anteile.
+   Die Fälle zwischen 18 und 69 Jahren werden deshalb wie alle Sterbefälle dieser Altersgruppen
+   verteilt (nur gut die Hälfte der Herzstillstände hat laut Register eine Herzursache).
+
+Einwohner je Klasse: Zensus 2022, dieselben fünf Klassen wie im 100-m-Gitter. Zum Vergleich stehen
+reine Sterbefall-Gewichte (I21, I20-I25, I46) mit in der Datei.
 
 Aufruf:  python scripts/build_risk_weights.py [pfad/zur/bereits_geladenen.xlsx]
 """
@@ -31,12 +34,21 @@ XLSX = ROOT / "data/raw/todesursachen/todesursachen_2025.xlsx"
 EXTRACT = ROOT / "data/raw/sources/todesursachen_2025_auszug.csv"
 OUT = ROOT / "config/risk_weights.yaml"
 SHEET = "23211-b11"
+# Fischer M. et al. (2026): Öffentlicher Jahresbericht 2025 des Deutschen Reanimationsregisters.
+REGISTER = {
+    "je_100000": 71.6,  # Reanimationen je 100.000 Einwohner und Jahr, S. 6 (Gesamtdaten)
+    "unter_18": 0.014,  # S. 7
+    "unter_70": 0.45,  # S. 7: „knapp über 45 %“
+    "ueber_80": 0.321,  # S. 7, nur zum Vergleich
+}
+ALL_CAUSES = "alle"
 ROWS = {
+    ALL_CAUSES: "A00-U85: Insgesamt",
     "I21": "I21: Akuter Myokardinfarkt",
     "I20-I25": "I20-I25: Ischämische Herzkrankheiten",
     "I46": "I46: Herzstillstand",
 }
-DEFAULT = "I21"
+DEFAULT = "register"
 AGE_ZIP = ROOT / "data/raw/zensus_alter/Alter_in_5_Altersklassen.zip"
 AGE_10KM = "Alter_in_5_Altersklassen/Zensus2022_Alter_in_5_Altersklassen_10km-Gitter.csv"
 CLASSES = ("Unter18", "a18bis29", "a30bis49", "a50bis64", "a65undaelter")
@@ -96,6 +108,21 @@ def census_classes() -> dict[str, int]:
     return total
 
 
+def calibrated(deaths: dict[str, int], pop: dict[str, int]) -> dict[str, float]:
+    """Cases per 100,000 per census class so that the age shares of the register are met."""
+    share = dict.fromkeys(CLASSES, 0.0)
+    share["Unter18"] = REGISTER["unter_18"]
+    share["a65undaelter"] = 1 - REGISTER["unter_70"]  # 70 and older
+    groups = list(SPLIT)
+    adults = groups[: groups.index("von 70 bis unter 75 Jahren")]  # up to 69
+    parts = [(c, deaths[g] * f) for g in adults for c, f in SPLIT[g].items() if c != "Unter18"]
+    total = sum(n for _, n in parts)
+    for c, n in parts:
+        share[c] += (REGISTER["unter_70"] - REGISTER["unter_18"]) * n / total
+    cases = REGISTER["je_100000"] * sum(pop.values()) / 100_000
+    return {c: round(share[c] * cases / pop[c] * 100_000, 3) for c in CLASSES}
+
+
 def main() -> None:
     src = Path(sys.argv[1]) if len(sys.argv) > 1 else XLSX
     if not src.is_file():
@@ -115,8 +142,15 @@ def main() -> None:
             w.writerows([ROWS[key], g, n] for g, n in groups.items())
 
     pop = census_classes()
-    variants = {}
-    for key, groups in deaths.items():
+    variants = {
+        DEFAULT: {
+            "name": "Reanimationen, an das Deutsche Reanimationsregister angepasst",
+            "register": REGISTER,
+            "je_100000": calibrated(deaths[ALL_CAUSES], pop),
+        }
+    }
+    for key in ("I21", "I20-I25", "I46"):
+        groups = deaths[key]
         by_class = dict.fromkeys(CLASSES, 0.0)
         for g, parts in SPLIT.items():
             for c, share in parts.items():
@@ -127,17 +161,21 @@ def main() -> None:
             "je_100000": {c: round(v / pop[c] * 100_000, 3) for c, v in by_class.items()},
         }
     cfg = {
-        "quelle": "Statistisches Bundesamt (Destatis), Statistischer Bericht "
-        "„Todesursachen in Deutschland 2025“, erschienen am 09.10.2026",
-        "url": PAGE + ".html",
-        "fundstelle": f"Tabelle {SHEET}, Zeile „{ROWS[DEFAULT]}“",
-        "lizenz": "Vervielfältigung und Verbreitung mit Quellenangabe gestattet",
+        "quelle": "Deutsches Reanimationsregister, Öffentlicher Jahresbericht 2025 (Fischer et al. "
+        "2026); Statistisches Bundesamt (Destatis), „Todesursachen in Deutschland 2025“",
+        "url": "https://www.reanimationsregister.de/berichte.html",
+        "url_sterbefaelle": PAGE + ".html",
+        "fundstelle": f"Jahresbericht S. 6 und 7; Destatis Tabelle {SHEET}, "
+        f"Zeile „{ROWS[ALL_CAUSES]}“",
+        "lizenz": "Destatis: Vervielfältigung und Verbreitung mit Quellenangabe gestattet",
+        "einheit": "Reanimationen außerhalb des Krankenhauses pro Jahr",
         "ist_naeherung": True,
-        "hinweise": "Näherung: Sterbefälle an akutem Herzinfarkt je 100.000 Einwohner der "
-        "Altersklasse stehen stellvertretend für das Risiko eines Herzstillstands. Zahlen zum "
-        "Herzstillstand nach Alter (Deutsches Reanimationsregister) liegen uns nicht vor. "
-        "Sterbefälle 2025, Einwohner je Altersklasse aus dem Zensus 2022; die amtliche Gruppe "
-        "15–19 Jahre ist zu 3/5 und 2/5 auf „unter 18“ und „18–29“ verteilt.",
+        "hinweise": "Näherung: 71,6 Reanimationen je 100.000 Einwohner und Jahr, davon 1,4 % "
+        "unter 18 und 45 % unter 70 Jahre (Reanimationsregister 2025). Zwischen 18 und 69 Jahren "
+        "verteilt nach allen Sterbefällen 2025, weil der Bericht keine feineren Anteile nennt. "
+        "Nur das Alter zählt, nicht Geschlecht, Vorerkrankungen oder Aufenthaltsort. Einwohner je "
+        "Altersklasse aus dem Zensus 2022; die amtliche Gruppe 15–19 Jahre ist zu 3/5 und 2/5 auf "
+        "„unter 18“ und „18–29“ verteilt.",
         "zensus_datei": AGE_ZIP.name,
         "einwohner_zensus": pop,
         "variante": DEFAULT,
@@ -147,9 +185,8 @@ def main() -> None:
     head = (
         "# Automatisch erzeugt von scripts/build_risk_weights.py am "
         f"{dt.date.today():%d.%m.%Y}.\n"
-        "# „klassen“ sind die Gewichte je Zensus-Altersklasse. Liegen Inzidenzen zum\n"
-        "# Herzstillstand nach Alter vor (z. B. Deutsches Reanimationsregister), hier eintragen\n"
-        "# und Quelle, Fundstelle und Hinweise anpassen.\n"
+        "# „klassen“ sind die verwendeten Gewichte je Zensus-Altersklasse "
+        "(Fälle je 100.000 und Jahr).\n"
     )
     OUT.write_text(
         head + yaml.safe_dump(cfg, allow_unicode=True, sort_keys=False, width=100),

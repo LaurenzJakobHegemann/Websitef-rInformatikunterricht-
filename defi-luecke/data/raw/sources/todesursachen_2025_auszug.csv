@@ -1,4 +1,25 @@
 ursache;altersgruppe;sterbefaelle_2025
+A00-U85: Insgesamt;unter 1 Jahr;2040
+A00-U85: Insgesamt;von 1 bis unter 5 Jahren;410
+A00-U85: Insgesamt;von 5 bis unter 10 Jahren;308
+A00-U85: Insgesamt;von 10 bis unter 15 Jahren;366
+A00-U85: Insgesamt;von 15 bis unter 20 Jahren;952
+A00-U85: Insgesamt;von 20 bis unter 25 Jahren;1395
+A00-U85: Insgesamt;von 25 bis unter 30 Jahren;1804
+A00-U85: Insgesamt;von 30 bis unter 35 Jahren;2374
+A00-U85: Insgesamt;von 35 bis unter 40 Jahren;4047
+A00-U85: Insgesamt;von 40 bis unter 45 Jahren;6189
+A00-U85: Insgesamt;von 45 bis unter 50 Jahren;9120
+A00-U85: Insgesamt;von 50 bis unter 55 Jahren;15163
+A00-U85: Insgesamt;von 55 bis unter 60 Jahren;31129
+A00-U85: Insgesamt;von 60 bis unter 65 Jahren;53756
+A00-U85: Insgesamt;von 65 bis unter 70 Jahren;72596
+A00-U85: Insgesamt;von 70 bis unter 75 Jahren;92160
+A00-U85: Insgesamt;von 75 bis unter 80 Jahren;106720
+A00-U85: Insgesamt;von 80 bis unter 85 Jahren;165423
+A00-U85: Insgesamt;von 85 bis unter 90 Jahren;230146
+A00-U85: Insgesamt;über 90 Jahre;210484
+A00-U85: Insgesamt;Insgesamt;1006588
 I21: Akuter Myokardinfarkt;unter 1 Jahr;0
 I21: Akuter Myokardinfarkt;von 1 bis unter 5 Jahren;0
 I21: Akuter Myokardinfarkt;von 5 bis unter 10 Jahren;0

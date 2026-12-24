@@ -203,10 +203,18 @@ def test_risk_population_and_missing_age_class(tmp_path, monkeypatch):
         N.load_risk_weights()
 
 
-def test_committed_risk_weights_are_complete_and_rise_with_age():
+def test_committed_risk_weights_match_the_register():
     cfg = N.load_risk_weights()
     assert cfg["quelle"] and cfg["url"].startswith("https://") and cfg["ist_naeherung"]
-    assert np.all(np.diff(cfg["weights"]) > 0)
+    # children: rate above young adults is possible (infants), from 18 on it rises with age
+    assert np.all(cfg["weights"] > 0) and np.all(np.diff(cfg["weights"][1:]) > 0)
+    pop = np.array([cfg["einwohner_zensus"][c] for c in N.AGE_COLS], dtype=float)
+    cases = pop * cfg["weights"] / 100_000
+    register = cfg["varianten"]["register"]["register"]
+    assert cases.sum() / pop.sum() * 100_000 == pytest.approx(register["je_100000"], rel=1e-3)
+    assert cases[0] / cases.sum() == pytest.approx(register["unter_18"], rel=1e-3)
+    # 65 and older contains everybody from 70 on
+    assert cases[-1] / cases.sum() > 1 - register["unter_70"]
 
 
 def test_recommendations_with_risk_prefer_older_cells():

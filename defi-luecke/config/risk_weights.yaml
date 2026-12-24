@@ -1,17 +1,18 @@
 # Automatisch erzeugt von scripts/build_risk_weights.py am 24.12.2026.
-# „klassen“ sind die Gewichte je Zensus-Altersklasse. Liegen Inzidenzen zum
-# Herzstillstand nach Alter vor (z. B. Deutsches Reanimationsregister), hier eintragen
-# und Quelle, Fundstelle und Hinweise anpassen.
-quelle: Statistisches Bundesamt (Destatis), Statistischer Bericht „Todesursachen in Deutschland 2025“,
-  erschienen am 09.10.2026
-url: https://www.destatis.de/DE/Themen/Gesellschaft-Umwelt/Gesundheit/Todesursachen/Publikationen/Downloads-Todesursachen/statistischer-bericht-todesursachen-2120400257005.html
-fundstelle: 'Tabelle 23211-b11, Zeile „I21: Akuter Myokardinfarkt“'
-lizenz: Vervielfältigung und Verbreitung mit Quellenangabe gestattet
+# „klassen“ sind die verwendeten Gewichte je Zensus-Altersklasse (Fälle je 100.000 und Jahr).
+quelle: Deutsches Reanimationsregister, Öffentlicher Jahresbericht 2025 (Fischer et al. 2026); Statistisches
+  Bundesamt (Destatis), „Todesursachen in Deutschland 2025“
+url: https://www.reanimationsregister.de/berichte.html
+url_sterbefaelle: https://www.destatis.de/DE/Themen/Gesellschaft-Umwelt/Gesundheit/Todesursachen/Publikationen/Downloads-Todesursachen/statistischer-bericht-todesursachen-2120400257005.html
+fundstelle: 'Jahresbericht S. 6 und 7; Destatis Tabelle 23211-b11, Zeile „A00-U85: Insgesamt“'
+lizenz: 'Destatis: Vervielfältigung und Verbreitung mit Quellenangabe gestattet'
+einheit: Reanimationen außerhalb des Krankenhauses pro Jahr
 ist_naeherung: true
-hinweise: 'Näherung: Sterbefälle an akutem Herzinfarkt je 100.000 Einwohner der Altersklasse stehen stellvertretend
-  für das Risiko eines Herzstillstands. Zahlen zum Herzstillstand nach Alter (Deutsches Reanimationsregister)
-  liegen uns nicht vor. Sterbefälle 2025, Einwohner je Altersklasse aus dem Zensus 2022; die amtliche
-  Gruppe 15–19 Jahre ist zu 3/5 und 2/5 auf „unter 18“ und „18–29“ verteilt.'
+hinweise: 'Näherung: 71,6 Reanimationen je 100.000 Einwohner und Jahr, davon 1,4 % unter 18 und 45 % unter
+  70 Jahre (Reanimationsregister 2025). Zwischen 18 und 69 Jahren verteilt nach allen Sterbefällen 2025,
+  weil der Bericht keine feineren Anteile nennt. Nur das Alter zählt, nicht Geschlecht, Vorerkrankungen
+  oder Aufenthaltsort. Einwohner je Altersklasse aus dem Zensus 2022; die amtliche Gruppe 15–19 Jahre
+  ist zu 3/5 und 2/5 auf „unter 18“ und „18–29“ verteilt.'
 zensus_datei: Alter_in_5_Altersklassen.zip
 einwohner_zensus:
   Unter18: 13811360
@@ -19,14 +20,27 @@ einwohner_zensus:
   a30bis49: 20852646
   a50bis64: 18973344
   a65undaelter: 18389990
-variante: I21
+variante: register
 klassen:
-  Unter18: 0.016
-  a18bis29: 0.185
-  a30bis49: 3.453
-  a50bis64: 28.371
-  a65undaelter: 181.68
+  Unter18: 6.003
+  a18bis29: 4.371
+  a30bis49: 13.592
+  a50bis64: 68.78
+  a65undaelter: 228.606
 varianten:
+  register:
+    name: Reanimationen, an das Deutsche Reanimationsregister angepasst
+    register:
+      je_100000: 71.6
+      unter_18: 0.014
+      unter_70: 0.45
+      ueber_80: 0.321
+    je_100000:
+      Unter18: 6.003
+      a18bis29: 4.371
+      a30bis49: 13.592
+      a50bis64: 68.78
+      a65undaelter: 228.606
   I21:
     name: 'I21: Akuter Myokardinfarkt'
     sterbefaelle:

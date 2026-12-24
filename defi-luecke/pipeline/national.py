@@ -14,7 +14,7 @@ Commands::
 
 Scenarios: ``all`` / ``night_strict`` / ``night_optimistic`` as in the district analysis (sources
 with ``count_in_coverage``), ``all_sources``: every public site of every source (also unchecked web
-finds), ``risk``: AEDs as in ``all``, but every cell weighted by its expected heart attacks
+finds), ``risk``: AEDs as in ``all``, but every cell weighted by its expected cardiac arrests
 (``config/risk_weights.yaml``) instead of its inhabitants.
 
 ``build`` also keeps all distances in ``data/interim/de/result.npz`` and the merged AEDs in

@@ -162,4 +162,11 @@ unterdrückt; `python -m pipeline.national prepare-age` füllt solche Zellen mit
 `data/raw/sources/todesursachen_2025_auszug.csv`. Daraus erzeugt `scripts/build_risk_weights.py` die
 Gewichte in `config/risk_weights.yaml`. Verbreitung mit Quellenangabe gestattet.
 
+**Reanimationen nach Alter:** Fischer, M. et al. (2026): Öffentlicher Jahresbericht 2025 des Deutschen
+Reanimationsregisters: Außerklinische Reanimation 2025, https://www.reanimationsregister.de/berichte.html
+(gelesen am 24.12.2026 als PDF über
+https://www.laienreanimationkannjeder.de/2026/08/18/oeffentlicher-jahresbericht-2025-vom-deutschen-reanimationsregister/).
+Verwendet: S. 6 (71,6 Reanimationen je 100.000 Einwohner und Jahr) und S. 7 (1,4 % unter 18 Jahre, „knapp über
+45 %“ unter 70 Jahre, 32,1 % über 80 Jahre). Das PDF liegt nicht im Repository.
+
 **Hinweise ohne Standort:** `config/hinweise.yaml`, jeder Eintrag mit Quellen-URL.
