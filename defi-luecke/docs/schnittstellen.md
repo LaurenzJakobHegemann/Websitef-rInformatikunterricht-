@@ -80,3 +80,29 @@ AED-Zählung je Gebiet: AEDs des Szenarios, die im Gebietspolygon liegen.
 
 `variant` ∈ `A`, `B`. `scope` ∈ `district` oder `municipality`. Spalten: `scope_id`, `radius_m`, `scenario`, `rank` (k), `x`, `y` (EPSG:3035), `lon`, `lat`, `label` (Name des POI bzw. der Gemeinde), `added_population`, `cumulative_covered`, `cumulative_rate`.
 Standardlauf: Szenario `all`, alle Radien.
+
+---
+
+## Deutschlandkarte: Zwischendateien in `data/interim/de/` (nicht im Repository)
+
+Erzeugt von `pipeline/national.py`. `cells.npz` und `result.npz` haben dieselbe Zeilenreihenfolge (3.088.037 bewohnte Zellen).
+
+| Datei | Inhalt |
+|---|---|
+| `cells.npz` | `x`, `y` (Zellmittelpunkt, EPSG:3035), `pop`, `gem` (Index in `gem_ags`), `gem_ags` |
+| `age.npz` | `shares` (Anteile der fünf Altersklassen je Zelle), `known` (Angaben vorhanden), `cols` |
+| `result.npz` | effektive Entfernung in m je Szenario (`d_all`, `d_night_strict`, `d_night_optimistic`, `d_all_sources`) und nur mit OSM (`d_osm_only`), `risk` (erwartete Fälle pro Jahr), `krs`, `lan`, `krs_ags`, `lan_ags` |
+| `aeds.csv` | alle zusammengeführten AEDs: Quelle (`source_key`), Tags, `access_class`, `is_public`, `in_coverage`, `x`, `y`, `gem_ags` |
+
+## Deutschlandkarte: Dateien in `web/public/data/de/`
+
+| Datei | Inhalt |
+|---|---|
+| `meta.json` | Datenstände, Radien, Szenarien, Umwegfaktor, `totals` (Deutschland), `sources` (Quelle, Stand, Einträge, davon neu, Lizenz, `count_in_coverage` = `true`, `false` oder `"verified"`), `risk` (Gewichte mit Quelle), `cells`, `hints` |
+| `laender.geojson`, `kreise.geojson`, `gemeinden/<Land>.geojson` | Flächen mit Kennzahlen: `pop`; `cov[Szenario]` = Abdeckung je Radius in der Reihenfolge von `radii_m`; `med[Szenario]` = Median der Entfernung; `aeds[Szenario]`; `per10k`. Kreise zusätzlich: `osm` (Geräte aus OpenStreetMap), `cases` (erwartete Herzinfarkt-Sterbefälle pro Jahr, Näherung), `hints` (Zahl der Hinweise), `recs` und `recs_risk` (zehn Vorschläge) |
+| `grid/<Land>.json` | 1-km-Raster mit bevölkerungsgewichtetem Median der Entfernung |
+| `zellen/<Kreis>.json` | alle bewohnten 100-m-Zellen des Kreises, kompakt codiert; Format in `pipeline/national_cells.py` |
+| `aeds.json` | AEDs mit Koordinaten, Zugang und Quelle |
+| `hinweise.json` | Geräte ohne genauen Standort: `ags`, `kreis`, `ort`, `was`, `anzahl`, `status`, `grund`, `quelle`, `geprueft`; zählen in keiner Kennzahl |
+| `auswertung.json` | Kennzahlen der Auswertung (`pipeline/auswertung.py`), Grundlage für `docs/auswertung.md` |
+

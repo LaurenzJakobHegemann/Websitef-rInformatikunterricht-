@@ -1,6 +1,8 @@
 # Defi-Lücke
 
-Defi-Lücke zeigt, wie gut die Bevölkerung einer Region mit öffentlich zugänglichen Defibrillatoren (AED) versorgt ist, und berechnet, an welchen Standorten ein zusätzliches Gerät den größten Zugewinn bringt. Das Projekt ist ein Jugend-forscht-Nebenprojekt.
+<img src="web/public/brand/logo.svg" alt="Defi-Lücke" height="56">
+
+Defi-Lücke zeigt, wie gut die Bevölkerung mit öffentlich zugänglichen Defibrillatoren (AED) versorgt ist, und berechnet, an welchen Standorten ein zusätzliches Gerät den größten Zugewinn bringt: auf 100 m genau für ganz Deutschland und mit einer Detailanalyse für den Landkreis Bernkastel-Wittlich. Das Projekt entsteht für Jugend forscht 2027.
 
 **Kein Notfall-Tool. Im Notfall die 112 wählen.** Die Karte zeigt keine Echtzeitdaten und keine Funktionsbereitschaft der Geräte.
 
@@ -8,10 +10,12 @@ Zielgruppe: Gemeinden, Vereine, Sponsoren, Rettungsdienste.
 
 ## Projektstand
 
-Pilotregion A (Landkreis Bernkastel-Wittlich): **M0 bis M5 umgesetzt, M6 offen.** Pilotregion B ist noch nicht festgelegt.
+Pilotregion A (Landkreis Bernkastel-Wittlich): **M0 bis M5 umgesetzt.** Aus M6 ist die Deutschlandkarte dazugekommen (24.12.2026). Die Erhebung vor Ort steht noch aus. Pilotregion B ist noch nicht festgelegt.
+
+Ergebnisse und offene Probleme: [docs/auswertung.md](docs/auswertung.md)
 
 - M0 Setup, M1 Daten, M2 Abdeckung, M3 Optimierer, M4 Web-App, M5 Validierung und Grafiken: umgesetzt
-- M6 Ausbau (Fußweg im Wegenetz, exaktes Optimierungsverfahren, Pilotregion B, ganz Rheinland-Pfalz): offen, einzeln freizugeben
+- M6 Ausbau: bundesweite Auswertung umgesetzt; Fußweg im Wegenetz, exaktes Optimierungsverfahren und Pilotregion B offen, einzeln freizugeben
 
 ## Schnellstart
 
@@ -25,13 +29,7 @@ source .venv/bin/activate
 python -m pipeline.cli run --region bernkastel-wittlich
 ```
 
-**Hinweis zu OSM-Daten:** Die Overpass API war aus der Cloud-Umgebung nicht erreichbar. Bricht `fetch` mit Exit-Code 4 ab, gehen Sie so vor:
-
-1. Die Abfrage aus `data/raw/overpass_query_aed_bernkastel-wittlich.overpassql` in [overpass-turbo](https://overpass-turbo.eu) ausführen und als GeoJSON exportieren.
-2. Die Datei unverändert als `data/raw/osm_aed_<region>_<YYYY-MM-DD>.geojson` speichern (Datum = Abruftag).
-3. `python -m pipeline.cli fetch --region bernkastel-wittlich` erneut starten.
-
-Die ausführliche Anleitung steht in `data/raw/SOURCES.md`. Zensus und VG250 lädt die Pipeline selbst herunter.
+**AED-Daten:** Der Snapshot vom 24.12.2026 liegt im Repository. Für einen neuen Stand: `python -m pipeline.national update-sources`, dann `python scripts/osm_kreis_schnitt.py --region bernkastel-wittlich` und `osm.snapshot_date` in `config/params.yaml` anpassen. Zensus und VG250 lädt die Pipeline selbst herunter. Alternativen und Details stehen in `data/raw/SOURCES.md`.
 
 Einzelschritte:
 
@@ -61,7 +59,7 @@ npm run build     # Typprüfung und statischer Build nach web/dist/
 
 Die einzige externe Anfrage sind die Kartenkacheln von `tile.openstreetmap.org`. Es gibt keine Cookies, Tracker oder externen Schriftarten.
 
-## Deutschlandkarte (`web/deutschland.html`)
+## Deutschlandkarte (`web/index.html`, Startseite)
 
 Dasselbe Modell wie die Kreisanalyse, für alle 10.949 Gemeinden, 400 Kreise und 16 Länder. Eingangsdaten sind:
 - das Zensus-Gitter (3,09 Mio. bewohnte Zellen),
@@ -72,7 +70,9 @@ Dasselbe Modell wie die Kreisanalyse, für alle 10.949 Gemeinden, 400 Kreise und
 python -m pipeline.aed_sources list             # Quellen und vorhandene Snapshots
 python -m pipeline.national update-sources      # neue Snapshots aller Quellen laden (z. B. monatlich)
 python -m pipeline.national prepare             # Zellen -> Gemeinden (einmalig, ca. 1 min)
-python -m pipeline.national build               # Abstände, Kennzahlen, Raster, Export (ca. 1 min)
+python -m pipeline.national prepare-age         # Altersklassen je Zelle (einmalig, ca. 1 min)
+python -m pipeline.national build               # Abstände, Kennzahlen, Raster, Export (ca. 1,5 min)
+python -m pipeline.auswertung                   # Auswertung für die schriftliche Arbeit
 ```
 
 - Jede Quelle wird einmal als datierter Snapshot unter `data/raw/sources/<quelle>/` gespeichert.
@@ -84,7 +84,9 @@ Eine neue Quelle bekommt eine eigene Datei `config/sources.d/<name>.yaml`:
 - Pflichtangaben: URL, Format, Feldzuordnung, Lizenz.
 - Prüfen mit `python -m pipeline.aed_sources update <name>`.
 
-Die App lädt die Daten nur bei Bedarf: Länder und Kreise sofort, Gemeinden und das 1-km-Raster erst beim Hineinzoomen und nur für das sichtbare Bundesland. „Mein Standort“ zoomt auf die eigene Position und zeigt die Kennzahlen der Gemeinde und die nächsten Defis. Der Standort verlässt dabei den Browser nicht.
+Zusätzliche Altersdaten für die Ansicht „Herzrisiko“: `Alter_in_5_Altersklassen.zip` von https://www.destatis.de/static/DE/zensus/gitterdaten/ nach `data/raw/zensus_alter/` legen. Die Gewichte erzeugt `scripts/build_risk_weights.py`.
+
+Die App lädt die Daten nur bei Bedarf: Länder und Kreise sofort, Gemeinden, 1-km-Raster und 100-m-Felder erst beim Hineinzoomen und nur für das sichtbare Gebiet. „Mein Standort“ zoomt auf die eigene Position und zeigt die Kennzahlen der Gemeinde und die nächsten Defis. Der Standort verlässt dabei den Browser nicht.
 
 ## Ergebnisse
 
@@ -110,7 +112,10 @@ Die Methodik und die Grenzen stehen in `docs/methodik.md`. Die Datenverträge zw
 ## Dokumentation
 
 - [SPEC.md](SPEC.md): Ziel, Forschungsfragen, Datenquellen, Meilensteine
-- [docs/methodik.md](docs/methodik.md): Methodik, Ergebnisse und Grenzen
+- [docs/auswertung.md](docs/auswertung.md): Ergebnisse, Unsicherheiten und Problemliste
+- [docs/methodik.md](docs/methodik.md): Methodik und Grenzen
+- [docs/langfassung.md](docs/langfassung.md): schriftliche Arbeit (Entwurf)
+- [docs/design/README.md](docs/design/README.md): Gestaltungsregeln, Logo, Farben, Kartensprache
 - [docs/schnittstellen.md](docs/schnittstellen.md): Datenverträge zwischen den Pipeline-Schritten
 - [docs/entscheidungen.md](docs/entscheidungen.md): Entscheidungen mit Begründung und Status
 - [docs/ki-protokoll.md](docs/ki-protokoll.md): KI-Unterstützung im Projekt

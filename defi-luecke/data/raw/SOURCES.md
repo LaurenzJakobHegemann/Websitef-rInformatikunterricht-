@@ -1,6 +1,6 @@
 # Datenquellen (Rohdaten)
 
-Dieses Dokument beschreibt alle Rohdaten, die die Pipeline für die Pilotregion verwendet. Die Angaben sind am 15.11.2026 gegen die tatsächlichen Dateien geprüft (siehe auch `docs/schnittstellen.md`).
+Dieses Dokument beschreibt die Rohdaten der Kreisanalyse und der Deutschlandkarte. Die Abschnitte 1 bis 4 sind am 15.11.2026 gegen die tatsächlichen Dateien geprüft (siehe auch `docs/schnittstellen.md`), Abschnitt 5 am 24.12.2026.
 
 **Hinweis:** Zensus- und VG250-Dateien liegen nicht im Repository (per `.gitignore` ausgeschlossen, groß und jederzeit neu ladbar). Versioniert sind diese Datei, die OSM-Snapshots (`osm_*.json`, `osm_*.geojson`) und die Overpass-Abfragen (`overpass_query_*.overpassql`), weil ein OSM-Stand nicht identisch neu abrufbar ist (siehe `docs/entscheidungen.md`). Der Befehl `python -m pipeline.cli fetch --region bernkastel-wittlich` lädt ZIP-Dateien selbst herunter, wenn sie fehlen (vorhandene werden nicht erneut geladen). Scheitert ein Download, bricht die Pipeline mit einer Anleitung ab (SPEC, Abschnitt 0); der manuelle Schritt steht jeweils unten.
 
@@ -138,7 +138,28 @@ Diefenbach“ liegt laut Koordinate in der Gemeinde Willwerscheid; vor Ort prüf
 **Lizenz:** nicht eindeutig ausgewiesen (`license_status: review`). Vor einer öffentlichen
 Veröffentlichung klären (z. B. bei der VG nachfragen).
 
-**Einbindung:** Die Pipeline liest die Datei selbst (`pipeline/extra_sources.py`). Die Punkte erscheinen
-in der App als eigene Ebene „Weitere Quellen“, zählen aber wegen `count_in_coverage: false` nicht in
-Abdeckung und Optimierung. Mitgezählt läge die Abdeckung bei 300 m (tagsüber) im Kreis bei 12,3 %
-statt 9,9 %, in der VG Traben-Trarbach bei 23,6 % statt 7,8 %.
+**Einbindung:** Die Pipeline liest die Datei selbst (`pipeline/extra_sources.py`). Seit dem 24.12.2026
+zählen die Punkte in Abdeckung und Optimierung mit (`count_in_coverage: true`). Im OSM-Stand vom
+24.12.2026 stehen inzwischen 8 der 16 Geräte (vorher 4), 8 kommen aus der Liste dazu.
+
+---
+
+## 5. Zusätzliche Daten der Deutschlandkarte (Stand 24.12.2026)
+
+**AED-Standorte bundesweit:** Export `https://openaedmap.org/api/v1/countries/DE.geojson` (OSM-Daten,
+ODbL) und amtliche Listen. Jede Quelle hat einen Eintrag in `config/sources.yaml` oder
+`config/sources.d/` und datierte Snapshots unter `data/raw/sources/<quelle>/`. Übersicht:
+`docs/quellen_deutschland.md`. Der Ausschnitt `osm_aed_bernkastel-wittlich_2026-12-24.geojson` für die
+Kreisanalyse entsteht daraus mit `scripts/osm_kreis_schnitt.py`.
+
+**Altersklassen je 100-m-Zelle:** Zensus 2022, `Alter_in_5_Altersklassen.zip`, abgelegt unter
+`data/raw/zensus_alter/` (nicht im Repository). Spalten `Unter18`, `a18bis29`, `a30bis49`, `a50bis64`,
+`a65undaelter`. Lizenz dl-de/by-2-0. Kleine Werte sind wie bei der Einwohnerzahl verändert oder
+unterdrückt; `python -m pipeline.national prepare-age` füllt solche Zellen mit dem Schnitt der Gemeinde.
+
+**Todesursachen nach Alter:** Destatis, Statistischer Bericht „Todesursachen in Deutschland 2025“
+(erschienen am 09.10.2026), Tabelle 23211-b11. Verwendete Zeilen als Auszug:
+`data/raw/sources/todesursachen_2025_auszug.csv`. Daraus erzeugt `scripts/build_risk_weights.py` die
+Gewichte in `config/risk_weights.yaml`. Verbreitung mit Quellenangabe gestattet.
+
+**Hinweise ohne Standort:** `config/hinweise.yaml`, jeder Eintrag mit Quellen-URL.
