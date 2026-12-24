@@ -1,0 +1,14 @@
+schwerin:
+  name: "Landeshauptstadt Schwerin – AED (Feuerwehr)"
+  kind: official
+  # WFS ohne GetFeature; Abfrage über WMS GetFeatureInfo: scripts/convert_schwerin.py
+  convert: "scripts/convert_schwerin.py"   # schreibt data/raw/sources/schwerin/schwerin_<Datum>.geojson
+  source_url_original: "https://geoportal.kreis-lup.de/ows/masterportal/feuerwehr-sn?service=WMS&version=1.3.0&request=GetCapabilities"
+  page: "https://data.europa.eu/data/datasets/f7b52468-5e74-4bce-88ae-c0da7d0f136d"
+  format: geojson
+  parser: geojson
+  fields: {location: [Anbieter, Strasse], description: Standort, id: lfd}
+  license: "Datenlizenz Deutschland - Namensnennung - 2.0"
+  attribution: "Landeshauptstadt Schwerin, dl-de/by-2-0"
+  area: "Schwerin"
+  count_in_coverage: false

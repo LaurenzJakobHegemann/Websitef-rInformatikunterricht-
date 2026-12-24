@@ -1,0 +1,14 @@
+rvr_defi:
+  name: "Regionalverband Ruhr – POI Rettungswesen (Defibrillatoren)"
+  kind: official
+  # Nur Kategorie "Defibrillatoren": scripts/convert_rvr_defi.py
+  convert: "scripts/convert_rvr_defi.py"   # schreibt data/raw/sources/rvr_defi/rvr_defi_<Datum>.geojson
+  source_url_original: "https://geodaten.metropoleruhr.de/poi/poi?service=WFS&version=2.0.0&request=GetFeature&typeNames=ms:poi_einfach"
+  page: "https://data.europa.eu/data/datasets/80991159-e49d-4453-b5b8-1bb126b54ff7"
+  format: geojson
+  parser: geojson
+  fields: {location: [name, strasse, hausnummer, ort], description: beschreibung, operator: institution, check_date: fachinfodatum, id: poi_id}
+  license: "Datenlizenz Deutschland - Namensnennung - Version 2.0"
+  attribution: "Quelle: © Regionalverband Ruhr, dl-de/by-2-0"
+  area: "Ruhrgebiet"
+  count_in_coverage: false

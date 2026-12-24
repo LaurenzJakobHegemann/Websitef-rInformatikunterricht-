@@ -61,6 +61,31 @@ npm run build     # Typprüfung und statischer Build nach web/dist/
 
 Die einzige externe Anfrage sind die Kartenkacheln von `tile.openstreetmap.org`. Es gibt keine Cookies, Tracker oder externen Schriftarten.
 
+## Deutschlandkarte (`web/deutschland.html`)
+
+Dasselbe Modell wie die Kreisanalyse, für alle 10.949 Gemeinden, 400 Kreise und 16 Länder. Eingangsdaten sind:
+- das Zensus-Gitter (3,09 Mio. bewohnte Zellen),
+- die Gemeindegrenzen aus VG250,
+- alle AED-Quellen aus `config/sources.yaml` und `config/sources.d/`, dokumentiert in [`docs/quellen_deutschland.md`](docs/quellen_deutschland.md).
+
+```bash
+python -m pipeline.aed_sources list             # Quellen und vorhandene Snapshots
+python -m pipeline.national update-sources      # neue Snapshots aller Quellen laden (z. B. monatlich)
+python -m pipeline.national prepare             # Zellen -> Gemeinden (einmalig, ca. 1 min)
+python -m pipeline.national build               # Abstände, Kennzahlen, Raster, Export (ca. 1 min)
+```
+
+- Jede Quelle wird einmal als datierter Snapshot unter `data/raw/sources/<quelle>/` gespeichert.
+- Alle Berechnungen lesen nur diese Snapshots.
+- Ein Update legt einen neuen Snapshot daneben; alte bleiben erhalten, damit Ergebnisse reproduzierbar bleiben.
+- `snapshot_date:` in der Quell-Konfiguration friert einen Stand ein.
+
+Eine neue Quelle bekommt eine eigene Datei `config/sources.d/<name>.yaml`:
+- Pflichtangaben: URL, Format, Feldzuordnung, Lizenz.
+- Prüfen mit `python -m pipeline.aed_sources update <name>`.
+
+Die App lädt die Daten nur bei Bedarf: Länder und Kreise sofort, Gemeinden und das 1-km-Raster erst beim Hineinzoomen und nur für das sichtbare Bundesland. „Mein Standort“ zoomt auf die eigene Position und zeigt die Kennzahlen der Gemeinde und die nächsten Defis. Der Standort verlässt dabei den Browser nicht.
+
 ## Ergebnisse
 
 | Pfad | Inhalt |

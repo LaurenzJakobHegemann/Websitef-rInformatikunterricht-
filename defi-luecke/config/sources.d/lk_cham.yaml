@@ -1,0 +1,12 @@
+lk_cham:
+  name: "Landkreis Cham – Defibrillatoren"
+  kind: official
+  url: "https://gis.landkreis-cham.de/arcgis/rest/services/opendata/opendata_gesundheit_pflege/FeatureServer/10/query?where=1%3D1&outFields=*&outSR=4326&f=geojson"
+  page: "https://data-lra-cha.opendata.arcgis.com/datasets/ab5170ff44874f2b9305021ef9afa4b3_10"
+  format: geojson
+  parser: geojson
+  fields: {location: NAM, description: [BEM, LAG], id: OBJECTID}
+  license: "CC BY 4.0"
+  attribution: "Landkreis Cham, CC BY 4.0"
+  area: "Landkreis Cham"
+  count_in_coverage: false

@@ -2,7 +2,8 @@
 <html lang="de">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta
       name="description"
@@ -13,12 +14,13 @@
   <body>
     <a class="skip" href="#main">Zum Inhalt springen</a>
     <div class="banner" role="note">
-      <strong>Kein Notfall-Tool – im Notfall 112 anrufen.</strong>
+      <strong>Kein Notfall-Tool – im Notfall <a href="tel:112">112</a> anrufen.</strong>
     </div>
     <header class="site-header">
-      <h1>Defi-Lücke</h1>
+      <h1><span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M12 21s-8.5-5.2-8.5-11.4C3.5 6.5 5.8 4.5 8.4 4.5c1.6 0 2.9.8 3.6 2 .7-1.2 2-2 3.6-2 2.6 0 4.9 2 4.9 5.100C20.500 15.800 12 21 12 21z"/><path fill="var(--accent)" d="M13.200 7.500 9 13h2.700l-.9 4.200L15 11.600h-2.700z"/></svg></span>Defi-Lücke</h1>
       <nav aria-label="Hauptnavigation">
         <a href="#/" data-nav="map">Karte</a>
+        <a href="deutschland.html">Deutschlandkarte</a>
         <a href="#/melden" data-nav="melden">Fehlenden Defi melden</a>
         <a href="#/methodik" data-nav="methodik">Methodik und Grenzen</a>
       </nav>
@@ -29,6 +31,13 @@
       <section id="view-map" class="view" aria-label="Karte">
         <div id="data-error" class="notice notice-error" role="alert" hidden></div>
         <div class="layout">
+          <div class="panel" id="panel">
+            <button type="button" id="sheet-toggle" class="sheet-toggle" aria-expanded="false" aria-controls="panel-body">
+              <span class="grip" aria-hidden="true"></span>
+              <span id="sheet-label">Filter, Suche und Details</span>
+            </button>
+            <section class="kpis" id="kpis" aria-label="Kennzahlen für die gesamte Region" aria-live="polite"></section>
+            <div class="panel-body" id="panel-body">
           <div class="area-ctl" id="controls">
             <div class="row" id="region-row" hidden>
               <label for="sel-region">Region</label>
@@ -46,14 +55,6 @@
             </div>
           </div>
 
-          <div class="area-map">
-            <div
-              id="map"
-              role="region"
-              aria-label="Karte der AED-Versorgung. Mit Pfeiltasten verschieben, mit Plus und Minus zoomen. Alle Zahlen stehen auch in der Gemeindetabelle unter der Karte."
-            ></div>
-          </div>
-
           <div class="area-side" id="side">
             <p class="aed-stat" id="aed-stat" aria-live="polite"></p>
 
@@ -62,7 +63,7 @@
               <label class="chk"><input type="checkbox" id="chk-aeds" checked />
                 <span class="sym sym-aed" aria-hidden="true"></span> AED-Standorte (OpenStreetMap)</label>
               <label class="chk" id="ext-row" hidden><input type="checkbox" id="chk-ext" checked />
-                <span class="sym sym-ext" aria-hidden="true"></span> Weitere Quellen (<span id="ext-count">0</span>)</label>
+                <span class="sym sym-ext" aria-hidden="true"></span> <span>Weitere Quellen (<span id="ext-count">0</span>)</span></label>
               <label class="chk"><input type="checkbox" id="chk-gaps" />
                 <span class="sym sym-gap" aria-hidden="true"></span> Lücken (bewohnte, nicht abgedeckte Zellen)</label>
               <label class="chk"><input type="checkbox" id="chk-rec" />
@@ -118,6 +119,17 @@
               </div>
             </details>
           </div>
+            </div>
+          </div>
+
+          <div class="area-map">
+            <div
+              id="map"
+              role="region"
+              aria-label="Karte der AED-Versorgung. Mit Pfeiltasten verschieben, mit Plus und Minus zoomen. Alle Zahlen stehen auch in der Gemeindetabelle im Seitenbereich."
+            ></div>
+          </div>
+
         </div>
       </section>
 

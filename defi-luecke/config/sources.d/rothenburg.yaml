@@ -1,0 +1,12 @@
+rothenburg:
+  name: "Stadt Rothenburg ob der Tauber – Defibrillatoren"
+  kind: official
+  url: "https://opendata.rothenburg-tourismus.de/defibrillatoren.geojson"
+  page: "https://data.europa.eu/data/datasets/skg-venus-defibrillatoren"
+  format: geojson
+  parser: geojson
+  fields: {location: [name, street], opening_hours: opening_hours, description: short_description, check_date: updated_at, id: id}
+  license: "CC0 1.0"
+  attribution: "Stadt Rothenburg ob der Tauber, CC0 1.0"
+  area: "Rothenburg ob der Tauber"
+  count_in_coverage: false

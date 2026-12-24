@@ -84,9 +84,17 @@ legendControl.addTo(map);
 function renderLegend(): void {
   const el = document.getElementById('legend');
   if (!el) return;
-  el.replaceChildren(
-    h('div', { class: 'legend-title' }, `Abdeckung (Radius ${fmtInt(state.radius)} m, ${scenarioShort(state.scenario)})`),
+  const open = el.classList.contains('open');
+  const toggle = h(
+    'button',
+    { type: 'button', class: 'legend-title', 'aria-expanded': String(open) },
+    `Abdeckung (Radius ${fmtInt(state.radius)} m, ${scenarioShort(state.scenario)})`,
+    h('span', { class: 'legend-info', 'aria-hidden': 'true' }, 'i'),
   );
+  toggle.addEventListener('click', () => {
+    toggle.setAttribute('aria-expanded', String(el.classList.toggle('open')));
+  });
+  el.replaceChildren(toggle);
   const bar = h('div', { class: 'legend-bar', role: 'list' });
   SCALE.forEach((color, i) => {
     const lo = i === 0 ? 0 : classes.breaks[i - 1];
@@ -198,6 +206,26 @@ function renderAedStat(): void {
       ),
     );
   }
+}
+
+/** Headline tiles for the whole region; values come unchanged from meta.json / metrics.json. */
+function renderKpis(): void {
+  const el = $('kpis');
+  const data = state.data;
+  if (!data) {
+    el.replaceChildren();
+    return;
+  }
+  const m = metricFor('district', data.meta.district_id);
+  const s = data.meta.aed_stats;
+  const tile = (value: string, label: string) =>
+    h('div', { class: 'kpi' }, h('span', { class: 'kpi-value' }, value), h('span', { class: 'kpi-label' }, label));
+  el.replaceChildren(
+    tile(fmtPct(m?.coverage_rate), `Einwohner mit AED in ${fmtInt(state.radius)} m`),
+    tile(fmtMeters(m?.mean_distance_m), 'Ø Distanz zum nächsten AED'),
+    tile(fmtInt(s?.public_in_region), 'öffentliche AEDs (OSM)'),
+    tile(fmtPct(s?.share_access_unknown), 'davon Zugangszeit unbekannt'),
+  );
 }
 
 function styleFor(feature: GeoJSON.Feature | undefined): L.PathOptions {
@@ -537,6 +565,54 @@ function selectMunicipality(ags: string | null, zoom = true): void {
     }
   }
   renderProfile();
+  updateSheetLabel();
+}
+
+// ------------------------------------------------- layout (mobile bottom sheet)
+const isNarrow = (): boolean => window.matchMedia('(max-width: 767.98px)').matches;
+const sheetOpen = (): boolean => $('panel').classList.contains('open');
+
+function updateSheetLabel(): void {
+  const name = state.selected ? state.data?.metrics.levels.municipality[state.selected]?.name : null;
+  $('sheet-label').textContent = sheetOpen()
+    ? 'Karte vergrößern'
+    : name
+      ? `Steckbrief: ${name}`
+      : 'Filter, Suche und Details';
+}
+
+function setSheet(open: boolean): void {
+  $('panel').classList.toggle('open', open);
+  $('sheet-toggle').setAttribute('aria-expanded', String(open));
+  if (!open) $('panel').scrollTop = 0;
+  updateSheetLabel();
+}
+
+function setupLayout(): void {
+  $('sheet-toggle').addEventListener('click', () => {
+    setSheet(!sheetOpen());
+    if (sheetOpen() && state.selected) $('profile').scrollIntoView({ block: 'start' });
+  });
+  // Buttons that move the map close the sheet so the target is visible.
+  $('side').addEventListener('click', (e) => {
+    const t = (e.target as HTMLElement).closest('button');
+    if (!t || !isNarrow()) return;
+    const showsOnMap = t.closest('.near-links, .recs ol, #muni-table') !== null;
+    const startsPicking = t.id === 'btn-near-pick' && t.getAttribute('aria-pressed') === 'true';
+    if (showsOnMap || startsPicking) {
+      setSheet(false);
+      window.scrollTo(0, 0);
+    }
+  });
+  // The map fills whatever is left below banner and header, and follows size changes.
+  const setTop = () =>
+    document.documentElement.style.setProperty(
+      '--top-h',
+      `${document.querySelector<HTMLElement>('.site-header')!.getBoundingClientRect().bottom + window.scrollY}px`,
+    );
+  setTop();
+  window.addEventListener('resize', setTop);
+  new ResizeObserver(() => map.invalidateSize()).observe($('map'));
 }
 
 // ------------------------------------------------------------- table
@@ -638,6 +714,7 @@ function setupSearch(): void {
 function refreshAll(): void {
   refreshChoropleth();
   refreshAeds();
+  renderKpis();
   renderTable();
   renderProfile();
   void refreshGaps();
@@ -732,6 +809,7 @@ async function openRegion(key: string): Promise<void> {
     const data = await loadRegion(key);
     state.data = data;
     state.selected = null;
+    updateSheetLabel();
     fillControls(data);
     fillStaticPages(data);
     buildMunicipalities();
@@ -777,6 +855,11 @@ function bindControls(): void {
     refreshRecs();
   });
   setupSearch();
+  setupLayout();
+  // Registered before setupNearby: isPicking() is still true when this handler runs.
+  map.on('click', () => {
+    if (nearby?.isPicking() && isNarrow()) setSheet(true);
+  });
   nearby = setupNearby({
     map,
     getAeds: () => aedMarkers,

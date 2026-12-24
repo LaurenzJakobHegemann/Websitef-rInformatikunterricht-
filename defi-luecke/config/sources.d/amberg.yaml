@@ -1,0 +1,14 @@
+amberg:
+  name: "Stadt Amberg – Defibrillatoren"
+  kind: official
+  url: "https://amberg.de/fileadmin/opendata/defibrillatoren.csv"
+  page: "https://data.europa.eu/data/datasets/https-open-bydata-de-api-hub-repo-datasets-defibrillator-standorte-stadt-amberg"
+  format: csv
+  parser: csv
+  sep: ","
+  encoding: "utf-8-sig"
+  fields: {lat: Latitude, lon: Longitude, location: name, description: description}
+  license: "CC BY 3.0 DE"
+  attribution: "Stadt Amberg, CC BY 3.0 DE"
+  area: "Amberg / Amberg-Sulzbach"
+  count_in_coverage: false

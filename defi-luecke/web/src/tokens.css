@@ -1,0 +1,56 @@
+/* ---------- design tokens (shared with the Germany map page) ---------- */
+:root {
+  --bg: #f4f6f7;
+  --surface: #ffffff;
+  --surface-2: #eef1f3;
+  --text: #17212b;
+  --muted: #52606d;
+  --border: #d5dbe0;
+  --border-strong: #7b8794;
+  --accent: #0b6b4f;
+  --accent-hover: #08543e;
+  --accent-contrast: #ffffff;
+  --accent-soft: #e3f1ec;
+  --danger: #a8071a;
+  --danger-contrast: #ffffff;
+  --danger-soft: #fdecee;
+  --danger-text: #a8071a;
+  --warn-soft: #fff6e0;
+  --warn-border: #c98a0c;
+  --warn-text: #7a4300;
+  --focus: #e08600;
+  --radius-sm: 6px;
+  --radius: 12px;
+  --shadow: 0 1px 2px rgba(16, 24, 32, 0.06), 0 4px 14px rgba(16, 24, 32, 0.07);
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 20px;
+  --touch: 44px;
+  --sidebar-w: 390px;
+  --font: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1418;
+    --surface: #171e24;
+    --surface-2: #222b33;
+    --text: #e8edf1;
+    --muted: #a7b4bf;
+    --border: #2e3943;
+    --border-strong: #72818e;
+    --accent: #5cc9a3;
+    --accent-hover: #7fd8b8;
+    --accent-contrast: #06231a;
+    --accent-soft: #15332a;
+    --danger-soft: #3a171c;
+    --danger-text: #ff9aa4;
+    --warn-soft: #33280f;
+    --warn-text: #f3c56b;
+    --focus: #ffbf47;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+    color-scheme: dark;
+  }
+}
+

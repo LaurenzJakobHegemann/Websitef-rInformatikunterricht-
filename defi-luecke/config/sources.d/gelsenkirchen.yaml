@@ -1,0 +1,13 @@
+gelsenkirchen:
+  name: "Stadt Gelsenkirchen – Defibrillatoren"
+  kind: official
+  url: "https://maps.gelsenkirchen.de/geoserver/infrastrukturdatenbank/ogc/features/v1/collections/defibrillator/items?f=json&limit=10000"
+  page: "https://gelsenkirchen.opendata.ruhr/dataset/defibrillator-der-stadt-gelsenkirchen"
+  format: json
+  parser: geojson
+  fields: {location: [Name, Strasse], description: Internetbeschreibung, opening_hours: Info, id: ID}
+  # Lizenz an der Ressource (dl-de/zero-2-0); am Datensatz selbst ist keine eingetragen.
+  license: "Datenlizenz Deutschland – Zero – Version 2.0"
+  attribution: "Stadt Gelsenkirchen, dl-de/zero-2-0"
+  area: "Gelsenkirchen"
+  count_in_coverage: false

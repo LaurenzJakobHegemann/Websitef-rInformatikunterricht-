@@ -12,6 +12,8 @@ data/raw/*
 # Team-collected AED sites (pipeline/extra_sources.py)
 !data/raw/extra_aeds_*.csv
 !data/raw/external_aeds_*.geojson
+# Dated snapshots of all AED sources for the nationwide analysis (pipeline/aed_sources.py)
+!data/raw/sources/
 data/interim/*
 !data/interim/.gitkeep
 data/processed/*

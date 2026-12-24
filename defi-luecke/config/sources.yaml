@@ -1,0 +1,40 @@
+# AED data sources for the nationwide analysis (pipeline/aed_sources.py, pipeline/national.py).
+#
+# Every source is downloaded once into data/raw/sources/<key>/<key>_<YYYY-MM-DD>.<ext> and used
+# from there ("Snapshot"). `python -m pipeline.national update-sources` fetches new snapshots;
+# old ones stay so that every result stays reproducible.
+#
+# kind:
+#   osm       master record (OpenStreetMap). All other sources are compared with it.
+#   official  list published by an authority or operator; deduplicated against OSM (50 m).
+#   team      collected by the team (CSV/GeoJSON in data/raw, see SOURCES.md).
+# count_in_coverage: whether the sites count in the main scenarios. Non-OSM sites always count
+#   in the extra scenario "all_sources" ("alle Quellen"), which shows the effect of the data gap.
+# parser: openaedmap | geojson | csv  (csv/geojson fields are mapped below; nothing is guessed)
+
+dedupe_distance_m: 50
+
+sources:
+  osm_de:
+    name: "OpenStreetMap (über OpenAEDMap)"
+    kind: osm
+    url: "https://openaedmap.org/api/v1/countries/DE.geojson"
+    format: geojson
+    parser: openaedmap
+    license: "ODbL 1.0, © OpenStreetMap-Mitwirkende"
+    attribution: "© OpenStreetMap-Mitwirkende (ODbL), Export: OpenAEDMap"
+    area: "Deutschland"
+    count_in_coverage: true
+    gzip: true
+
+  vg_traben_trarbach:
+    name: "VG Traben-Trarbach – AED-Liste"
+    kind: official
+    # Prepared by the team on 2026-12-19 (scripts/build_external_aeds.mjs); not re-downloadable.
+    file: "data/raw/external_aeds_bernkastel-wittlich_2026-12-19.geojson"
+    format: geojson
+    parser: geojson
+    fields: {location: defibrillator_location, description: description, url: source_url}
+    license: "nicht eindeutig ausgewiesen (Prüfung offen)"
+    area: "VG Traben-Trarbach"
+    count_in_coverage: false

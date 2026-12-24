@@ -1,0 +1,14 @@
+oldenburg:
+  name: "Stadt Oldenburg – Standorte der Defibrillatoren"
+  kind: official
+  # CSV mit HTML in der Bemerkung, Server bricht oft ab: scripts/convert_oldenburg.py
+  convert: "scripts/convert_oldenburg.py"   # schreibt data/raw/sources/oldenburg/oldenburg_<Datum>.geojson
+  source_url_original: "https://opendata.oldenburg.de/sites/default/files/E0701_AEDs_2026_09_15_0.csv"
+  page: "https://opendata.oldenburg.de/dataset/standorte-der-defibrillatoren"
+  format: geojson
+  parser: geojson
+  fields: {location: [name, adresse], description: bemerkung, id: lfd}
+  license: "dl-de/by-2-0"
+  attribution: "Stadt Oldenburg, dl-de/by-2-0"
+  area: "Oldenburg"
+  count_in_coverage: false

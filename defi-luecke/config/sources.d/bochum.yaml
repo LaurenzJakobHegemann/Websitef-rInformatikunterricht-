@@ -1,0 +1,15 @@
+bochum:
+  name: "Stadt Bochum – Defibrillatoren"
+  kind: official
+  # CSV statt GeoJSON: die GeoJSON-Datei war am 2026-12-24 leer (features: []).
+  url: "https://gitlab.opencode.de/StadtBochum/open-data/gesundheit-defibrillatoren/-/raw/main/data/bochum_defibrillators.csv"
+  page: "https://bochum.opendata.ruhr/dataset/bochum-gesundheit-defibrillatoren"
+  format: csv
+  parser: csv
+  sep: ","
+  encoding: "utf-8-sig"
+  fields: {lat: latitude, lon: longitude, location: [STANDORT, ADRESSE], description: LAGEGEB, id: FID}
+  license: "Datenlizenz Deutschland Namensnennung 2.0"
+  attribution: "Stadt Bochum, dl-de/by-2-0"
+  area: "Bochum"
+  count_in_coverage: false

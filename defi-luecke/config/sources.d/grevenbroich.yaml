@@ -1,0 +1,13 @@
+grevenbroich:
+  name: "Stadt Grevenbroich – Defibrillatoren"
+  kind: official
+  url: "https://opendata.rhein-kreis-neuss.de/api/explore/v2.1/catalog/datasets/grevenbroich-defibrillatoren/exports/geojson"
+  page: "https://opendata.rhein-kreis-neuss.de/explore/dataset/grevenbroich-defibrillatoren/"
+  format: geojson
+  parser: geojson
+  # "zuganglichkeit" ist Freitext (kein OSM-opening_hours) und steht deshalb in description
+  fields: {location: standort, description: [standplatz, zuganglichkeit, strasse, ort], id: nr}
+  license: "Creative Commons CC Zero License (cc-zero)"
+  attribution: "Stadt Grevenbroich (cc-zero)"
+  area: "Grevenbroich"
+  count_in_coverage: false

@@ -1,0 +1,15 @@
+erlangen:
+  name: "Stadt Erlangen – Defibrillatoren in städtischen Gebäuden"
+  kind: official
+  url: "https://geodaten.erlangen.de/opendata/HEAL/defibrillatoren/defi_staedtische_gebaeude_25832.csv"
+  page: "https://data.europa.eu/data/datasets/defibrillatoren~~1"
+  format: csv
+  parser: csv
+  sep: ","
+  encoding: "utf-8-sig"
+  crs: "EPSG:25832"
+  fields: {x: x, y: y, location: [amt_dienststelle, adresse], description: [genauer_standort, anmerkungen], id: lfd}
+  license: "CC BY 4.0"
+  attribution: "Stadt Erlangen"
+  area: "Erlangen"
+  count_in_coverage: false

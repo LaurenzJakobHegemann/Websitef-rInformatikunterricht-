@@ -1,0 +1,768 @@
+// Defi-Lücke Deutschland: nationwide view of AED coverage (data from pipeline/national.py).
+// Levels: states → districts (zoomed out) → municipalities + 1 km distance grid (zoomed in).
+// Not an emergency tool: data are incomplete; in an emergency call 112 first.
+import 'leaflet/dist/leaflet.css';
+import './national.css';
+import L from 'leaflet';
+
+import { DATA_BASE, TILE_ATTRIBUTION, TILE_MAX_ZOOM, TILE_URL } from './config';
+import { haversineM } from './nearby';
+
+// ---------------------------------------------------------------- types
+
+type Scenario = 'all' | 'night_strict' | 'night_optimistic' | 'all_sources';
+interface AreaProps {
+  ags: string;
+  name: string;
+  type: string;
+  ewz: number;
+  pop: number;
+  cov: Record<string, (number | null)[]>;
+  med: Record<string, number | null>;
+  aeds: Record<string, number>;
+  per10k: number | null;
+  recs?: Rec[];
+}
+interface Rec {
+  rank: number;
+  lon: number;
+  lat: number;
+  label: string;
+  added: number;
+  rate: number;
+}
+interface SourceInfo {
+  key: string;
+  name: string;
+  kind: string;
+  snapshot: string | null;
+  n_raw: number;
+  n_after_dedupe: number;
+  n_already_known: number;
+  license: string | null;
+  attribution: string | null;
+  url: string | null;
+  area: string | null;
+  count_in_coverage: boolean;
+  error: string | null;
+  index: number;
+  in_germany: number;
+}
+interface Meta {
+  generated_at: string;
+  radii_m: number[];
+  scenarios: Scenario[];
+  grid_scenarios: Scenario[];
+  detour_factor: number;
+  census_date: string;
+  boundaries: string;
+  census_attribution: string;
+  recommendation: { radius_m: number; k: number; scenario: string };
+  totals: AreaProps & { cells: number };
+  laender: { ags: string; name: string }[];
+  sources: SourceInfo[];
+}
+type AedRow = [number, number, number, number, number, string | null, string | null, string | null, string | null, string | null, string | null];
+interface Grid {
+  scale: number;
+  size_m: number;
+  lon: number[];
+  lat: number[];
+  pop: number[];
+  [scenario: string]: number[] | number | string[];
+}
+type Geo = GeoJSON.FeatureCollection<GeoJSON.Polygon | GeoJSON.MultiPolygon, AreaProps>;
+
+// ---------------------------------------------------------------- labels
+
+const SCENARIO_LABEL: Record<Scenario, string> = {
+  all: 'Tag: alle öffentlichen Defis (OpenStreetMap)',
+  night_strict: 'Nacht: nur rund um die Uhr zugänglich',
+  night_optimistic: 'Nacht, optimistisch: 24/7 + draußen ohne Zeitangabe',
+  all_sources: 'Alle Quellen: OSM + amtliche Listen',
+};
+const SCENARIO_SHORT: Record<Scenario, string> = {
+  all: 'Tag',
+  night_strict: 'Nacht',
+  night_optimistic: 'Nacht (optimistisch)',
+  all_sources: 'alle Quellen',
+};
+const AVAIL = ['Zugang/Zeiten unbekannt', 'eingeschränkte Zeiten', 'rund um die Uhr (24/7)'];
+const AVAIL_COLOR = ['#7a7a7a', '#e08a00', '#0b7a3e'];
+const COV_COLORS = ['#a50026', '#f46d43', '#fee08b', '#a6d96a', '#1a9850'];
+const DIST_BREAKS = [150, 300, 500, 1000, 2000];
+const DIST_COLORS = ['#1a9850', '#a6d96a', '#fee08b', '#f46d43', '#d73027', '#7f0000'];
+const WALK_M_PER_MIN = 1.4 * 60;
+const DETAIL_ZOOM = 9;
+const AED_ZOOM = 9;
+
+// ---------------------------------------------------------------- helpers
+
+const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+const nf = new Intl.NumberFormat('de-DE');
+const fmtInt = (v: number | null | undefined) => (v == null ? '–' : nf.format(Math.round(v)));
+const fmtPct = (v: number | null | undefined, d = 1) =>
+  v == null ? '–' : `${(v * 100).toFixed(d).replace('.', ',')} %`;
+const fmtM = (m: number | null | undefined) =>
+  m == null
+    ? '–'
+    : m < 1000
+      ? `${nf.format(Math.round(m / 10) * 10)} m`
+      : `${(m / 1000).toFixed(1).replace('.', ',')} km`;
+const esc = (s: unknown) =>
+  String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+function safeUrl(u: string | null | undefined): string | null {
+  if (!u) return null;
+  try {
+    const p = new URL(u);
+    return p.protocol === 'https:' || p.protocol === 'http:' ? p.href : null;
+  } catch {
+    return null;
+  }
+}
+async function getJson<T>(path: string): Promise<T> {
+  const r = await fetch(DATA_BASE + 'de/' + path);
+  if (!r.ok) throw new Error(`${path}: HTTP ${r.status}`);
+  return (await r.json()) as T;
+}
+
+function ringContains(ring: number[][], x: number, y: number): boolean {
+  let inside = false;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const [xi, yi] = ring[i];
+    const [xj, yj] = ring[j];
+    if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) inside = !inside;
+  }
+  return inside;
+}
+function polyContains(g: GeoJSON.Polygon | GeoJSON.MultiPolygon, x: number, y: number): boolean {
+  const polys = g.type === 'Polygon' ? [g.coordinates] : g.coordinates;
+  return polys.some((rings) => ringContains(rings[0], x, y) && !rings.slice(1).some((h) => ringContains(h, x, y)));
+}
+function findArea(geo: Geo | undefined, lat: number, lon: number) {
+  return geo?.features.find((f) => polyContains(f.geometry, lon, lat));
+}
+
+// ---------------------------------------------------------------- state
+
+const state = {
+  radiusIdx: 2,
+  scenario: 'all' as Scenario,
+  selected: null as AreaProps | null,
+  selectedLevel: '' as '' | 'land' | 'kreis' | 'gemeinde',
+};
+let meta: Meta;
+let laender: Geo;
+let kreise: Geo;
+let aedRows: AedRow[] = [];
+const gemeinden = new Map<string, Geo>();
+const grids = new Map<string, Grid>();
+const landBounds = new Map<string, L.LatLngBounds>();
+
+// ---------------------------------------------------------------- map
+
+const map = L.map('map', { preferCanvas: true, zoomControl: true, minZoom: 5, maxZoom: TILE_MAX_ZOOM }).setView(
+  [51.1, 10.4],
+  6,
+);
+L.tileLayer(TILE_URL, { attribution: TILE_ATTRIBUTION, maxZoom: TILE_MAX_ZOOM }).addTo(map);
+map.attributionControl.addAttribution('Defis: © OpenStreetMap-Mitwirkende (ODbL) + amtliche Quellen · Zensus 2022 © Destatis · VG250 © GeoBasis-DE/BKG');
+const canvas = L.canvas({ padding: 0.3 });
+map.createPane('grid').style.zIndex = '350';
+map.createPane('areas').style.zIndex = '400';
+map.createPane('points').style.zIndex = '600';
+const gridRenderer = L.canvas({ pane: 'grid', padding: 0.2 });
+const pointRenderer = L.canvas({ pane: 'points', padding: 0.3 });
+
+let kreisLayer: L.GeoJSON | null = null;
+let landLayer: L.GeoJSON | null = null;
+const gemLayer = L.layerGroup().addTo(map);
+const gridLayer = L.layerGroup();
+const aedLayer = L.layerGroup();
+const recLayer = L.layerGroup().addTo(map);
+const youLayer = L.layerGroup().addTo(map);
+const gemLayers = new Map<string, L.GeoJSON>();
+
+function rateOf(p: AreaProps): number | null {
+  return p.cov[state.scenario]?.[state.radiusIdx] ?? null;
+}
+let breaks: number[] = [];
+function computeBreaks() {
+  const rates = kreise.features.map((f) => rateOf(f.properties)).filter((r): r is number => r != null);
+  const sorted = [...rates].sort((a, b) => a - b);
+  const q = (p: number) => sorted[Math.min(sorted.length - 1, Math.floor(p * sorted.length))] ?? 0;
+  // quintiles of the districts, so every colour is used at the current setting
+  breaks = [q(0.2), q(0.4), q(0.6), q(0.8)];
+}
+function covColor(r: number | null): string {
+  if (r == null) return '#bdbdbd';
+  const i = breaks.findIndex((b) => r <= b);
+  return COV_COLORS[i === -1 ? COV_COLORS.length - 1 : i];
+}
+function distColor(d: number): string {
+  if (d < 0) return '#4d0000';
+  const i = DIST_BREAKS.findIndex((b) => d <= b);
+  return DIST_COLORS[i === -1 ? DIST_COLORS.length - 1 : i];
+}
+
+function areaStyle(f?: GeoJSON.Feature<GeoJSON.Geometry, AreaProps>): L.PathOptions {
+  const p = f!.properties;
+  const sel = state.selected?.ags === p.ags;
+  return {
+    pane: 'areas',
+    renderer: canvas,
+    weight: sel ? 3 : 0.6,
+    color: sel ? '#111' : '#ffffff',
+    fillColor: covColor(rateOf(p)),
+    fillOpacity: map.hasLayer(gridLayer) ? 0.08 : map.getZoom() >= 13 ? 0.18 : map.getZoom() >= 11 ? 0.4 : 0.62,
+  };
+}
+
+function bindArea(level: 'kreis' | 'gemeinde') {
+  return (f: GeoJSON.Feature<GeoJSON.Geometry, AreaProps>, layer: L.Layer) => {
+    const p = f.properties;
+    layer.on('click', (e: L.LeafletMouseEvent) => {
+      L.DomEvent.stopPropagation(e);
+      select(p, level);
+    });
+    (layer as L.Path).bindTooltip(() => `<b>${esc(p.name)}</b><br>${fmtPct(rateOf(p))} erreichbar`, {
+      sticky: true,
+      direction: 'top',
+    });
+  };
+}
+
+function restyle() {
+  computeBreaks();
+  kreisLayer?.setStyle(areaStyle as L.StyleFunction);
+  gemLayers.forEach((l) => l.setStyle(areaStyle as L.StyleFunction));
+  renderLegend();
+  if (map.hasLayer(gridLayer)) drawGrid();
+  if (state.selected) renderSelected();
+  else renderOverview();
+}
+
+// ---------------------------------------------------------------- lazy layers
+
+function visibleLaender(): string[] {
+  const b = map.getBounds();
+  return [...landBounds].filter(([, lb]) => lb.intersects(b)).map(([a]) => a);
+}
+
+async function ensureGemeinden(land: string): Promise<Geo> {
+  let g = gemeinden.get(land);
+  if (!g) {
+    g = await getJson<Geo>(`gemeinden/${land}.geojson`);
+    gemeinden.set(land, g);
+  }
+  return g;
+}
+async function ensureGrid(land: string): Promise<Grid> {
+  let g = grids.get(land);
+  if (!g) {
+    g = await getJson<Grid>(`grid/${land}.json`);
+    grids.set(land, g);
+  }
+  return g;
+}
+
+async function updateDetail() {
+  const z = map.getZoom();
+  const detail = z >= DETAIL_ZOOM;
+  if (kreisLayer) {
+    if (detail && map.hasLayer(kreisLayer)) map.removeLayer(kreisLayer);
+    if (!detail && !map.hasLayer(kreisLayer)) kreisLayer.addTo(map);
+  }
+  if (!detail) {
+    gemLayer.clearLayers();
+  } else {
+    for (const land of visibleLaender()) {
+      if (!gemLayers.has(land)) {
+        const geo = await ensureGemeinden(land);
+        gemLayers.set(
+          land,
+          L.geoJSON(geo, { style: areaStyle as L.StyleFunction, onEachFeature: bindArea('gemeinde') }),
+        );
+      }
+      const l = gemLayers.get(land)!;
+      if (!gemLayer.hasLayer(l)) gemLayer.addLayer(l);
+    }
+  }
+  const showAeds = ($('chk-aed') as HTMLInputElement).checked && z >= AED_ZOOM;
+  if (showAeds && !map.hasLayer(aedLayer)) aedLayer.addTo(map);
+  if (!showAeds && map.hasLayer(aedLayer)) map.removeLayer(aedLayer);
+  if (map.hasLayer(gridLayer)) drawGrid();
+}
+
+let gridToken = 0;
+async function drawGrid() {
+  const token = ++gridToken;
+  const scen = meta.grid_scenarios.includes(state.scenario) ? state.scenario : 'all';
+  const lands = map.getZoom() >= 7 ? visibleLaender() : meta.laender.map((l) => l.ags);
+  const loaded = await Promise.all(lands.map(ensureGrid));
+  if (token !== gridToken) return;
+  gridLayer.clearLayers();
+  const b = map.getBounds().pad(0.2);
+  for (const g of loaded) {
+    const d = g[scen] as number[];
+    for (let i = 0; i < g.lon.length; i++) {
+      const lat = g.lat[i] * g.scale;
+      const lon = g.lon[i] * g.scale;
+      if (!b.contains([lat, lon])) continue;
+      const dLat = 500 / 111320;
+      const dLon = 500 / (111320 * Math.cos((lat * Math.PI) / 180));
+      L.rectangle(
+        [
+          [lat - dLat, lon - dLon],
+          [lat + dLat, lon + dLon],
+        ],
+        { renderer: gridRenderer, stroke: false, fillColor: distColor(d[i]), fillOpacity: 0.72, interactive: false },
+      ).addTo(gridLayer);
+    }
+  }
+}
+
+function buildAeds() {
+  aedLayer.clearLayers();
+  const bit = ['all', 'night_strict', 'night_optimistic', 'all_sources'].indexOf(state.scenario);
+  for (const r of aedRows) {
+    const [lon, lat, src, flags, avail] = r;
+    const counts = (flags >> bit) & 1;
+    const shown = (flags >> 3) & 1; // all public sites
+    if (!shown && !counts) continue;
+    const official = meta.sources[src]?.kind !== 'osm';
+    const m = L.circleMarker([lat, lon], {
+      renderer: pointRenderer,
+      pane: 'points',
+      radius: official ? 6 : 5,
+      color: official ? '#5b2a86' : '#ffffff',
+      weight: official ? 2.5 : 1.2,
+      fillColor: AVAIL_COLOR[avail],
+      fillOpacity: counts ? 0.95 : 0.35,
+    });
+    m.bindPopup(() => aedPopup(r, !!counts));
+    aedLayer.addLayer(m);
+  }
+}
+
+function aedPopup(r: AedRow, counts: boolean): string {
+  const [, , src, , avail, location, oh, access, id, operator, indoor] = r;
+  const s = meta.sources[src];
+  const osm = s?.kind === 'osm' && id ? `https://www.openstreetmap.org/${id}` : null;
+  const srcUrl = safeUrl(s?.url);
+  return `<div class="de-pop">
+    <b>${esc(location || 'Defibrillator')}</b>
+    <div class="de-pop-av" style="--c:${AVAIL_COLOR[avail]}">${AVAIL[avail]}</div>
+    ${oh ? `<div>Öffnungszeiten: ${esc(oh)}</div>` : ''}
+    ${access ? `<div>Zugang: ${esc(access)}</div>` : ''}
+    ${indoor ? `<div>Innen: ${esc(indoor === 'yes' ? 'ja' : indoor === 'no' ? 'nein (draußen)' : indoor)}</div>` : ''}
+    ${operator ? `<div>Betreiber: ${esc(operator)}</div>` : ''}
+    <div class="de-pop-src">Quelle: ${srcUrl ? `<a href="${esc(srcUrl)}" target="_blank" rel="noopener noreferrer">${esc(s?.name)}</a>` : esc(s?.name)}
+    ${osm ? ` · <a href="${esc(osm)}" target="_blank" rel="noopener noreferrer">in OSM ansehen/bearbeiten</a>` : ''}</div>
+    ${counts ? '' : `<div class="de-pop-note">Zählt im Szenario „${SCENARIO_SHORT[state.scenario]}“ nicht.</div>`}
+  </div>`;
+}
+
+function buildRecs() {
+  recLayer.clearLayers();
+  if (!($('chk-rec') as HTMLInputElement).checked) return;
+  const p = state.selected;
+  if (!p) return;
+  const kreis = state.selectedLevel === 'kreis' ? p : kreise.features.find((f) => f.properties.ags === p.ags.slice(0, 5))?.properties;
+  for (const r of kreis?.recs ?? []) {
+    L.marker([r.lat, r.lon], {
+      pane: 'points',
+      icon: L.divIcon({ className: 'de-rec', html: `<span>${r.rank}</span>`, iconSize: [26, 26] }),
+      title: `Vorschlag ${r.rank}`,
+    })
+      .bindPopup(
+        `<b>Vorschlag ${r.rank}: ${esc(r.label)}</b><br>+${fmtInt(r.added)} Menschen in ${meta.recommendation.radius_m} m erreichbar<br>Kreis danach: ${fmtPct(r.rate)}<br><small>Rechnerischer Vorschlag (Rasterzelle), kein geprüfter Standort.</small>`,
+      )
+      .addTo(recLayer);
+  }
+}
+
+// ---------------------------------------------------------------- panel
+
+function metricsTable(p: AreaProps): string {
+  const rows = meta.radii_m
+    .map(
+      (r, i) =>
+        `<tr${i === state.radiusIdx ? ' class="cur"' : ''}><th>${r} m</th>${(['all', 'night_strict', 'all_sources'] as Scenario[])
+          .map((s) => `<td>${fmtPct(p.cov[s]?.[i])}</td>`)
+          .join('')}</tr>`,
+    )
+    .join('');
+  return `<table class="de-table"><thead><tr><th>Fußweg</th><th>Tag</th><th>Nacht</th><th>alle Quellen</th></tr></thead><tbody>${rows}</tbody></table>`;
+}
+
+function kpis(p: AreaProps): string {
+  const r = meta.radii_m[state.radiusIdx];
+  return `<div class="de-kpis">
+    <div class="de-kpi"><span class="v">${fmtPct(rateOf(p))}</span><span class="l">erreichen in ${r} m einen Defi (${SCENARIO_SHORT[state.scenario]})</span></div>
+    <div class="de-kpi"><span class="v">${fmtM(p.med[state.scenario])}</span><span class="l">Weg für die Hälfte der Menschen (Median)</span></div>
+    <div class="de-kpi"><span class="v">${fmtInt(p.aeds[state.scenario])}</span><span class="l">Defis im Gebiet (${p.per10k == null ? '–' : p.per10k.toFixed(1).replace('.', ',')} je 10.000 Einw.)</span></div>
+    <div class="de-kpi"><span class="v">${fmtInt(p.pop)}</span><span class="l">Einwohner (Zensus 2022)</span></div>
+  </div>`;
+}
+
+function renderOverview() {
+  const t = meta.totals;
+  const ranking = laender.features
+    .map((f) => f.properties)
+    .sort((a, b) => (rateOf(b) ?? 0) - (rateOf(a) ?? 0))
+    .map(
+      (p, i) =>
+        `<li><button type="button" data-land="${esc(p.ags)}"><span class="rk">${i + 1}</span><span class="nm">${esc(p.name)}</span><span class="bar" style="--w:${Math.round((rateOf(p) ?? 0) * 100 / Math.max(0.01, rateOf(t) ?? 0.01) * 50)}%"></span><span class="pc">${fmtPct(rateOf(p))}</span></button></li>`,
+    )
+    .join('');
+  $('info').innerHTML = `
+    <h2>Deutschland</h2>
+    ${kpis(t)}
+    <p class="de-hint">Tippe auf einen Kreis oder zoome hinein, um Gemeinden, Defis und das Entfernungsraster zu sehen. Mit „Mein Standort“ springt die Karte zu dir.</p>
+    <h3>Bundesländer</h3>
+    <ol class="de-rank">${ranking}</ol>`;
+  $('info')
+    .querySelectorAll<HTMLButtonElement>('button[data-land]')
+    .forEach((b) =>
+      b.addEventListener('click', () => {
+        const p = laender.features.find((f) => f.properties.ags === b.dataset.land)!.properties;
+        select(p, 'land');
+      }),
+    );
+}
+
+function renderSelected(extra = '') {
+  const p = state.selected!;
+  const lvl = { land: 'Bundesland', kreis: p.type, gemeinde: p.type, '': '' }[state.selectedLevel];
+  const parent =
+    state.selectedLevel === 'gemeinde'
+      ? kreise.features.find((f) => f.properties.ags === p.ags.slice(0, 5))?.properties
+      : null;
+  const recs = state.selectedLevel === 'kreis' && p.recs?.length
+    ? `<h3>Wo ein neuer Defi am meisten bringt</h3><ol class="de-recs">${p.recs
+        .slice(0, 5)
+        .map((r) => `<li><b>${esc(r.label)}</b>: +${fmtInt(r.added)} Menschen (Kreis danach ${fmtPct(r.rate)})</li>`)
+        .join('')}</ol><p class="de-hint">Greedy-Optimierung für ${meta.recommendation.radius_m} m, Szenario Tag. Rasterzellen, keine geprüften Gebäude.</p>`
+    : '';
+  $('info').innerHTML = `
+    <button type="button" class="de-back" id="btn-back">← Deutschland</button>
+    ${extra}
+    <h2>${esc(p.name)} <small>${esc(lvl)}</small></h2>
+    ${parent ? `<p class="de-hint">im ${esc(parent.type)} <button type="button" class="de-link" id="btn-parent">${esc(parent.name)}</button> (${fmtPct(rateOf(parent))})</p>` : ''}
+    ${kpis(p)}
+    <h3>Anteil der Menschen mit Defi in Reichweite</h3>
+    ${metricsTable(p)}
+    ${recs}`;
+  $('btn-back').addEventListener('click', () => {
+    state.selected = null;
+    state.selectedLevel = '';
+    youLayer.clearLayers();
+    restyle();
+    buildRecs();
+    map.flyToBounds(L.geoJSON(laender).getBounds(), { paddingBottomRight: [10, coveredBottom()] });
+  });
+  if (parent) $('btn-parent').addEventListener('click', () => select(parent, 'kreis'));
+  $('info').querySelectorAll<HTMLButtonElement>('[data-goto]').forEach((b) =>
+    b.addEventListener('click', () => map.flyTo([+b.dataset.lat!, +b.dataset.lon!], 17)),
+  );
+}
+
+function select(p: AreaProps, level: 'land' | 'kreis' | 'gemeinde', fly = true) {
+  state.selected = p;
+  state.selectedLevel = level;
+  restyle();
+  buildRecs();
+  openPanel();
+  if (fly) {
+    const geo = level === 'land' ? laender : level === 'kreis' ? kreise : gemeinden.get(p.ags.slice(0, 2));
+    const f = geo?.features.find((x) => x.properties.ags === p.ags);
+    if (f)
+      map.flyToBounds(L.geoJSON(f).getBounds(), {
+        paddingTopLeft: [30, 30],
+        paddingBottomRight: [30, coveredBottom() + 30],
+        maxZoom: 13,
+      });
+  }
+}
+
+// ---------------------------------------------------------------- legend & about
+
+function renderLegend() {
+  const r = meta.radii_m[state.radiusIdx];
+  const lo = [0, ...breaks];
+  const cov = COV_COLORS.map(
+    (c, i) =>
+      `<li><span class="sw" style="background:${c}"></span>${i === COV_COLORS.length - 1 ? `über ${fmtPct(lo[i], 0)}` : `${fmtPct(lo[i], 0)} – ${fmtPct(breaks[i], 0)}`}</li>`,
+  ).join('');
+  const dist = DIST_COLORS.map(
+    (c, i) =>
+      `<li><span class="sw" style="background:${c}"></span>${i < DIST_BREAKS.length ? `bis ${fmtM(DIST_BREAKS[i])}` : `über ${fmtM(DIST_BREAKS[DIST_BREAKS.length - 1])}`}</li>`,
+  ).join('');
+  $('legend').innerHTML = `
+    <h3>Flächen: Anteil Einwohner mit Defi in ${r} m</h3>
+    <ul class="de-leg">${cov}</ul>
+    <p class="de-hint">Farbstufen = Fünftel aller Kreise bei der aktuellen Einstellung.</p>
+    ${map.hasLayer(gridLayer) ? `<h3>Raster: Weg zum nächsten Defi (Median je km²)</h3><ul class="de-leg">${dist}</ul>` : ''}
+    <h3>Defibrillatoren</h3>
+    <ul class="de-leg">${AVAIL.map((a, i) => `<li><span class="dot" style="background:${AVAIL_COLOR[i]}"></span>${a}</li>`).join('')}
+    <li><span class="dot ring"></span>aus amtlicher/kommunaler Liste</li>
+    <li><span class="de-rec mini"><span>1</span></span>Vorschlag für neuen Standort</li></ul>`;
+}
+
+function renderAbout() {
+  const rows = meta.sources
+    .filter((s) => !s.error)
+    .sort((a, b) => b.in_germany - a.in_germany)
+    .map((s) => {
+      const u = safeUrl(s.url);
+      return `<tr><td>${u ? `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(s.name)}</a>` : esc(s.name)}<br><small>${esc(s.area ?? '')} · Stand ${esc(s.snapshot ?? '–')} · ${esc(s.license ?? 'Lizenz unbekannt')}</small></td><td>${fmtInt(s.n_raw)}</td><td>${s.kind === 'osm' ? '–' : fmtInt(s.n_already_known)}</td><td>${fmtInt(s.n_after_dedupe)}</td></tr>`;
+    })
+    .join('');
+  const failed = meta.sources.filter((s) => s.error);
+  $('about').innerHTML = `
+    <p><b>Frage:</b> Wie viele Menschen erreichen zu Fuß in kurzer Zeit einen öffentlich zugänglichen Defibrillator? Für jede bewohnte 100-m-Zelle des Zensus 2022 (${fmtInt(meta.totals.cells)} Zellen, ${fmtInt(meta.totals.pop)} Einwohner) wird der nächste Defi gesucht: Luftlinie × ${String(meta.detour_factor).replace('.', ',')} als Schätzung für den Fußweg.</p>
+    <p><b>Szenarien:</b> ${(Object.keys(SCENARIO_LABEL) as Scenario[]).map((s) => `${SCENARIO_SHORT[s]} = ${SCENARIO_LABEL[s]}`).join('; ')}. In „Tag“ und „Nacht“ zählt nur OpenStreetMap; amtliche Listen werden in „alle Quellen“ zusätzlich gezählt, damit sichtbar wird, wie viel die Datenlücke ausmacht.</p>
+    <h4>Datenquellen</h4>
+    <table class="de-table de-src"><thead><tr><th>Quelle</th><th>Einträge</th><th>schon in OSM</th><th>neu</th></tr></thead><tbody>${rows}</tbody></table>
+    <p class="de-hint">„schon in OSM“: weniger als 50 m von einem OSM-Defi entfernt, wird als derselbe Defi gezählt.</p>
+    ${failed.length ? `<p class="de-hint">Nicht geladen: ${failed.map((s) => esc(s.name)).join(', ')}.</p>` : ''}
+    <h4>Grenzen</h4>
+    <ul>
+      <li>OpenStreetMap ist unvollständig und regional sehr unterschiedlich gepflegt. Unterschiede zwischen Regionen zeigen auch, wie fleißig dort eingetragen wurde.</li>
+      <li>Öffnungszeiten fehlen bei vielen Geräten; „Nacht“ ist deshalb eine Untergrenze.</li>
+      <li>Fußweg = Luftlinie × Umwegfaktor, keine echte Wegberechnung. Grenzen: ${esc(meta.boundaries)}. Einwohner: ${esc(meta.census_attribution)}.</li>
+      <li>Kein Notfall-Werkzeug. Im Notfall zuerst <b>112</b> anrufen; die Leitstelle kennt oft weitere Defis.</li>
+    </ul>
+    <p class="de-hint">Berechnet am ${esc(meta.generated_at.slice(0, 10))}. Verbesserungen bitte direkt in <a href="https://www.openstreetmap.org" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> oder über <a href="https://openaedmap.org" target="_blank" rel="noopener noreferrer">OpenAEDMap</a> eintragen.</p>`;
+}
+
+// ---------------------------------------------------------------- my location
+
+function nearestAeds(lat: number, lon: number, n = 3) {
+  const bit = ['all', 'night_strict', 'night_optimistic', 'all_sources'].indexOf(state.scenario);
+  const cand: { r: AedRow; d: number }[] = [];
+  const dLat = 0.05;
+  for (const r of aedRows) {
+    if (!((r[3] >> 3) & 1)) continue; // public sites only
+    if (Math.abs(r[1] - lat) > dLat * 4) continue;
+    cand.push({ r, d: haversineM(lat, lon, r[1], r[0]) });
+  }
+  cand.sort((a, b) => a.d - b.d);
+  return cand.slice(0, n).map((c) => ({ ...c, counts: !!((c.r[3] >> bit) & 1) }));
+}
+
+async function locate(lat: number, lon: number, label: string) {
+  youLayer.clearLayers();
+  L.circleMarker([lat, lon], { pane: 'points', radius: 9, color: '#fff', weight: 3, fillColor: '#1565c0', fillOpacity: 1 })
+    .bindTooltip(label)
+    .addTo(youLayer);
+  const kreis = findArea(kreise, lat, lon);
+  if (!kreis) {
+    $('info').innerHTML = `<p>Dieser Ort liegt außerhalb Deutschlands bzw. außerhalb der ausgewerteten Daten.</p>`;
+    return;
+  }
+  const geo = await ensureGemeinden(kreis.properties.ags.slice(0, 2));
+  const gem = findArea(geo, lat, lon);
+  const near = nearestAeds(lat, lon);
+  const detour = meta.detour_factor;
+  near.forEach((n) =>
+    L.polyline(
+      [
+        [lat, lon],
+        [n.r[1], n.r[0]],
+      ],
+      { pane: 'points', color: '#1565c0', weight: 2, dashArray: '4 6' },
+    ).addTo(youLayer),
+  );
+  const list = near.length
+    ? `<ol class="de-near">${near
+        .map((n) => {
+          const walk = n.d * detour;
+          const route = `https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=${encodeURIComponent(`${lat.toFixed(5)},${lon.toFixed(5)};${n.r[1].toFixed(5)},${n.r[0].toFixed(5)}`)}`;
+          return `<li><b>${esc(n.r[5] || 'Defibrillator')}</b><br>
+            ${fmtM(n.d)} Luftlinie · ca. ${Math.max(1, Math.round(walk / WALK_M_PER_MIN))} min zu Fuß
+            <span class="de-pop-av" style="--c:${AVAIL_COLOR[n.r[4]]}">${AVAIL[n.r[4]]}</span>
+            ${n.r[6] ? `<br><small>${esc(n.r[6])}</small>` : ''}
+            <br><button type="button" class="de-link" data-goto data-lat="${n.r[1]}" data-lon="${n.r[0]}">auf Karte zeigen</button> ·
+            <a href="${esc(route)}" target="_blank" rel="noopener noreferrer">Fußweg (OSM)</a></li>`;
+        })
+        .join('')}</ol>`
+    : '<p>Kein öffentlicher Defi in der Nähe in den Daten.</p>';
+  const extra = `<div class="de-you"><div class="de-112">Notfall? Zuerst <a href="tel:112">112</a> anrufen.</div>
+    <h3>Nächste Defis bei dir</h3>${list}
+    <p class="de-hint">Nur Hinweis, kein Notfall-Routing. Zugang und Öffnungszeiten können abweichen.</p></div>`;
+  state.selected = (gem ?? kreis).properties;
+  state.selectedLevel = gem ? 'gemeinde' : 'kreis';
+  restyle();
+  buildRecs();
+  renderSelected(extra);
+  openPanel();
+  // show the position and the nearest sites in the part of the map the panel does not cover
+  const pts: L.LatLngExpression[] = [[lat, lon], ...near.slice(0, 2).map((n) => [n.r[1], n.r[0]] as L.LatLngExpression)];
+  map.flyToBounds(L.latLngBounds(pts).pad(0.15), {
+    paddingTopLeft: [24, 70],
+    paddingBottomRight: [24, coveredBottom() + 24],
+    maxZoom: 16,
+  });
+  document.querySelector('.de-you')?.scrollIntoView({ block: 'start', behavior: 'smooth' });
+}
+
+/** Height of the map that the bottom sheet covers (mobile only). */
+function coveredBottom(): number {
+  const panel = $('panel');
+  if (window.innerWidth >= 900 || panel.classList.contains('collapsed')) return 0;
+  const mapRect = $('map').getBoundingClientRect();
+  return Math.max(0, mapRect.bottom - panel.getBoundingClientRect().top);
+}
+
+function setupLocate() {
+  const btn = $('btn-locate') as HTMLButtonElement;
+  btn.addEventListener('click', () => {
+    if (!('geolocation' in navigator)) {
+      alert('Dein Browser kann den Standort nicht bestimmen.');
+      return;
+    }
+    btn.disabled = true;
+    btn.classList.add('busy');
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        btn.disabled = false;
+        btn.classList.remove('busy');
+        void locate(pos.coords.latitude, pos.coords.longitude, 'Dein Standort');
+      },
+      (err) => {
+        btn.disabled = false;
+        btn.classList.remove('busy');
+        const msg =
+          err.code === err.PERMISSION_DENIED
+            ? 'Standortzugriff wurde nicht erlaubt. Du kannst stattdessen lange auf die Karte drücken (bzw. rechts klicken), um einen Ort zu wählen.'
+            : 'Standort konnte nicht bestimmt werden. Tipp: lange auf die Karte drücken (bzw. rechts klicken), um einen Ort zu wählen.';
+        $('info').insertAdjacentHTML('afterbegin', `<p class="de-warn">${esc(msg)}</p>`);
+        openPanel();
+      },
+      { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 },
+    );
+  });
+  map.on('contextmenu', (e: L.LeafletMouseEvent) => void locate(e.latlng.lat, e.latlng.lng, 'Gewählter Ort'));
+}
+
+// ---------------------------------------------------------------- panel toggle (mobile)
+
+function openPanel() {
+  const p = $('panel');
+  p.classList.remove('collapsed');
+  $('panel-toggle').setAttribute('aria-expanded', 'true');
+}
+function setupPanel() {
+  $('panel-toggle').addEventListener('click', () => {
+    const p = $('panel');
+    const collapsed = p.classList.toggle('collapsed');
+    $('panel-toggle').setAttribute('aria-expanded', String(!collapsed));
+    setTimeout(() => map.invalidateSize(), 250);
+  });
+}
+
+// ---------------------------------------------------------------- search
+
+function setupSearch() {
+  const list = $('search-list');
+  const entries = [
+    ...laender.features.map((f) => ({ label: `${f.properties.name} (Bundesland)`, p: f.properties, lvl: 'land' as const })),
+    ...kreise.features.map((f) => ({ label: `${f.properties.name} (${f.properties.type})`, p: f.properties, lvl: 'kreis' as const })),
+  ];
+  list.innerHTML = entries.map((e) => `<option value="${esc(e.label)}"></option>`).join('');
+  const input = $('search') as HTMLInputElement;
+  const go = () => {
+    const v = input.value.trim().toLowerCase();
+    if (!v) return;
+    const hit = entries.find((e) => e.label.toLowerCase() === v) ?? entries.find((e) => e.label.toLowerCase().startsWith(v)) ?? entries.find((e) => e.label.toLowerCase().includes(v));
+    if (hit) {
+      select(hit.p, hit.lvl);
+      input.blur();
+    }
+  };
+  input.addEventListener('change', go);
+  input.addEventListener('keydown', (e) => e.key === 'Enter' && go());
+}
+
+// ---------------------------------------------------------------- init
+
+async function init() {
+  $('info').innerHTML = '<p class="de-loading">Lade Deutschland-Daten …</p>';
+  try {
+    [meta, laender, kreise] = await Promise.all([
+      getJson<Meta>('meta.json'),
+      getJson<Geo>('laender.geojson'),
+      getJson<Geo>('kreise.geojson'),
+    ]);
+  } catch (e) {
+    $('info').innerHTML = `<p class="de-warn">Daten konnten nicht geladen werden (${esc((e as Error).message)}).</p>`;
+    return;
+  }
+  laender.features.forEach((f) => landBounds.set(f.properties.ags, L.geoJSON(f).getBounds()));
+
+  const selR = $('sel-radius') as HTMLSelectElement;
+  selR.innerHTML = meta.radii_m.map((r, i) => `<option value="${i}">${r} m (ca. ${Math.round((2 * r) / WALK_M_PER_MIN)} min hin und zurück)</option>`).join('');
+  selR.value = String(state.radiusIdx);
+  selR.addEventListener('change', () => {
+    state.radiusIdx = +selR.value;
+    restyle();
+  });
+  const selS = $('sel-scenario') as HTMLSelectElement;
+  selS.innerHTML = meta.scenarios.map((s) => `<option value="${s}">${SCENARIO_SHORT[s]}</option>`).join('');
+  selS.value = state.scenario;
+  selS.title = SCENARIO_LABEL[state.scenario];
+  selS.addEventListener('change', () => {
+    state.scenario = selS.value as Scenario;
+    selS.title = SCENARIO_LABEL[state.scenario];
+    buildAeds();
+    restyle();
+  });
+
+  computeBreaks();
+  landLayer = L.geoJSON(laender, {
+    style: { pane: 'areas', renderer: canvas, weight: 1.6, color: '#333', fill: false, interactive: false } as L.PathOptions,
+  }).addTo(map);
+  kreisLayer = L.geoJSON(kreise, { style: areaStyle as L.StyleFunction, onEachFeature: bindArea('kreis') }).addTo(map);
+  landLayer.bringToFront();
+
+  renderLegend();
+  renderOverview();
+  renderAbout();
+  setupPanel();
+  setupLocate();
+  setupSearch();
+
+  ($('chk-aed') as HTMLInputElement).addEventListener('change', () => void updateDetail());
+  ($('chk-rec') as HTMLInputElement).addEventListener('change', buildRecs);
+  ($('chk-grid') as HTMLInputElement).addEventListener('change', (e) => {
+    if ((e.target as HTMLInputElement).checked) {
+      gridLayer.addTo(map);
+      void drawGrid();
+    } else {
+      map.removeLayer(gridLayer);
+    }
+    restyle();
+  });
+  map.on('moveend', () => void updateDetail());
+  map.on('zoomend', () => {
+    kreisLayer?.setStyle(areaStyle as L.StyleFunction);
+    gemLayers.forEach((l) => l.setStyle(areaStyle as L.StyleFunction));
+  });
+  map.fitBounds(L.geoJSON(laender).getBounds(), { paddingBottomRight: [10, coveredBottom()], paddingTopLeft: [10, 10] });
+
+  // AED points last (largest file)
+  try {
+    const a = await getJson<{ rows: AedRow[] }>('aeds.json');
+    aedRows = a.rows;
+    buildAeds();
+    void updateDetail();
+  } catch (e) {
+    console.error(e);
+  }
+  const params = new URLSearchParams(location.search);
+  if (params.get('locate') === '1') ($('btn-locate') as HTMLButtonElement).click();
+}
+
+void init();
