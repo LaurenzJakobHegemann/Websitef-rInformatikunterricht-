@@ -1,7 +1,8 @@
 """Drei Plakate (A1, Hochformat) im Projektdesign als PDF.
 
-Aufruf:  python scripts/build_plakate.py [1] [2] [3]
-Ergebnis: docs/druck/plakat_1_frage.pdf, plakat_2_ergebnisse.pdf, plakat_3_grenzen.pdf
+Aufruf:  python scripts/build_plakate.py [1] [2] [3] [--schule "Name der Schule"]
+Ergebnis: docs/druck/plakat_1_frage.pdf, plakat_2_ergebnisse.pdf, plakat_3_grenzen.pdf; mit
+--schule stattdessen im Ordner ausgabe/, der nicht ins öffentliche Repository kommt.
 
 Alle Zahlen kommen aus web/public/data/de/, die Ortskarten aus data/interim/de/. Der QR-Code
 (assets/qr_website.svg) führt zur Web-App; bei einer neuen Adresse muss er neu erzeugt werden.
@@ -10,6 +11,7 @@ Alle Zahlen kommen aus web/public/data/de/, die Ortskarten aus data/interim/de/.
 from __future__ import annotations
 
 import argparse
+import html
 import json
 import re
 import subprocess
@@ -42,6 +44,7 @@ from pipeline.auswertung import FEW, MAP_CLASSES  # noqa: E402
 
 POSTER_CSS = "@page { size: 594mm 841mm; margin: 0; }"
 SITE = "defi-luecke01.netlify.app"
+SCHOOL = '<span class="todo">[Schule]</span>'
 CLASS_NAMES = ("unter 3 %", "3 bis 6 %", "6 bis 10 %", "10 bis 20 %", "über 20 %")
 
 
@@ -67,7 +70,7 @@ def poster(title: str, *sections: str, source: str = "") -> str:
         "Mitwirkende (ODbL), Städte und Kreise laut Quellenverzeichnis; Zensus 2022, "
         "© Statistisches Bundesamt (Destatis), dl-de/by-2-0; © BKG (2026) dl-de/by-2-0. "
         f"{source}Die Abdeckung zeigt eingetragene Geräte, nicht alle vorhandenen.</small>"
-        '<div class="names"><span>Team Defi-Lücke</span><span class="todo">[Schule]</span></div>'
+        f'<div class="names"><span>Team Defi-Lücke</span>{SCHOOL}</div>'
         f'</div><div class="qr">{qr}<span>Karte für<br>deinen Ort</span></div></footer></div>'
     )
 
@@ -451,12 +454,17 @@ POSTERS = {
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("nummern", nargs="*", help="1, 2, 3 (ohne Angabe: alle)")
-    for key in parser.parse_args().nummern or list(POSTERS):
+    parser.add_argument("--schule", help="Name der Schule; die PDF-Dateien landen in ausgabe/")
+    args = parser.parse_args()
+    school = f"<span>{html.escape(args.schule)}</span>" if args.schule else SCHOOL
+    folder = ROOT / "ausgabe" if args.schule else OUT
+    folder.mkdir(exist_ok=True)
+    for key in args.nummern or list(POSTERS):
         if key not in POSTERS:
             parser.error(f"unbekannt: {key}")
         name, title, build = POSTERS[key]
-        target = OUT / f"{name}.pdf"
-        to_pdf(page(build(), POSTER_CSS, title), target)
+        target = folder / f"{name}.pdf"
+        to_pdf(page(build().replace(SCHOOL, school), POSTER_CSS, title), target)
         info = subprocess.run(["pdfinfo", str(target)], capture_output=True, text=True).stdout
         pages = re.search(r"Pages:\s+(\d+)", info)
         print(f"{target.relative_to(ROOT)}: {pages.group(1) if pages else '?'} Seite(n)")

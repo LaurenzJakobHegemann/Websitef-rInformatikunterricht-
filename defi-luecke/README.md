@@ -107,6 +107,7 @@ Die Methodik und die Grenzen stehen in `docs/methodik.md`. Die Datenverträge zw
 ```bash
 python scripts/build_druck.py                   # docs/druck/langfassung.pdf
 python scripts/build_plakate.py                 # drei Plakate in A1: plakat_1_frage.pdf, …
+python scripts/build_plakate.py --schule "…"    # dieselben mit Schulnamen, im Ordner ausgabe/ (nicht in Git)
 python scripts/build_word.py                    # docs/druck/langfassung.docx zum Weiterschreiben
 ```
 

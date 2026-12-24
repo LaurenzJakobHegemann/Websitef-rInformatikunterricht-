@@ -20,4 +20,6 @@ data/processed/*
 !data/processed/.gitkeep
 web/node_modules/
 web/dist/
+# Posters with the name of the school (scripts/build_plakate.py --schule)
+ausgabe/
 web/dist-single/

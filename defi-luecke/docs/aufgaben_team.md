@@ -85,7 +85,8 @@ Die KI hat Vorschläge gemacht, entscheiden müsst ihr. Alle Begründungen stehe
 
 ## 7. Plakate und Vortrag
 
-- [ ] Schule eintragen (`[Schule]` in `scripts/build_plakate.py`) und die Texte durchsehen.
+- [ ] Texte durchsehen. Die Druckdateien mit eurer Schule habt ihr als PDF bekommen. Im öffentlichen Code
+      steht nur `[Schule]`. Neu erzeugen: `python scripts/build_plakate.py --schule "Name der Schule"`.
 - [ ] In A1 drucken lassen und vorher eine Probe in A4 ansehen.
 - [ ] Kurzvortrag üben. Jeder sollte erklären können: Wie rechnet das Programm die Entfernung aus? Warum
       300 m? Wie wählt es neue Orte? Woher wissen wir, dass Daten fehlen? Was hat die KI gemacht und was ihr?
