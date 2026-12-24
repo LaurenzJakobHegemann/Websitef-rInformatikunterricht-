@@ -176,7 +176,8 @@ def apply_styles(doc) -> None:
         style.paragraph_format.widow_control = True
     set_font(style_of(doc, "Compact"), 10)
     set_space(style_of(doc, "Compact"), 0, 2, 1.5)
-    for name, size, before in (("Heading 1", 15, 16), ("Heading 2", 11.5, 11)):
+    headings = (("Heading 1", 15, 16), ("TOC Heading", 15, 16), ("Heading 2", 11.5, 11))
+    for name, size, before in headings:
         set_font(style_of(doc, name), size, bold=True)
         set_space(style_of(doc, name), before, 4, 1.1)
         style_of(doc, name).paragraph_format.keep_with_next = True
@@ -348,10 +349,8 @@ def build(pages: dict[str, int]) -> list[str]:
             name, content = paragraph.style.name, paragraph.text.strip()
             if name.startswith("Heading") and content in new_page:
                 paragraph.paragraph_format.page_break_before = True
-            if content == SKIP_TOC:  # not part of the table of contents
-                outline = OxmlElement("w:outlineLvl")
-                outline.set(qn("w:val"), "9")
-                paragraph._p.get_or_add_pPr().append(outline)
+            if content == SKIP_TOC:  # Word leaves this style out of the table of contents
+                paragraph.style = doc.styles["TOC Heading"]
             if re.match(r"Tabelle \d+:", content):
                 paragraph.style = doc.styles["Tabellentitel"]
         format_tables(doc)
