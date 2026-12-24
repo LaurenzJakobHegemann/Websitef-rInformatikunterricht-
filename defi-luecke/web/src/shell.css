@@ -1,0 +1,59 @@
+/* Page frame shared by all pages: 112 strip, navy header with logo and navigation, buttons.
+   Markup: docs/design/README.md. The menu button needs src/shell.ts. */
+.skip { position: absolute; left: -999px; top: 0; z-index: 3000; padding: var(--space-2) var(--space-3); background: var(--surface); color: var(--text); }
+.skip:focus { left: var(--space-2); top: var(--space-2); }
+
+.strip-112 {
+  flex: none; padding: 5px max(var(--space-3), env(safe-area-inset-right)) 5px max(var(--space-3), env(safe-area-inset-left));
+  background: var(--red); color: #fff; font: 600 0.88rem/1.35 var(--font);
+}
+.strip-112 a { color: #fff; font-weight: 700; }
+
+.shell {
+  position: relative; z-index: 1200; flex: none;
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-4);
+  min-height: 56px; padding: 0 max(var(--space-3), env(safe-area-inset-right)) 0 max(var(--space-3), env(safe-area-inset-left));
+  background: var(--navy); color: #fff;
+}
+.shell-brand { display: inline-flex; align-items: center; min-height: var(--touch); }
+.shell-brand img { display: block; height: 32px; width: auto; }
+.shell-nav { display: flex; gap: var(--space-4); }
+.shell-nav a {
+  display: inline-flex; align-items: center; min-height: var(--touch); padding: 2px 0 0;
+  border-bottom: 3px solid transparent; color: #fff; text-decoration: none; font: 400 1rem var(--font); white-space: nowrap;
+}
+.shell-nav a:hover { border-bottom-color: rgba(255, 255, 255, 0.45); }
+.shell-nav a[aria-current='page'] { border-bottom-color: var(--orange); font-weight: 600; }
+.shell :focus-visible, .strip-112 :focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.shell-menu {
+  display: none; align-items: center; gap: 8px; min-height: var(--touch); padding: 0 var(--space-3);
+  border: 1px solid rgba(255, 255, 255, 0.5); border-radius: var(--radius-sm); background: none; color: #fff;
+  font: 600 0.95rem var(--font-head); cursor: pointer;
+}
+.shell-menu::before { content: ''; width: 16px; height: 10px; border: solid currentColor; border-width: 2px 0; }
+
+@media (min-width: 900px) {
+  .strip-112 { padding-left: var(--space-4); }
+  .shell { min-height: 66px; padding: 0 var(--space-4); }
+  .shell-brand img { height: 38px; }
+}
+@media (max-width: 899px) {
+  .shell-menu { display: inline-flex; }
+  .shell-nav {
+    position: absolute; top: 100%; left: 0; right: 0; display: none; flex-direction: column; gap: 0;
+    padding: 0 var(--space-3) var(--space-3); background: var(--navy); box-shadow: 0 10px 18px rgba(16, 38, 59, 0.35);
+  }
+  .shell-nav.open { display: flex; }
+  .shell-nav a { min-height: 48px; border-bottom: 1px solid rgba(255, 255, 255, 0.18); }
+  .shell-nav a[aria-current='page'] { border-bottom: 2px solid var(--orange); }
+}
+
+/* buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: var(--touch); padding: 0 var(--space-4);
+  border: 1px solid var(--blue); border-radius: var(--radius-sm); background: var(--blue); color: #fff;
+  font: 600 1rem var(--font-head); text-decoration: none; cursor: pointer;
+}
+.btn:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+.btn-secondary { background: var(--surface); color: var(--blue); }
+.btn-secondary:hover { background: var(--light); color: var(--blue); border-color: var(--blue); }

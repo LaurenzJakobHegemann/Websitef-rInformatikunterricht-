@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="theme-color" content="#10263b" />
+    <meta name="description" content="So trägst du einen fehlenden Defibrillator in OpenStreetMap ein." />
+    <link rel="icon" href="/brand/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png" />
+    <title>Fehlenden Defi melden – Defi-Lücke</title>
+  </head>
+  <body>
+    <a class="skip" href="#main">Zum Inhalt springen</a>
+    <div class="strip-112" role="note">Kein Notfall-Tool. Im Notfall <a href="tel:112">112</a> anrufen.</div>
+    <header class="shell">
+      <a class="shell-brand" href="index.html"><img src="/brand/logo-invers.svg" alt="Defi-Lücke, zur Karte" width="180" height="32" /></a>
+      <button class="shell-menu" type="button" aria-expanded="false" aria-controls="nav">Menü</button>
+      <nav class="shell-nav" id="nav" aria-label="Hauptnavigation">
+        <a href="index.html">Karte</a>
+        <a href="kreis.html">Kreisanalyse</a>
+        <a href="melden.html" aria-current="page">Fehlenden Defi melden</a>
+        <a href="methodik.html">Methodik und Grenzen</a>
+      </nav>
+    </header>
+    <main id="main" class="page" tabindex="-1">
+        <h1>Fehlenden Defi melden</h1>
+        <p>
+          Die Karte zeigt nur, was in <strong>OpenStreetMap</strong> eingetragen ist. Kennst du einen
+          öffentlich zugänglichen Defibrillator, der fehlt, kannst du ihn selbst eintragen. Dann
+          erscheint er auch in OpenAEDMap und bei der nächsten Auswertung hier.
+          Diese Seite speichert nichts von dir und hat kein Formular.
+        </p>
+        <h3>So geht es</h3>
+        <ol>
+          <li>
+            <strong>Am einfachsten über OpenAEDMap:</strong> Auf
+            <a href="https://openaedmap.org" target="_blank" rel="noopener noreferrer">openaedmap.org</a>
+            die Stelle auf der Karte suchen und über die Schaltfläche zum Hinzufügen eines Defibrillators
+            den Eintrag anlegen. Die Seite führt durch die nötigen Angaben.
+          </li>
+          <li>
+            <strong>Oder direkt in OpenStreetMap:</strong> Auf
+            <a href="https://www.openstreetmap.org" target="_blank" rel="noopener noreferrer">openstreetmap.org</a>
+            ein (kostenloses) Konto anlegen, den Ort suchen, „Bearbeiten“ wählen und einen Punkt mit dem
+            Tag <code>emergency=defibrillator</code> setzen.
+          </li>
+          <li>
+            Wichtige Angaben, damit der Eintrag für die Auswertung nützlich ist:
+            <ul>
+              <li><code>defibrillator:location</code>: wo genau das Gerät hängt (z. B. „im Eingang des Rathauses“)</li>
+              <li><code>opening_hours</code>: <code>24/7</code> oder die genauen Zeiten</li>
+              <li><code>indoor</code>: <code>yes</code> (im Gebäude) oder <code>no</code> (außen)</li>
+              <li><code>access</code>: <code>yes</code> (öffentlich), bei nicht öffentlichen Geräten <code>private</code></li>
+            </ul>
+          </li>
+          <li>Nur Geräte eintragen, die du selbst gesehen hast oder die dir die Betreiber bestätigt haben.</li>
+        </ol>
+        <p class="hint">
+          Neue Einträge erscheinen hier erst, wenn die Daten neu ausgewertet werden (siehe
+          Datenstand auf der Seite „Methodik und Grenzen“).
+        </p>
+        <p><a href="index.html" class="btn">Zurück zur Karte</a></p>
+    </main>
+    <script type="module" src="/src/page.ts"></script>
+  </body>
+</html>

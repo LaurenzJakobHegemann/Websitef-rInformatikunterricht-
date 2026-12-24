@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="theme-color" content="#10263b" />
+    <meta name="description" content="Wie Defi-Lücke rechnet, woher die Daten kommen und was sie nicht zeigen." />
+    <link rel="icon" href="/brand/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png" />
+    <title>Methodik und Grenzen – Defi-Lücke</title>
+  </head>
+  <body>
+    <a class="skip" href="#main">Zum Inhalt springen</a>
+    <div class="strip-112" role="note">Kein Notfall-Tool. Im Notfall <a href="tel:112">112</a> anrufen.</div>
+    <header class="shell">
+      <a class="shell-brand" href="index.html"><img src="/brand/logo-invers.svg" alt="Defi-Lücke, zur Karte" width="180" height="32" /></a>
+      <button class="shell-menu" type="button" aria-expanded="false" aria-controls="nav">Menü</button>
+      <nav class="shell-nav" id="nav" aria-label="Hauptnavigation">
+        <a href="index.html">Karte</a>
+        <a href="kreis.html">Kreisanalyse</a>
+        <a href="melden.html">Fehlenden Defi melden</a>
+        <a href="methodik.html" aria-current="page">Methodik und Grenzen</a>
+      </nav>
+    </header>
+    <main id="main" class="page" tabindex="-1">
+        <h1>Methodik und Grenzen</h1>
+        <p>
+          Defi-Lücke zeigt, welcher Anteil der Einwohner einer Region innerhalb eines festgelegten Radius
+          einen öffentlich zugänglichen Defibrillator (AED) erreicht, und berechnet, an welchen Standorten
+          ein zusätzliches Gerät den größten Zugewinn bringt. Es ist ein Forschungsprojekt
+          (Jugend forscht) und <strong>kein Notfall-Tool</strong>. Im Notfall: <a href="tel:112">112</a>.
+        </p>
+
+        <h3>Datenquellen und Datenstand</h3>
+        <dl id="meth-sources" class="kv"></dl>
+
+        <h3>Modell</h3>
+        <ul>
+          <li>Nachfrage: Mittelpunkt jeder bewohnten 100-m-Gitterzelle, gewichtet mit der Einwohnerzahl.</li>
+          <li>Distanz: Luftlinie mal Umwegfaktor (<span id="meth-detour">1,3</span>).
+              Eine Zelle gilt als abgedeckt, wenn der nächste zulässige AED höchstens so weit entfernt ist wie der gewählte Radius
+              (<span id="meth-radii">100 m bis 500 m</span>; Platzhalterwerte, noch nicht fachlich festgelegt).</li>
+          <li>Szenarien: <em>alle zugänglichen AEDs</em> (alle außer <code>access=private</code> und <code>access=no</code>);
+              <em>nachts, streng</em> (nur <code>opening_hours=24/7</code>, untere Schranke);
+              <em>nachts, optimistisch</em> (zusätzlich AEDs ohne Öffnungszeiten-Angabe, die laut <code>indoor=no</code> außen hängen, obere Schranke).</li>
+          <li>Zugangsklassen je AED: „24/7“, „eingeschränkt“ (andere Öffnungszeiten) und „unbekannt“ (keine Öffnungszeiten eingetragen).
+              Der Anteil „unbekannt“ wird immer mit ausgewiesen.</li>
+          <li>Empfehlungen: Greedy-Verfahren für das Maximal Covering Location Problem. In jedem Schritt wird der Kandidat gewählt,
+              der die meisten noch nicht abgedeckten Einwohner erreicht. Variante A nutzt die Mittelpunkte bewohnter Zellen (theoretisch),
+              Variante B öffentlich zugängliche Orte aus OpenStreetMap (praxisnah).</li>
+          <li>Die Farbskala der Karte reicht von 0&nbsp;% bis zum aufgerundeten Höchstwert der aktuellen Auswahl; die Legende nennt die Klassen.</li>
+        </ul>
+
+        <h3>Grenzen</h3>
+        <ul class="limits">
+          <li>OpenStreetMap ist unvollständig. Die berechnete Abdeckung ist deshalb eher eine <strong>untere Schranke</strong>; wie groß die Lücke in den Daten ist, schätzt ein Abgleich mit einer eigenen Erhebung vor Ort.</li>
+          <li>Die Bevölkerungsdaten stammen vom Zensus-Stichtag 15.05.2022; kleine Zellwerte sind durch ein Geheimhaltungsverfahren verändert.</li>
+          <li>Abgebildet wird nur die Wohnbevölkerung, nicht Arbeitsplätze, Veranstaltungen oder Tourismus.</li>
+          <li>Luftlinie mal Umwegfaktor ist eine Näherung; Steigungen und Barrieren fehlen.</li>
+          <li>Zusätzlich zu OpenStreetMap können AEDs aus weiteren Quellen (z. B. kommunalen Listen) angezeigt werden. Diese Angaben sind nicht unabhängig geprüft, haben meist keine Öffnungszeiten und werden getrennt gekennzeichnet; ob sie in der Abdeckung mitgezählt werden, steht oben bei den Datenquellen.</li>
+          <li>Ob ein Gerät funktionsbereit ist, lässt sich aus den Daten nicht ablesen.</li>
+          <li>Das Werkzeug ersetzt keine fachliche Planung durch Rettungsdienst oder Kommune.</li>
+          <li>„Defis in der Nähe“ rechnet mit Luftlinie mal Umwegfaktor, nicht mit dem echten Fußweg, und kennt nur eingetragene Geräte. Es ist eine Information, keine Notfall-Navigation.</li>
+        </ul>
+
+        <h3>Datenschutz</h3>
+        <p>
+          Die Seite setzt keine Cookies, nutzt keine Tracker und keine externen Schriftarten. Die Kartenkacheln
+          lädt dein Browser von <code>tile.openstreetmap.org</code> (dabei wird deine IP-Adresse an die
+          OpenStreetMap Foundation übertragen). Es werden keine Eingaben gespeichert. Den eigenen
+          Standort fragt die Seite nur ab, wenn du „Meinen Standort verwenden“ antippst; er wird nur in
+          deinem Browser verwendet und nicht übertragen. Erst wenn du „Fußweg in OpenStreetMap“
+          öffnest, gehen Start- und Zielpunkt an openstreetmap.org.
+        </p>
+        <p><a href="index.html" class="btn">Zurück zur Karte</a></p>
+    </main>
+    <script type="module" src="/src/page.ts"></script>
+  </body>
+</html>

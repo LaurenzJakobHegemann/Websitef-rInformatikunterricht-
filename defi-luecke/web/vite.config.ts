@@ -1,7 +1,6 @@
 import { defineConfig } from 'vite';
 
 // base './' = relative asset paths, so the build also works in a GitHub Pages subfolder.
-// Two pages: index.html (district analysis) and deutschland.html (nationwide map).
 export default defineConfig({
   base: './',
   build: {
@@ -9,8 +8,11 @@ export default defineConfig({
     sourcemap: false,
     rollupOptions: {
       input: {
-        main: 'index.html',
-        deutschland: 'deutschland.html',
+        karte: 'index.html', // Germany map (start page)
+        kreis: 'kreis.html', // district analysis Bernkastel-Wittlich
+        melden: 'melden.html',
+        methodik: 'methodik.html',
+        deutschland: 'deutschland.html', // redirect for old links
       },
     },
   },

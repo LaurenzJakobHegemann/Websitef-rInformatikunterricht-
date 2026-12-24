@@ -2,75 +2,9 @@
 <html lang="de">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="description" content="Defi-Lücke Deutschland: Wie weit ist es überall in Deutschland zum nächsten öffentlich zugänglichen Defibrillator?" />
-    <meta name="theme-color" content="#b3261e" />
-    <title>Defi-Lücke – Deutschlandkarte</title>
+    <title>Defi-Lücke – Karte</title>
+    <!-- The Germany map moved to index.html (2026-12-24); old links keep working. -->
+    <meta http-equiv="refresh" content="0; url=index.html" />
   </head>
-  <body class="de-page">
-    <header class="de-header">
-      <div class="de-brand">
-        <span class="de-logo" aria-hidden="true">♥</span>
-        <div>
-          <h1>Defi-Lücke <span class="de-sub">Deutschland</span></h1>
-          <p class="de-tagline">Wie viele Menschen erreichen in wenigen Minuten einen Defibrillator?</p>
-        </div>
-      </div>
-      <nav class="de-nav" aria-label="Seiten">
-        <a href="index.html">Detailanalyse Bernkastel-Wittlich</a>
-      </nav>
-    </header>
-
-    <main class="de-main">
-      <div id="map" class="de-map" role="region" aria-label="Karte Deutschland"></div>
-
-      <div class="de-map-tools">
-        <button id="btn-locate" class="de-fab" type="button" aria-label="Meinen Standort verwenden und die nächsten Defis anzeigen">
-          <span aria-hidden="true">◎</span> Defis in meiner Nähe
-        </button>
-      </div>
-
-      <aside id="panel" class="de-panel" aria-label="Bedienung und Ergebnisse">
-        <button id="panel-toggle" class="de-panel-handle" type="button" aria-expanded="true" aria-controls="panel-body">
-          <span class="de-handle-bar" aria-hidden="true"></span>
-          <span class="de-handle-label" id="handle-label">Übersicht und Einstellungen</span>
-        </button>
-        <div id="panel-body" class="de-panel-body">
-          <section class="de-controls" aria-label="Einstellungen">
-            <label class="de-search">
-              <span class="de-sr">Kreis oder Stadt suchen</span>
-              <input id="search" type="search" list="search-list" placeholder="Kreis oder Stadt suchen …" autocomplete="off" />
-              <datalist id="search-list"></datalist>
-            </label>
-            <div class="de-row">
-              <label>Entfernung (Fußweg)
-                <select id="sel-radius"></select>
-              </label>
-              <label>Szenario
-                <select id="sel-scenario"></select>
-              </label>
-            </div>
-            <fieldset class="de-layers">
-              <legend>Kartenebenen</legend>
-              <label><input type="checkbox" id="chk-aed" checked /> Defibrillatoren</label>
-              <label><input type="checkbox" id="chk-grid" /> Entfernungsraster (1 km)</label>
-              <label><input type="checkbox" id="chk-rec" checked /> Vorschläge für neue Standorte</label>
-            </fieldset>
-          </section>
-
-          <section id="info" class="de-info" aria-live="polite"></section>
-
-          <section class="de-legend" aria-label="Legende">
-            <div id="legend"></div>
-          </section>
-
-          <details class="de-about">
-            <summary>Methode, Datenquellen und Grenzen</summary>
-            <div id="about"></div>
-          </details>
-        </div>
-      </aside>
-    </main>
-    <script type="module" src="/src/national.ts"></script>
-  </body>
+  <body><p><a href="index.html">Zur Karte</a></p></body>
 </html>
